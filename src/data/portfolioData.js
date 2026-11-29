@@ -16,40 +16,12 @@ export const projects = [
     summary: 'A medical record management system that centralizes patient records with secure access and fast lookup.',
     details: 'PasyenTrack is a desktop medical record management system built with C++, Qt, and MySQL. It combines authentication, record management, and search with a binary-search-tree index for faster patient lookup.',
     stack: ['C++', 'Qt', 'MySQL'],
+    // TODO(chad): add a screenshot, repo link, your role and the result so this
+    // card can tell the full story (Problem → Role → Process → Result).
     image: '',
     github: '',
     liveDemo: '',
     caseStudy: '',
-  },
-  {
-    number: '02',
-    title: 'Project two',
-    summary: 'A future home for an experiment, learning milestone, or thoughtful engineering case study.',
-    stack: ['Python', 'ML', 'Product'],
-    image: '',
-    github: '',
-    liveDemo: '',
-    caseStudy: '',
-  },  {
-    number: '03',
-    title: 'Project placeholder three',
-    summary: 'A new AI engineering project will be featured here soon.',
-    stack: [],
-    image: '',
-    github: '',
-    liveDemo: '',
-    caseStudy: '',
-    placeholder: true,
-  },  {
-    number: '04',
-    title: 'Project placeholder four',
-    summary: 'Another project story is being prepared for this space.',
-    stack: [],
-    image: '',
-    github: '',
-    liveDemo: '',
-    caseStudy: '',
-    placeholder: true,
   },
 ];
 
