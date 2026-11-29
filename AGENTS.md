@@ -33,7 +33,7 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 
 ### Experience Direction
 
-- Use a light theme by default and offer an optional dark theme. Persist the user's theme preference.
+- Offer light and dark themes and persist the user's choice. On load, use the saved choice first, then the system's light/dark setting (`prefers-color-scheme`), and fall back to dark.
 - The visual language is cute, futuristic, and polished: restrained glassmorphism, soft depth, rounded forms, translucent surfaces, and gentle Apple Motion-inspired animation.
 - Keep animation subtle and purposeful: floating, fades, blur transitions, and small hover feedback. Respect `prefers-reduced-motion`.
 - Design mobile-first and verify every section, navigation control, and interaction at narrow viewport widths.
