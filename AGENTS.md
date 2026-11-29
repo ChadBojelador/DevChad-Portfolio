@@ -58,10 +58,11 @@ Implement the portfolio as one scrolling page with anchored navigation:
 4. Experience - early-career timeline or cards for hackathons and certifications. Do not fabricate employers, achievements, dates, or credentials.
 5. Contact - LinkedIn, GitHub, and email links. Use placeholders or omit individual links until their real destinations are provided.
 
-### Deferred Functionality
+### Portfolio Assistant
 
-- A real AI chatbot is planned for a later phase. Do not add a client-side API key, server endpoint, chatbot UI, or provider dependency until Chad supplies the desired provider, content scope, and deployment configuration.
-- When implemented, all model calls must go through a server-side endpoint with credentials held only in environment variables; never expose keys in the Vite client bundle.
+- The portfolio assistant (Gemini + Supabase pgvector) lives in `api/`, `knowledge/`, `scripts/ingest_portfolio.py` and `src/Components/PortfolioAssistant.jsx`. See the README for how it works.
+- All model calls go through the server-side endpoint with credentials held only in environment variables; never expose keys in the Vite client bundle.
+- Facts the assistant may state come only from `knowledge/`. Add a fact there only when it is already on the site or Chad has confirmed it. When you add or change a fact, add or update a case in `evals/cases.json`.
 
 ### Delivery Checks
 
