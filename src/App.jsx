@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import AdminPanel from './Components/AdminPanel';
 import DepthCarousel from './Components/DepthCarousel';
 import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
@@ -19,16 +18,16 @@ import './App.css';
 const WELCOME_SESSION_KEY = 'chad-portfolio-welcome-seen';
 const AUDIO_ENABLED_SESSION_KEY = 'chad-portfolio-audio-enabled';
 const THEME_STORAGE_KEY = 'chad-portfolio-theme';
-const CONTENT_STORAGE_KEY = 'chad-portfolio-admin-content';
 const backgroundMusicSrc = '/mascot/sounds/bg%20music.mp3';
 const clickAudioSrc = '/mascot/sounds/click.mp3';
-const mascotSrc = '/mascot/chad-mascot.png';
+const mascotSrc = '/mascot/chad-mascot-wave.webp';
+const mascotFallbackSrc = '/mascot/chad-mascot.png';
 const chatMascotSrc = '/mascot/chatmascot.webp';
 const ginsightsScreens = [
-  { src: '/projects/ginsight/ginsight 1.png', alt: 'GInsights landing screen' },
-  { src: '/projects/ginsight/ginsight 2.png', alt: 'GInsights loan risk advisor screen' },
-  { src: '/projects/ginsight/ginsight 3.png', alt: 'GInsights financial guidance screen' },
-  { src: '/projects/ginsight/ginsight 4.png', alt: 'GInsights recommendation screen' },
+  { src: '/projects/ginsight/ginsight-1.webp', alt: 'GInsights landing screen' },
+  { src: '/projects/ginsight/ginsight-2.webp', alt: 'GInsights loan risk advisor screen' },
+  { src: '/projects/ginsight/ginsight-3.webp', alt: 'GInsights financial guidance screen' },
+  { src: '/projects/ginsight/ginsight-4.webp', alt: 'GInsights recommendation screen' },
 ];
 
 const detailPageHashes = {
@@ -44,7 +43,7 @@ function createDefaultPresentation() {
         title: 'Projects in motion.',
         description: 'Selected software and AI projects, from product thinking to implementation.',
         actionLabel: 'View product stories',
-        storyImage: '/projects/ginsight/ginsight 1.png',
+        storyImage: '/projects/ginsight/ginsight-1.webp',
         storyImageAlt: 'Ginsight product preview',
         storyLabel: 'Product stories',
         storyTitle: '',
@@ -63,7 +62,7 @@ function createDefaultPresentation() {
         stack: ['Product prototyping', 'JavaScript'],
         metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
         role: 'Project Leader',
-        image: '/projects/ginsight/ginsight 1.png',
+        image: '/projects/ginsight/ginsight-1.webp',
         imageAlt: 'Ginsight product preview',
       },
       detail: {
@@ -112,68 +111,6 @@ function createDefaultPortfolioContent() {
   };
 }
 
-function normalisePortfolioContent(content) {
-  const defaults = createDefaultPortfolioContent();
-  const savedProjects = Array.isArray(content?.projects) ? content.projects : defaults.projects;
-  // PasyenTrack was removed from the portfolio; drop it from older saved content too.
-  const projects = savedProjects.filter((project) => project?.title !== 'PasyenTrack');
-  const timeline = Array.isArray(content?.earlyChapters?.timeline) ? content.earlyChapters.timeline : defaults.earlyChapters.timeline;
-  const carousel = Array.isArray(content?.earlyChapters?.carousel) ? content.earlyChapters.carousel : defaults.earlyChapters.carousel;
-  const hasOutdatedRoadmap = timeline.some((item) => ['perspective', 'focused-learning', 'always-learning'].includes(item.id));
-  const roadmapTimeline = hasOutdatedRoadmap ? defaults.earlyChapters.timeline : timeline;
-  const visibleCarousel = carousel.filter((item) => item.image !== '/early-chapters/IINTESS.jpg');
-  const savedPresentation = content?.presentation ?? {};
-  const savedHome = { ...savedPresentation.projects?.home };
-  const savedStoryFeature = { ...savedPresentation.projects?.storyFeature };
-
-  if (savedHome.storyTitle === 'Product stories in progress.') savedHome.storyTitle = '';
-  if (savedHome.description === 'Drag through the wall to explore the product stories as they take shape.') {
-    savedHome.description = 'Selected software and AI projects, from product thinking to implementation.';
-  }
-  if (savedStoryFeature.title === 'Product stories in progress.') {
-    savedStoryFeature.title = 'GInsights in GCash for Business';
-    savedStoryFeature.description = 'Not a dashboard. Not a calculator. A financial decision partner built into GCash for Business. A project for ImaGnation 2026.';
-  }
-  if (savedStoryFeature.eyebrow === 'Featured preview') savedStoryFeature.eyebrow = 'Featured story';
-
-  return {
-    projects: projects.map((project, index) => ({
-      ...project,
-      id: project.id || `project-${index + 1}`,
-      stack: Array.isArray(project.stack) ? project.stack : [],
-    })),
-    earlyChapters: {
-      direction: hasOutdatedRoadmap ? 'ascending' : (content?.earlyChapters?.direction === 'descending' ? 'descending' : 'ascending'),
-      timeline: roadmapTimeline.map((item, index) => ({ ...item, id: item.id || `chapter-${index + 1}`, order: Number(item.order) || index + 1 })),
-      carousel: visibleCarousel.map((item, index) => ({ ...item, id: item.id || `story-${index + 1}`, order: Number(item.order) || index + 1 })),
-    },
-    presentation: {
-      projects: {
-        ...defaults.presentation.projects,
-        ...savedPresentation.projects,
-        home: { ...defaults.presentation.projects.home, ...savedHome },
-        storyFeature: { ...defaults.presentation.projects.storyFeature, ...savedStoryFeature },
-        detail: { ...defaults.presentation.projects.detail, ...savedPresentation.projects?.detail },
-      },
-      earlyChapters: {
-        ...defaults.presentation.earlyChapters,
-        ...savedPresentation.earlyChapters,
-        home: { ...defaults.presentation.earlyChapters.home, ...savedPresentation.earlyChapters?.home },
-        detail: { ...defaults.presentation.earlyChapters.detail, ...savedPresentation.earlyChapters?.detail },
-      },
-    },
-  };
-}
-
-function loadPortfolioContent() {
-  try {
-    const savedContent = localStorage.getItem(CONTENT_STORAGE_KEY);
-    return savedContent ? normalisePortfolioContent(JSON.parse(savedContent)) : createDefaultPortfolioContent();
-  } catch {
-    return createDefaultPortfolioContent();
-  }
-}
-
 function getOrderedRoadmapItems(content) {
   const direction = content.earlyChapters.direction === 'ascending' ? 1 : -1;
   return [...content.earlyChapters.timeline].sort((first, second) => (first.order - second.order) * direction);
@@ -220,17 +157,12 @@ function App() {
   const [isHeroDocked, setIsHeroDocked] = useState(false);
   const [isHomeRestored, setIsHomeRestored] = useState(false);
   const [activePage, setActivePage] = useState(getActivePage);
-  const [portfolioContent, setPortfolioContent] = useState(loadPortfolioContent);
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [portfolioContent] = useState(createDefaultPortfolioContent);
   const [lightboxImage, setLightboxImage] = useState(null);
   const dockLockRef = useRef(null);
   const earlyChapterRoadmapItems = getOrderedRoadmapItems(portfolioContent);
   const earlyChapterCarouselItems = getOrderedCarouselItems(portfolioContent);
   const presentation = portfolioContent.presentation;
-
-  const updatePortfolioContent = useCallback((updater) => {
-    setPortfolioContent((previous) => normalisePortfolioContent(updater(previous)));
-  }, []);
 
   const scrollToSection = useCallback((sectionId) => {
     const section = document.getElementById(sectionId);
@@ -292,14 +224,6 @@ function App() {
       // The theme still applies for this visit if storage is unavailable.
     }
   }, [theme]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(portfolioContent));
-    } catch {
-      // The portfolio remains editable for this session if storage is unavailable.
-    }
-  }, [portfolioContent]);
 
   useEffect(() => {
     if (!hasEntered || activePage !== 'home') return undefined;
@@ -511,16 +435,6 @@ function App() {
         >
           <span className="audio-toggle-label">{isAudioEnabled ? 'Sound on' : 'Sound off'}</span>
         </button>
-        <button
-          className="icon-button admin-mode-button"
-          type="button"
-          onClick={() => setIsAdminOpen(true)}
-          aria-label="Open admin controls"
-          title="Open admin controls"
-        >
-          <span aria-hidden="true">✎</span>
-          <span className="admin-mode-label">Edit</span>
-        </button>
       </aside>
 
       {hasEntered && <CustomScrollbar onScrollTo={smoothScrollTo} />}
@@ -556,15 +470,6 @@ function App() {
             if (project.href === '#product-stories') openDetailPage('productStories');
             if (project.href === '#projects') scrollToSection('projects');
           }}
-        />
-      )}
-
-      {isAdminOpen && (
-        <AdminPanel
-          content={portfolioContent}
-          onChange={updatePortfolioContent}
-          onClose={() => setIsAdminOpen(false)}
-          onReset={() => setPortfolioContent(createDefaultPortfolioContent())}
         />
       )}
 
@@ -778,7 +683,12 @@ function Hero({ isDocked, onScrollToSection }) {
       <div className="hero-card-shell">
         <div className="hero-glass-card" aria-hidden="true" />
         <div className={hasMascotImage ? 'mascot-frame has-mascot-image' : 'mascot-frame'}>
-          {hasMascotImage ? <img src={mascotSrc} alt="Chad's blue-cap mascot waving hello" onError={() => setHasMascotImage(false)} /> : (
+          {hasMascotImage ? (
+            <picture>
+              <source srcSet={mascotSrc} type="image/webp" />
+              <img src={mascotFallbackSrc} alt="Chad's blue-cap mascot waving hello" onError={() => setHasMascotImage(false)} />
+            </picture>
+          ) : (
             <div className="mascot-placeholder" aria-label="Mascot image placeholder">
               <span>✦</span>
               <p>Drop your mascot into<br />public/mascot</p>

@@ -124,7 +124,7 @@ export const earlyChapterTimeline = [
     id: 'ginsights-imagination',
     order: 6,
     description: 'IThink developed GInsights for ImaGnation 2026. Although the project was disqualified, the experience still strengthened how we approach product thinking, teamwork, and iteration.',
-    image: '/projects/ginsight/ginsight 1.png',
+    image: '/projects/ginsight/ginsight-1.webp',
     alt: 'GInsights project screen for ImaGnation 2026.',
   },
 ];
