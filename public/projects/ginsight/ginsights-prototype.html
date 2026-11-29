@@ -740,6 +740,14 @@
   });
 
   render(85000);
+
+  // Key presses here never reach the portfolio page, so tell it about Escape
+  // and let it close the dialog this prototype is shown in.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && window.parent !== window) {
+      window.parent.postMessage({ type: 'portfolio:escape' }, '*');
+    }
+  });
 </script>
 
 </body>

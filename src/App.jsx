@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import AdminPanel from './Components/AdminPanel';
 import DepthCarousel from './Components/DepthCarousel';
+import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
 import ProjectShowcase from './Components/ProjectShowcase';
 import ProductStoriesShowcase from './Components/ProductStoriesShowcase';
@@ -365,16 +366,6 @@ function App() {
       // The portfolio remains editable for this session if storage is unavailable.
     }
   }, [portfolioContent]);
-
-  useEffect(() => {
-    if (!lightboxImage) return undefined;
-
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setLightboxImage(null);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [lightboxImage]);
 
   useEffect(() => {
     if (!hasEntered || activePage !== 'home') return undefined;
@@ -1056,17 +1047,9 @@ function GInsightsStoryDialog({ onClose }) {
   const [activeScreen, setActiveScreen] = useState(0);
   const screen = ginsightsScreens[activeScreen];
 
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [onClose]);
-
   return (
-    <div className="ginsights-story-backdrop" role="presentation" onMouseDown={onClose}>
-      <section className="ginsights-story-dialog" role="dialog" aria-modal="true" aria-labelledby="ginsights-story-title" onMouseDown={(event) => event.stopPropagation()}>
+    <ModalDialog className="ginsights-story-backdrop" aria-labelledby="ginsights-story-title" onClose={onClose}>
+      <div className="ginsights-story-dialog">
         <div className="ginsights-story-dialog-header">
           <div>
             <p className="eyebrow">GInsights · interactive project story</p>
@@ -1119,8 +1102,8 @@ function GInsightsStoryDialog({ onClose }) {
             </div>
           </section>
         </div>
-      </section>
-    </div>
+      </div>
+    </ModalDialog>
   );
 }
 
@@ -1175,17 +1158,9 @@ function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
 }
 
 function CertificatesDialog({ onClose }) {
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [onClose]);
-
   return (
-    <div className="certificates-dialog-backdrop" role="presentation" onMouseDown={onClose}>
-      <section className="certificates-dialog" role="dialog" aria-modal="true" aria-labelledby="certificates-dialog-title" onMouseDown={(event) => event.stopPropagation()}>
+    <ModalDialog className="certificates-dialog-backdrop" aria-labelledby="certificates-dialog-title" onClose={onClose}>
+      <div className="certificates-dialog">
         <div className="certificates-dialog-header">
           <div>
             <p className="eyebrow">Always learning</p>
@@ -1205,19 +1180,19 @@ function CertificatesDialog({ onClose }) {
           </div>
           <div className="certificates-macbook-base" aria-hidden="true"><span /></div>
         </div>
-      </section>
-    </div>
+      </div>
+    </ModalDialog>
   );
 }
 
 function ImageLightbox({ image, onClose }) {
   return (
-    <div className="image-lightbox" role="presentation" onMouseDown={onClose}>
-      <div className="image-lightbox-dialog" role="dialog" aria-modal="true" aria-label={image.alt || 'Expanded image'} onMouseDown={(event) => event.stopPropagation()}>
+    <ModalDialog className="image-lightbox" aria-label={image.alt || 'Expanded image'} onClose={onClose}>
+      <div className="image-lightbox-dialog">
         <button className="image-lightbox-close" type="button" onClick={onClose} aria-label="Close expanded image">×</button>
         <img src={image.src} alt={image.alt || ''} />
       </div>
-    </div>
+    </ModalDialog>
   );
 }
 
