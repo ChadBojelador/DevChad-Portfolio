@@ -7,6 +7,13 @@ const initialMessage = {
   suggestions: [],
 };
 
+// Shown until the visitor sends a first question (audit F33).
+const starterQuestions = [
+  'What has Chad built?',
+  'Which skills does Chad use?',
+  'How can I contact Chad?',
+];
+
 function readSseChunk(buffer, onEvent) {
   const events = buffer.split(/\r?\n\r?\n/);
   const remainder = events.pop() ?? '';
@@ -165,6 +172,13 @@ export default function PortfolioAssistant({
             ))}
           </div>
 
+          {messages.length === 1 && !isStreaming && (
+            <div className="chat-starters" aria-label="Suggested questions">
+              {starterQuestions.map((question) => (
+                <button key={question} type="button" onClick={() => sendMessage(question)}>{question}</button>
+              ))}
+            </div>
+          )}
           {error && <p className="chat-error" role="alert">{error}</p>}
           <div className="chat-composer">
             <textarea

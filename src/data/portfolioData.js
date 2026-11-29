@@ -1,13 +1,31 @@
-export const technologies = [
-  'Python',
-  'JavaScript',
-  'React',
-  'Node.js',
-  'Machine Learning',
-  'LLM Applications',
-  'APIs',
-  'Git & GitHub',
+// TODO(chad): fill in the empty fields below. Anything left empty is hidden on
+// the site instead of being guessed, so nothing here is invented.
+export const profile = {
+  fullName: 'Chad Bojelador',
+  // Draft status line (audit F6). chad picks the final wording.
+  statusLine: 'BSIT – Business Analytics, BatStateU · Open to full-stack and AI engineering roles',
+  // Draft bio from chad's own facts (audit F5).
+  bio: [
+    'I’m Chad Bojelador, a BS Information Technology student majoring in Business Analytics at Batangas State University, The National Engineering University – Alangilan Campus.',
+    'I build full-stack web apps and AI-powered tools, and my analytics training shapes how I build them: I start from the business problem, the data behind it, and the decision a user needs to make. I was project leader for GInsights, IThink’s AI-informed financial guidance concept for small businesses.',
+    'I’m looking for a role as a full-stack developer or AI engineer.',
+  ],
+  // TODO(chad): résumé to come. Put the PDF in public/ (e.g. public/resume/chad-bojelador-resume.pdf)
+  // and set its path here (audit F2). The nav, hero and contact résumé links appear once this is set.
+  resumeUrl: '',
+};
+
+// What full-stack and AI employers scan for, limited to tools this repo shows
+// Chad using: the React front end, and the FastAPI + Gemini + Supabase (pgvector)
+// retrieval-augmented portfolio assistant in api/ (audit F3).
+export const skillGroups = [
+  { label: 'AI & LLMs', items: ['LLM apps (Gemini API)', 'RAG & embeddings', 'Vector search (pgvector)', 'Prompt design'] },
+  { label: 'Front end', items: ['React', 'JavaScript', 'HTML & CSS', 'Vite'] },
+  { label: 'Back end & data', items: ['Python', 'FastAPI', 'REST & streaming APIs', 'PostgreSQL (Supabase)', 'SQL'] },
+  { label: 'Analytics & tools', items: ['Business analytics', 'Git & GitHub', 'Vercel'] },
 ];
+
+export const technologies = skillGroups.flatMap((group) => group.items);
 
 export const projects = [
   {
@@ -118,6 +136,7 @@ export const earlyChapterTimeline = [
     eyebrow: '01 · team formation',
     title: 'The start of IThink',
     id: 'ithink-start',
+    date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
     order: 1,
     description: 'IThink began by bringing together people with complementary skills and perspectives, creating a team ready to turn shared ideas into meaningful projects.',
     image: '/early-chapters/formingithink.jpg',
@@ -127,6 +146,7 @@ export const earlyChapterTimeline = [
     eyebrow: '02 · build together',
     title: 'Hackfest',
     id: 'hackfest',
+    date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
     order: 2,
     description: 'IThink brought its mix of strengths to Hackfest, moving from early ideas to a focused build through collaboration, feedback, and fast-paced problem solving.',
     image: '/early-chapters/hackfest.jpg',
@@ -136,6 +156,8 @@ export const earlyChapterTimeline = [
     eyebrow: '03 · competition',
     title: 'Project Alitaptap at Technofusion 2026',
     id: 'project-alitaptap',
+    date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
+    highlight: { rank: 3, event: 'Technofusion 2026', result: 'Competed with Project Alitaptap' },
     order: 3,
     description: 'At Technofusion 2026, IThink returned to competition with Project Alitaptap—another opportunity to shape a shared idea into a focused team project.',
     image: '/early-chapters/techno.jpg',
@@ -143,8 +165,10 @@ export const earlyChapterTimeline = [
   },
   {
     eyebrow: '04 · community',
-    title: 'Connected with people in the industry!',
+    title: 'GDG Campus Loyola Hackfest coaching',
     id: 'industry-connections',
+    date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
+    highlight: { rank: 4, event: 'GDG Campus Loyola Hackfest', result: 'Coached by Accenture professionals' },
     order: 4,
     description: 'Through the GDG Campus Loyola Hackfest coaching program, I connected with Accenture professionals and gained practical perspectives from people working in the industry.',
     image: '/early-chapters/gdg.jpg',
@@ -154,6 +178,8 @@ export const earlyChapterTimeline = [
     eyebrow: '05 · recognition',
     title: 'Globe Launchpad Student Grants Pitch 2026',
     id: 'globe-launchpad',
+    date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
+    highlight: { rank: 1, event: 'Globe Launchpad Student Grants Pitch 2026', result: '2nd place' },
     order: 5,
     description: 'At the Globe Launchpad Student Grants Pitch 2026, the team secured second place—a meaningful milestone that affirmed both the pitch and the potential of the idea.',
     image: '/early-chapters/globe.jpg',
@@ -163,8 +189,10 @@ export const earlyChapterTimeline = [
     eyebrow: '06 · product thinking',
     title: 'GInsights for ImaGnation 2026',
     id: 'ginsights-imagination',
+    date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
+    highlight: { rank: 2, event: 'GCash ImaGnation 2026', result: 'Led GInsights as project leader' },
     order: 6,
-    description: 'IThink developed GInsights for ImaGnation 2026. Although the project was disqualified, the experience still strengthened how we approach product thinking, teamwork, and iteration.',
+    description: 'IThink developed GInsights for ImaGnation 2026, with Chad as project leader. The build strengthened how we approach product thinking, teamwork, and iteration.',
     image: '/projects/ginsight/ginsight 1.png',
     alt: 'GInsights project screen for ImaGnation 2026.',
   },
