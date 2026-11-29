@@ -27,21 +27,8 @@ export const skillGroups = [
 
 export const technologies = skillGroups.flatMap((group) => group.items);
 
-export const projects = [
-  {
-    number: '01',
-    title: 'PasyenTrack',
-    summary: 'A medical record management system that centralizes patient records with secure access and fast lookup.',
-    details: 'PasyenTrack is a desktop medical record management system built with C++, Qt, and MySQL. It combines authentication, record management, and search with a binary-search-tree index for faster patient lookup.',
-    stack: ['C++', 'Qt', 'MySQL'],
-    // TODO(chad): add a screenshot, repo link, your role and the result so this
-    // card can tell the full story (Problem → Role → Process → Result).
-    image: '',
-    github: '',
-    liveDemo: '',
-    caseStudy: '',
-  },
-];
+// Secondary project cards. GInsights is the featured story (see App.jsx).
+export const projects = [];
 
 export const experienceItems = [
   {

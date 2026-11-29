@@ -46,10 +46,24 @@ export default function PortfolioAssistant({
   const [error, setError] = useState('');
   const transcriptRef = useRef(null);
   const inputRef = useRef(null);
+  const launcherRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      // A modal dialog handles its own Escape while it is open.
+      if (event.key !== 'Escape' || document.documentElement.classList.contains('has-open-modal')) return;
+      onToggle();
+      launcherRef.current?.focus();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isOpen, onToggle]);
 
   useEffect(() => {
     const transcript = transcriptRef.current;
@@ -150,7 +164,7 @@ export default function PortfolioAssistant({
               <p className="eyebrow">Portfolio assistant</p>
               <h2 id="chat-title">Talk to Chad&apos;s portfolio.</h2>
             </div>
-            <button className="chat-close-button" type="button" onClick={onToggle} aria-label="Close portfolio assistant">×</button>
+            <button className="chat-close-button" type="button" onClick={() => { onToggle(); launcherRef.current?.focus(); }} aria-label="Close portfolio assistant">×</button>
           </div>
 
           <div className="chat-transcript" ref={transcriptRef} aria-live="polite" aria-label="Conversation">
@@ -200,6 +214,7 @@ export default function PortfolioAssistant({
         </section>
       )}
       <button
+        ref={launcherRef}
         className={isOpen ? 'chat-launcher is-open' : 'chat-launcher'}
         type="button"
         onClick={onToggle}

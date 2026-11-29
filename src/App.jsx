@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import AdminPanel from './Components/AdminPanel';
 import { AboutSkills, Contact, Highlights, SiteFooter } from './Components/HomeSections';
+import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
 import ProjectShowcase from './Components/ProjectShowcase';
 import ProductStoriesShowcase from './Components/ProductStoriesShowcase';
@@ -64,6 +65,7 @@ function createDefaultPresentation() {
         solution: 'The prototype turns business cash-flow information into practical guidance through loan-risk context, a safe payment amount, break-even context, a cash calendar, and clear recommendations.',
         stack: ['Product prototyping', 'JavaScript'],
         metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
+        role: 'Project Leader',
         image: '/projects/ginsight/ginsight 1.png',
         imageAlt: 'Ginsight product preview',
       },
@@ -115,7 +117,9 @@ function createDefaultPortfolioContent() {
 
 function normalisePortfolioContent(content) {
   const defaults = createDefaultPortfolioContent();
-  const projects = Array.isArray(content?.projects) ? content.projects : defaults.projects;
+  const savedProjects = Array.isArray(content?.projects) ? content.projects : defaults.projects;
+  // PasyenTrack was removed from the portfolio; drop it from older saved content too.
+  const projects = savedProjects.filter((project) => project?.title !== 'PasyenTrack');
   const timeline = Array.isArray(content?.earlyChapters?.timeline) ? content.earlyChapters.timeline : defaults.earlyChapters.timeline;
   const carousel = Array.isArray(content?.earlyChapters?.carousel) ? content.earlyChapters.carousel : defaults.earlyChapters.carousel;
   const hasOutdatedRoadmap = timeline.some((item) => ['perspective', 'focused-learning', 'always-learning'].includes(item.id));
@@ -242,7 +246,7 @@ function App() {
     setPortfolioContent((previous) => normalisePortfolioContent(updater(previous)));
   }, []);
 
-  const scrollToSection = useCallback((sectionId) => {
+  const scrollToSection = useCallback((sectionId, { immediate = false } = {}) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
 
@@ -259,7 +263,7 @@ function App() {
     }
 
     const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset);
+    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset, { immediate });
     if (dockLockRef.current) dockLockRef.current.target = target;
   }, []);
 
@@ -322,7 +326,8 @@ function App() {
     if (!pendingSection || activePage !== 'home') return undefined;
 
     const animationFrame = window.requestAnimationFrame(() => {
-      scrollToSection(pendingSection);
+      // Land directly on the target: a long smooth scroll on arrival reads as lag.
+      scrollToSection(pendingSection, { immediate: true });
       setPendingSection(null);
     });
     return () => window.cancelAnimationFrame(animationFrame);
@@ -362,16 +367,6 @@ function App() {
       // The portfolio remains editable for this session if storage is unavailable.
     }
   }, [portfolioContent]);
-
-  useEffect(() => {
-    if (!lightboxImage) return undefined;
-
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setLightboxImage(null);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [lightboxImage]);
 
   useEffect(() => {
     if (!hasEntered || activePage !== 'home') return undefined;
@@ -1008,17 +1003,9 @@ function GInsightsStoryDialog({ onClose }) {
   const [activeScreen, setActiveScreen] = useState(0);
   const screen = ginsightsScreens[activeScreen];
 
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [onClose]);
-
   return (
-    <div className="ginsights-story-backdrop" role="presentation" onMouseDown={onClose}>
-      <section className="ginsights-story-dialog" role="dialog" aria-modal="true" aria-labelledby="ginsights-story-title" onMouseDown={(event) => event.stopPropagation()}>
+    <ModalDialog className="ginsights-story-backdrop" aria-labelledby="ginsights-story-title" onClose={onClose}>
+      <div className="ginsights-story-dialog">
         <div className="ginsights-story-dialog-header">
           <div>
             <p className="eyebrow">GInsights · interactive project story</p>
@@ -1071,8 +1058,8 @@ function GInsightsStoryDialog({ onClose }) {
             </div>
           </section>
         </div>
-      </section>
-    </div>
+      </div>
+    </ModalDialog>
   );
 }
 
@@ -1121,12 +1108,12 @@ function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
 
 function ImageLightbox({ image, onClose }) {
   return (
-    <div className="image-lightbox" role="presentation" onMouseDown={onClose}>
-      <div className="image-lightbox-dialog" role="dialog" aria-modal="true" aria-label={image.alt || 'Expanded image'} onMouseDown={(event) => event.stopPropagation()}>
+    <ModalDialog className="image-lightbox" aria-label={image.alt || 'Expanded image'} onClose={onClose}>
+      <div className="image-lightbox-dialog">
         <button className="image-lightbox-close" type="button" onClick={onClose} aria-label="Close expanded image">×</button>
         <img src={image.src} alt={image.alt || ''} />
       </div>
-    </div>
+    </ModalDialog>
   );
 }
 
