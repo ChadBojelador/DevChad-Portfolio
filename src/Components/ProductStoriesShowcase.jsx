@@ -19,6 +19,7 @@ function ProductStoriesShowcase({ featuredProject, screens, projects, onOpenFeat
     .filter(isShowcaseProject)
     .filter((project) => project.title !== featuredProject.title);
   const [primaryScreen, ...supportingScreens] = screens.slice(1);
+  const featuredContext = [featuredProject.role, ...(featuredProject.metadata || [])].filter(Boolean);
 
   return (
     <>
@@ -39,9 +40,9 @@ function ProductStoriesShowcase({ featuredProject, screens, projects, onOpenFeat
         <article className="product-stories-feature-copy glass-panel">
           <div className="product-stories-feature-heading">
             <p className="eyebrow">{featuredProject.eyebrow}</p>
-            {featuredProject.metadata?.length > 0 && (
+            {featuredContext.length > 0 && (
               <ul className="product-stories-metadata" aria-label="Project context">
-                {featuredProject.metadata.map((item) => <li key={item}>{item}</li>)}
+                {featuredContext.map((item) => <li key={item}>{item}</li>)}
               </ul>
             )}
           </div>
