@@ -2,19 +2,18 @@
 
 ## Project Structure & Module Organization
 
-This workspace contains the `Web-Portfolio/` application. Work from that directory for all development commands. The Vite/React client lives in `Web-Portfolio/src/`: reusable UI is in `Components/`, route-level views are in `pages/`, static content is in `data/`, styles are in `Styles/`, and images/video are in `assets/`. Serverless chat endpoints are in `Web-Portfolio/api/`; public, directly served files belong in `public/`. Planning and implementation notes are kept in `docs/` and the root Markdown files of the application.
+The repository root is the application; run every command from it. The Vite/React client lives in `src/`: `App.jsx` holds the page layout, the hash-based detail pages (`#product-stories`, `#early-chapters`) and the section copy in `createDefaultPresentation()`; reusable UI is in `Components/`; project and early-chapter content is in `data/portfolioData.js`; shared styles are in `Styles/`, with most page styles in `App.css`. Images, audio and the GInsights prototype are served from `public/`. The portfolio assistant backend is a FastAPI app in `api/` (`main.py`, with `index.py` and `[...path].py` as Vercel entrypoints) and `api/schema.sql` for Supabase. Chatbot facts live in `knowledge/*.json` and are loaded into Supabase by `scripts/ingest_portfolio.py`.
 
 ## Build, Test, and Development Commands
 
-Run commands from `Web-Portfolio/`:
-
 - `npm install` installs the locked dependencies.
-- `npm run dev` starts the Vite development server.
+- `npm run dev` starts the Vite development server; it proxies `/api` to `http://127.0.0.1:8000`.
+- `npm run dev:api` starts the FastAPI chat service on port 8000 using `.env`.
 - `npm run build` creates the production bundle.
 - `npm run preview` serves the built bundle locally for a final check.
 - `npm run lint` runs ESLint across the project.
 
-Inspect `package.json` before adding a new script; keep tooling consistent with the existing Vite, Tailwind, and ESLint setup.
+Inspect `package.json` before adding a new script; keep tooling consistent with the existing Vite, plain CSS and ESLint setup. Python dependencies are in the root `requirements.txt`, which Vercel also uses.
 
 ## Coding Style & Naming Conventions
 
@@ -26,7 +25,7 @@ There is currently no dedicated automated test suite. At minimum, run `npm run l
 
 ## Commit & Pull Request Guidelines
 
-Keep commits focused and use short, imperative subjects, for example `Add certificate filter` or `Fix chat API fallback`. Pull requests should explain the user-visible change, note configuration or API impacts, link relevant issues, and include screenshots or a short recording for UI changes. Never commit secrets: keep local values in ignored environment files such as `contact.env`.
+Keep commits focused and use short, imperative subjects, for example `Add certificate filter` or `Fix chat API fallback`. Pull requests should explain the user-visible change, note configuration or API impacts, link relevant issues, and include screenshots or a short recording for UI changes. Never commit secrets: keep local values in `.env` (ignored by git) and list new variable names in `.env.example`.
 
 ## Portfolio Product Brief
 
@@ -34,7 +33,7 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 
 ### Experience Direction
 
-- Use a light theme by default and offer an optional dark theme. Persist the user's theme preference.
+- Offer light and dark themes and persist the user's choice. On load, use the saved choice first, then the system's light/dark setting (`prefers-color-scheme`), and fall back to dark.
 - The visual language is cute, futuristic, and polished: restrained glassmorphism, soft depth, rounded forms, translucent surfaces, and gentle Apple Motion-inspired animation.
 - Keep animation subtle and purposeful: floating, fades, blur transitions, and small hover feedback. Respect `prefers-reduced-motion`.
 - Design mobile-first and verify every section, navigation control, and interaction at narrow viewport widths.
@@ -58,10 +57,12 @@ Implement the portfolio as one scrolling page with anchored navigation:
 4. Experience - early-career timeline or cards for hackathons and certifications. Do not fabricate employers, achievements, dates, or credentials.
 5. Contact - LinkedIn, GitHub, and email links. Use placeholders or omit individual links until their real destinations are provided.
 
-### Deferred Functionality
+### Portfolio Assistant (chat)
 
-- A real AI chatbot is planned for a later phase. Do not add a client-side API key, server endpoint, chatbot UI, or provider dependency until Chad supplies the desired provider, content scope, and deployment configuration.
-- When implemented, all model calls must go through a server-side endpoint with credentials held only in environment variables; never expose keys in the Vite client bundle.
+- The chat UI is `src/Components/PortfolioAssistant.jsx`. It posts to `/api/chat` (or `VITE_CHAT_API_URL` when set) and reads a server-sent event stream.
+- `api/main.py` embeds the question with Gemini, retrieves matching records from Supabase pgvector through the `match_portfolio_knowledge` function, and streams a Gemini answer. It also applies guardrails and a per-IP rate limit.
+- All model and database calls stay server-side. Credentials live only in environment variables (see `.env.example`); never expose keys in the Vite client bundle.
+- When portfolio content changes, update `knowledge/*.json` to match and rerun `python scripts/ingest_portfolio.py`.
 
 ### Delivery Checks
 
