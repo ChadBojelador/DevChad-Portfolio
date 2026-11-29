@@ -62,6 +62,7 @@ function createDefaultPresentation() {
         solution: 'The prototype turns business cash-flow information into practical guidance through loan-risk context, a safe payment amount, break-even context, a cash calendar, and clear recommendations.',
         stack: ['Product prototyping', 'JavaScript'],
         metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
+        role: 'Project Leader',
         image: '/projects/ginsight/ginsight 1.png',
         imageAlt: 'Ginsight product preview',
       },
@@ -113,7 +114,9 @@ function createDefaultPortfolioContent() {
 
 function normalisePortfolioContent(content) {
   const defaults = createDefaultPortfolioContent();
-  const projects = Array.isArray(content?.projects) ? content.projects : defaults.projects;
+  const savedProjects = Array.isArray(content?.projects) ? content.projects : defaults.projects;
+  // PasyenTrack was removed from the portfolio; drop it from older saved content too.
+  const projects = savedProjects.filter((project) => project?.title !== 'PasyenTrack');
   const timeline = Array.isArray(content?.earlyChapters?.timeline) ? content.earlyChapters.timeline : defaults.earlyChapters.timeline;
   const carousel = Array.isArray(content?.earlyChapters?.carousel) ? content.earlyChapters.carousel : defaults.earlyChapters.carousel;
   const hasOutdatedRoadmap = timeline.some((item) => ['perspective', 'focused-learning', 'always-learning'].includes(item.id));
