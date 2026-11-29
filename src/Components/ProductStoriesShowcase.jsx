@@ -1,13 +1,6 @@
 import React from 'react';
 import '../Styles/ProductStoriesPage.css';
-
-function isRealProject(project) {
-  if (project?.placeholder) return true;
-  if (!project?.title) return false;
-  const content = `${project.title} ${project.summary || ''}`.toLowerCase();
-  return project.title.toLowerCase() !== 'project two'
-    && !content.includes('future home for an experiment');
-}
+import { isShowcaseProject, projectMonogram } from '../data/projectFilters';
 
 function StoryLinks({ project }) {
   if (!project.github && !project.liveDemo && !project.caseStudy) return null;
@@ -23,7 +16,7 @@ function StoryLinks({ project }) {
 
 function ProductStoriesShowcase({ featuredProject, screens, projects, onOpenFeatured, emailHref }) {
   const visibleProjects = projects
-    .filter(isRealProject)
+    .filter(isShowcaseProject)
     .filter((project) => project.title !== featuredProject.title);
   const [primaryScreen, ...supportingScreens] = screens.slice(1);
 
@@ -71,29 +64,27 @@ function ProductStoriesShowcase({ featuredProject, screens, projects, onOpenFeat
         </article>
       </section>
 
-      <section className="more-product-stories" aria-labelledby="more-product-stories-title">
-        <header className="more-product-stories-heading">
-          <p className="eyebrow">Supporting work</p>
-          <h2 id="more-product-stories-title">More product stories</h2>
-          <p>Projects, systems, and experiments I&apos;ve built along the way.</p>
-        </header>
-        <div className={`more-product-stories-grid${visibleProjects.length === 1 ? ' is-single' : ''}`}>
-          {visibleProjects.map((project) => {
-            const hasStory = Boolean(project.github || project.liveDemo || project.caseStudy);
-            return (
+      {visibleProjects.length > 0 && (
+        <section className="more-product-stories" aria-labelledby="more-product-stories-title">
+          <header className="more-product-stories-heading">
+            <p className="eyebrow">Supporting work</p>
+            <h2 id="more-product-stories-title">More product stories</h2>
+            <p>Projects, systems, and experiments I&apos;ve built along the way.</p>
+          </header>
+          <div className={`more-product-stories-grid${visibleProjects.length === 1 ? ' is-single' : ''}`}>
+            {visibleProjects.map((project) => (
               <article className="product-story-card glass-panel" key={project.id || project.title}>
                 <div className={project.image ? 'product-story-card-media has-image' : 'product-story-card-media'}>
                   {project.image ? (
                     <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
                   ) : (
                     <>
-                      <span>{project.number || '—'}</span>
+                      <span aria-hidden="true">{projectMonogram(project)}</span>
                       {project.stack?.length > 0 && <small>{project.stack.slice(0, 2).join(' + ')}</small>}
                     </>
                   )}
                 </div>
                 <div className="product-story-card-copy">
-                  {project.number && <p className="project-number">{project.number}</p>}
                   <h3>{project.title}</h3>
                   {project.summary && <p>{project.summary}</p>}
                   {project.stack?.length > 0 && (
@@ -101,18 +92,13 @@ function ProductStoriesShowcase({ featuredProject, screens, projects, onOpenFeat
                       {project.stack.map((item) => <li key={item}>{item}</li>)}
                     </ul>
                   )}
-                  {hasStory ? <StoryLinks project={project} /> : (
-                    <div className="product-story-coming-soon">
-                      <span>Coming soon</span>
-                      <p>Case study currently being documented.</p>
-                    </div>
-                  )}
+                  <StoryLinks project={project} />
                 </div>
               </article>
-            );
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       {emailHref && (
         <section className="product-stories-closing" aria-label="Contact Chad">

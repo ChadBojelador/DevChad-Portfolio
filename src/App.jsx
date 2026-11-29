@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import { flushSync } from 'react-dom';
 import AdminPanel from './Components/AdminPanel';
 import { AboutSkills, Contact, Highlights, SiteFooter } from './Components/HomeSections';
 import PortfolioAssistant from './Components/PortfolioAssistant';
@@ -200,108 +200,22 @@ function getInitialSection() {
   return navSections.some((section) => section.id === sectionId) ? sectionId : null;
 }
 
-function useGsapSmoothScroll(enabled) {
-  const targetScrollRef = useRef(0);
-  const currentScrollRef = useRef(0);
-  const scrollTweenRef = useRef(null);
+function getInitialTheme() {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+  } catch {
+    // Storage can be unavailable (private mode); fall back to the system preference.
+  }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
 
-  const scrollToPosition = useCallback((top, { immediate = false } = {}) => {
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const nextScroll = Math.min(maxScroll, Math.max(0, top));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    scrollTweenRef.current?.kill();
-    if (immediate || reduceMotion) {
-      targetScrollRef.current = nextScroll;
-      currentScrollRef.current = nextScroll;
-      window.scrollTo({ top: nextScroll, behavior: 'auto' });
-      return;
-    }
-
-    const scrollProxy = { value: window.scrollY };
-    scrollTweenRef.current = gsap.to(scrollProxy, {
-      value: nextScroll,
-      duration: 0.78,
-      ease: 'power3.out',
-      overwrite: true,
-      onUpdate: () => {
-        targetScrollRef.current = scrollProxy.value;
-        currentScrollRef.current = scrollProxy.value;
-        window.scrollTo({ top: scrollProxy.value, behavior: 'auto' });
-      },
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!enabled) return undefined;
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desktopViewport = window.matchMedia('(min-width: 701px)');
-    let tickerActive = false;
-
-    const syncScrollPosition = () => {
-      if (Math.abs(window.scrollY - currentScrollRef.current) <= 1) return;
-      targetScrollRef.current = window.scrollY;
-      currentScrollRef.current = window.scrollY;
-    };
-
-    const stopTicker = () => {
-      if (!tickerActive) return;
-      gsap.ticker.remove(renderScroll);
-      tickerActive = false;
-    };
-
-    const renderScroll = () => {
-      const distance = targetScrollRef.current - currentScrollRef.current;
-      if (Math.abs(distance) < 0.5) {
-        currentScrollRef.current = targetScrollRef.current;
-        window.scrollTo({ top: targetScrollRef.current, behavior: 'auto' });
-        stopTicker();
-        return;
-      }
-
-      currentScrollRef.current += distance * 0.14;
-      window.scrollTo({ top: currentScrollRef.current, behavior: 'auto' });
-    };
-
-    const startTicker = () => {
-      if (tickerActive) return;
-      tickerActive = true;
-      gsap.ticker.add(renderScroll);
-    };
-
-    const shouldPreserveNativeScroll = (target) => {
-      if (!(target instanceof Element)) return false;
-      return Boolean(target.closest('.depth-carousel, .experience-gallery-track, .custom-scrollbar'));
-    };
-
-    const handleWheel = (event) => {
-      if (reduceMotion.matches || !desktopViewport.matches || event.defaultPrevented || event.ctrlKey || event.metaKey) return;
-      if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || shouldPreserveNativeScroll(event.target)) return;
-
-      event.preventDefault();
-      const multiplier = event.deltaMode === 1 ? 24 : 1;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const baseScroll = tickerActive ? targetScrollRef.current : window.scrollY;
-      targetScrollRef.current = Math.min(maxScroll, Math.max(0, baseScroll + event.deltaY * multiplier));
-      if (!tickerActive) currentScrollRef.current = window.scrollY;
-      startTicker();
-    };
-
-    targetScrollRef.current = window.scrollY;
-    currentScrollRef.current = window.scrollY;
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('scroll', syncScrollPosition, { passive: true });
-
-    return () => {
-      stopTicker();
-      scrollTweenRef.current?.kill();
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('scroll', syncScrollPosition);
-    };
-  }, [enabled]);
-
-  return scrollToPosition;
+function smoothScrollTo(top, { immediate = false } = {}) {
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const nextScroll = Math.min(maxScroll, Math.max(0, top));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: nextScroll, behavior: immediate || reduceMotion ? 'auto' : 'smooth' });
+  return nextScroll;
 }
 
 function App() {
@@ -310,7 +224,7 @@ function App() {
   const [hasEntered, setHasEntered] = useState(() => sessionStorage.getItem(WELCOME_SESSION_KEY) === 'true' || hasDeepLink());
   const [isWelcomeLeaving, setIsWelcomeLeaving] = useState(false);
   const [isAudioEnabled, setIsAudioEnabled] = useState(() => sessionStorage.getItem(AUDIO_ENABLED_SESSION_KEY) === 'true');
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(getInitialTheme);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isHeroDocked, setIsHeroDocked] = useState(false);
   const [isHomeRestored, setIsHomeRestored] = useState(false);
@@ -320,7 +234,7 @@ function App() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const [activeSection, setActiveSection] = useState(null);
   const [pendingSection, setPendingSection] = useState(getInitialSection);
-  const smoothScrollTo = useGsapSmoothScroll(hasEntered && activePage === 'home');
+  const dockLockRef = useRef(null);
   const earlyChapterRoadmapItems = getOrderedRoadmapItems(portfolioContent);
   const presentation = portfolioContent.presentation;
 
@@ -332,9 +246,22 @@ function App() {
     const section = document.getElementById(sectionId);
     if (!section) return;
 
+    // On desktop the hero docks into a sidebar once the page scrolls, which moves the
+    // content up. Dock it first and keep it docked during the scroll, so the target is
+    // measured against the layout we will land in.
+    const desktopViewport = window.matchMedia('(min-width: 901px)').matches;
+    if (desktopViewport) {
+      dockLockRef.current = { target: null, timeout: window.setTimeout(() => {
+        dockLockRef.current = null;
+        setIsHeroDocked(window.matchMedia('(min-width: 901px)').matches && window.scrollY > 36);
+      }, 1500) };
+      flushSync(() => setIsHeroDocked(true));
+    }
+
     const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset);
-  }, [smoothScrollTo]);
+    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset);
+    if (dockLockRef.current) dockLockRef.current.target = target;
+  }, []);
 
   // Nav links work from the detail pages too: go home first, then scroll.
   const navigateToSection = useCallback((sectionId) => {
@@ -358,7 +285,7 @@ function App() {
       return;
     }
     smoothScrollTo(0);
-  }, [activePage, smoothScrollTo]);
+  }, [activePage]);
 
   const openDetailPage = useCallback((page) => {
     const hash = detailPageHashes[page];
@@ -395,15 +322,11 @@ function App() {
     if (!pendingSection || activePage !== 'home') return undefined;
 
     const animationFrame = window.requestAnimationFrame(() => {
-      const section = document.getElementById(pendingSection);
-      if (section) {
-        const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-        window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - offset, behavior: 'auto' });
-      }
+      scrollToSection(pendingSection);
       setPendingSection(null);
     });
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [pendingSection, activePage]);
+  }, [pendingSection, activePage, scrollToSection]);
 
   useEffect(() => {
     if (activePage !== 'home' || !('IntersectionObserver' in window)) return undefined;
@@ -425,7 +348,11 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // The theme still applies for this visit if storage is unavailable.
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -478,6 +405,15 @@ function App() {
     let animationFrame;
 
     const updateHeroPosition = () => {
+      const dockLock = dockLockRef.current;
+      if (dockLock && (dockLock.target === null || Math.abs(window.scrollY - dockLock.target) > 2)) {
+        animationFrame = undefined;
+        return;
+      }
+      if (dockLock) {
+        window.clearTimeout(dockLock.timeout);
+        dockLockRef.current = null;
+      }
       const shouldDock = desktopViewport.matches && window.scrollY > 36;
       setIsHeroDocked((currentState) => currentState === shouldDock ? currentState : shouldDock);
       animationFrame = undefined;
@@ -1141,8 +1077,6 @@ function GInsightsStoryDialog({ onClose }) {
 }
 
 function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
-  const [isCertificatesOpen, setIsCertificatesOpen] = useState(false);
-
   return (
     <div className="detail-page-content">
       <DetailPageHeader
@@ -1176,52 +1110,10 @@ function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
                 <h2>{item.title}</h2>
                 {item.date && <p className="roadmap-stop-date"><time>{item.date}</time></p>}
                 <p>{item.description}</p>
-                {item.id === 'always-learning' && (
-                  <button className="roadmap-certificates-button" type="button" onClick={() => setIsCertificatesOpen(true)}>
-                    See certificates <span aria-hidden="true">→</span>
-                  </button>
-                )}
               </div>
             </div>
           </article>
         ))}
-      </section>
-      {isCertificatesOpen && <CertificatesDialog onClose={() => setIsCertificatesOpen(false)} />}
-    </div>
-  );
-}
-
-function CertificatesDialog({ onClose }) {
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [onClose]);
-
-  return (
-    <div className="certificates-dialog-backdrop" role="presentation" onMouseDown={onClose}>
-      <section className="certificates-dialog" role="dialog" aria-modal="true" aria-labelledby="certificates-dialog-title" onMouseDown={(event) => event.stopPropagation()}>
-        <div className="certificates-dialog-header">
-          <div>
-            <p className="eyebrow">Always learning</p>
-            <h2 id="certificates-dialog-title">Certificates</h2>
-          </div>
-          <button className="certificates-dialog-close" type="button" onClick={onClose} aria-label="Close certificates">×</button>
-        </div>
-        <div className="certificates-macbook" aria-label="Certificate displayed in a MacBook-style frame">
-          <div className="certificates-macbook-screen">
-            <div className="certificates-macbook-toolbar" aria-hidden="true">
-              <span /><span /><span />
-              <p>Learning credentials</p>
-            </div>
-            <div className="certificates-macbook-display">
-              <img src="/Learning/asean.png" alt="ASEAN learning certificate" />
-            </div>
-          </div>
-          <div className="certificates-macbook-base" aria-hidden="true"><span /></div>
-        </div>
       </section>
     </div>
   );
