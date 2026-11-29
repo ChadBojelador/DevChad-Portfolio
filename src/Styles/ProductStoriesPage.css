@@ -54,9 +54,6 @@
 .product-story-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 1.15rem; }
 .product-story-links a { color: var(--accent); font-size: clamp(0.76rem, 0.65vw, 0.86rem); font-weight: 820; text-decoration: none; }
 .product-story-links a:hover { text-decoration: underline; }
-.product-story-coming-soon { margin-top: auto; padding-top: 1.15rem; }
-.product-story-coming-soon span { display: inline-flex; padding: 0.38rem 0.58rem; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--surface-strong) 68%, transparent); font-size: 0.68rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
-.product-story-coming-soon p { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
 
 .product-stories-closing { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(1rem, 1.6vw, 1.35rem) 0; margin-top: clamp(4.5rem, 7vw, 7rem); border-top: 1px solid var(--line); }
 .product-stories-closing p { margin: 0; color: var(--muted); font-size: clamp(0.88rem, 0.78vw, 1rem); }
