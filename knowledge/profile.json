@@ -1,9 +1,30 @@
 [
   {
     "type": "biography",
-    "title": "Chad — AI Engineer portfolio",
+    "title": "About Chad",
     "slug": "chad-profile",
-    "content": "Chad is building toward AI engineering through thoughtful, human-centered products. His portfolio focuses on full-stack AI applications, product thinking, collaborative builds, and making technology useful for real people.",
-    "metadata": {"categories": ["AI engineering", "human-centered technology", "full-stack applications"]}
+    "content": "Chad Bojelador is a Bachelor of Science in Information Technology (BSIT) student majoring in Business Analytics at Batangas State University, The National Engineering University, Alangilan campus. He is working toward full-stack and AI engineer roles. His portfolio focuses on full-stack AI applications, product thinking, collaborative builds, and making technology useful for real people.",
+    "metadata": {"categories": ["about", "AI engineering", "full-stack development", "career goals"], "alwaysInclude": true}
+  },
+  {
+    "type": "education",
+    "title": "Education",
+    "slug": "education",
+    "content": "Chad studies at Batangas State University, The National Engineering University (BatStateU), Alangilan campus. His degree is a Bachelor of Science in Information Technology with a major in Business Analytics. The portfolio does not list his year level, expected graduation date, grades, or awards from school.",
+    "metadata": {"categories": ["education", "university", "degree", "business analytics"]}
+  },
+  {
+    "type": "career",
+    "title": "Roles Chad is looking for",
+    "slug": "career-goals",
+    "content": "Chad is targeting full-stack developer and AI engineer roles. The portfolio does not state a location preference, availability date, or employment type, so visitors should contact him directly about those details.",
+    "metadata": {"categories": ["hiring", "career goals", "full-stack", "AI engineer"]}
+  },
+  {
+    "type": "contact",
+    "title": "How to contact Chad",
+    "slug": "contact",
+    "content": "Visitors can reach Chad through the links on his portfolio: GitHub (github.com/ChadBojelador), email (chadbojelador9@gmail.com), and LinkedIn (linkedin.com/in/chad-bojelador). A résumé is not yet published on the portfolio.",
+    "metadata": {"categories": ["contact", "email", "GitHub", "LinkedIn", "résumé"]}
   }
 ]

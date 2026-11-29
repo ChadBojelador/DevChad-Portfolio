@@ -13,8 +13,9 @@ create table if not exists public.portfolio_knowledge (
   updated_at timestamptz not null default now()
 );
 
-create index if not exists portfolio_knowledge_embedding_idx
-  on public.portfolio_knowledge using ivfflat (embedding extensions.vector_cosine_ops) with (lists = 50);
+-- No vector index on purpose: an exact scan is fast and fully accurate at this size.
+-- If the table ever grows past ~10,000 rows, add one:
+--   create index on public.portfolio_knowledge using hnsw (embedding extensions.vector_cosine_ops);
 
 create or replace function public.match_portfolio_knowledge(
   query_embedding extensions.vector(1536),

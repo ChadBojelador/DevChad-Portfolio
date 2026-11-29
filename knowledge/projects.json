@@ -4,6 +4,13 @@
     "title": "GInsights in GCash for Business",
     "slug": "ginsights",
     "content": "GInsights is a financial decision-partner concept built for GCash for Business as part of ImaGnation 2026. Its prototype turns business cash-flow information into practical guidance: a loan-risk view, a safe payment amount, break-even context, a cash calendar, and clear recommendations. The project emphasizes product thinking, approachable financial explanations, and using AI-informed guidance to support small-business decisions. It was a team project by IThink, and Chad was the Project Leader.",
-    "metadata": {"projectSlug": "ginsights", "href": "#product-stories", "shortDescription": "AI-informed financial guidance concept for small businesses.", "technologies": ["Product prototyping", "JavaScript"], "categories": ["fintech", "AI-informed guidance", "product design", "cash flow"]}
+    "metadata": {"projectSlug": "ginsights", "href": "#product-stories", "shortDescription": "AI-informed financial guidance concept for small businesses.", "technologies": ["Product prototyping", "JavaScript"], "categories": ["fintech", "AI-informed guidance", "product design", "cash flow", "leadership"]}
+  },
+  {
+    "type": "project",
+    "title": "This portfolio and its AI assistant",
+    "slug": "portfolio-site",
+    "content": "Chad's portfolio site is a React and Vite web app. Its built-in assistant is a retrieval-augmented generation (RAG) chat: a FastAPI backend embeds the visitor's question with Gemini, finds the closest portfolio facts in a Supabase Postgres table using pgvector, and streams a grounded Gemini answer back to the browser. API keys stay on the server, answers are limited to portfolio facts, and a set of evaluation questions checks answer quality and refusals.",
+    "metadata": {"technologies": ["React", "Vite", "Python", "FastAPI", "Gemini", "Supabase", "pgvector", "RAG"], "categories": ["full-stack", "AI engineering", "LLM applications", "RAG"]}
   }
 ]
