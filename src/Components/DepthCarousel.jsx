@@ -12,6 +12,8 @@ const DEFAULT_ITEMS = [
 ];
 
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const normalizeItem = it => (typeof it === 'string' ? { image: it, alt: '' } : it);
 
 const DepthCarousel = ({
@@ -61,7 +63,8 @@ const DepthCarousel = ({
   const reducedRef = useRef(false);
 
   const [active, setActive] = useState(0);
-  const [likedItems, setLikedItems] = useState(() => new Set());
+  const [isPaused, setIsPaused] = useState(false);
+  const [reducedMotion] = useState(prefersReducedMotion);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -153,7 +156,10 @@ const DepthCarousel = ({
       el.style.opacity = opacity.toFixed(3);
       el.style.filter = `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`;
       el.style.zIndex = String(zi);
-      el.style.pointerEvents = shown && opacity > 0.05 ? 'auto' : 'none';
+      const visible = shown && opacity > 0.05;
+      el.style.pointerEvents = visible ? 'auto' : 'none';
+      // Off-screen slides leave the tab order and the accessibility tree.
+      if (el.inert === visible) el.inert = !visible;
 
       const ov = overlayRefs.current[i];
       if (ov) ov.style.opacity = isStory ? '0' : clamp(back * cfg.falloff * 1.25, 0, 0.86).toFixed(3);
@@ -226,6 +232,8 @@ const DepthCarousel = ({
         cfg.variant === 'story' ? 0.28 : 0.4,
         1
       );
+      // Lets overlay text counter the card scale so it stays readable on small screens.
+      root.style.setProperty('--dc-scale', scaleRef.current.toFixed(3));
       layout(posRef.current);
     });
     ro.observe(root);
@@ -333,19 +341,9 @@ const DepthCarousel = ({
     setFocus(index, true);
   }, [setFocus]);
 
-  const toggleLike = useCallback((event, index) => {
-    event.stopPropagation();
-    setLikedItems(previous => {
-      const next = new Set(previous);
-      if (next.has(index)) next.delete(index);
-      else next.add(index);
-      return next;
-    });
-  }, []);
-
   useEffect(() => {
-    reducedRef.current = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!autoplay || reducedRef.current || count < 2) return;
+    reducedRef.current = reducedMotion;
+    if (!autoplay || isPaused || reducedMotion || count < 2) return;
     const root = rootRef.current;
     let hovered = false;
     let focused = false;
@@ -383,7 +381,7 @@ const DepthCarousel = ({
       root?.removeEventListener('focusin', onFocusIn);
       root?.removeEventListener('focusout', onFocusOut);
     };
-  }, [autoplay, autoplayDelay, count, navigateBy]);
+  }, [autoplay, autoplayDelay, count, isPaused, navigateBy, reducedMotion]);
 
   useEffect(() => {
     layout(posRef.current);
@@ -417,9 +415,9 @@ const DepthCarousel = ({
             className="depth-carousel__card"
             ref={el => (cardRefs.current[i] = el)}
             style={{ width: cardWidth, height: cardHeight, borderRadius: radius, opacity: i === 0 ? 1 : 0 }}
+            role="group"
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${count}`}
-            aria-hidden={active !== i}
+            aria-label={item.caption ? `${i + 1} of ${count}: ${item.caption}` : `${i + 1} of ${count}`}
             onClick={() => onCardClick(i)}>
             <img
               className="depth-carousel__img"
@@ -430,22 +428,28 @@ const DepthCarousel = ({
               className="depth-carousel__tint"
               ref={el => (overlayRefs.current[i] = el)}
               style={{ background: tint }} />
-            {variant === 'story' && (
-              <div className="depth-carousel__story-interface">
-                <button
-                  className={likedItems.has(i) ? 'depth-carousel__story-like is-liked' : 'depth-carousel__story-like'}
-                  type="button"
-                  aria-label={likedItems.has(i) ? `Unlike story ${i + 1}` : `Like story ${i + 1}`}
-                  aria-pressed={likedItems.has(i)}
-                  onClick={event => toggleLike(event, i)}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.4 5.4 0 0 0-7.6 0L12 5.9l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.7a5.4 5.4 0 0 0 0-7.6Z" /></svg>
-                </button>
-              </div>
+            {item.caption && (
+              <p className="depth-carousel__caption" aria-hidden="true">{item.caption}</p>
             )}
           </div>
         ))}
       </div>
+
+      {autoplay && !reducedMotion && count > 1 && (
+        <button
+          type="button"
+          className="depth-carousel__pause"
+          aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+          aria-pressed={isPaused}
+          onPointerDown={event => event.stopPropagation()}
+          onClick={() => setIsPaused(previous => !previous)}>
+          {isPaused ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          )}
+        </button>
+      )}
 
       {showControls && count > 1 && (
         <>
@@ -454,7 +458,7 @@ const DepthCarousel = ({
             className="depth-carousel__arrow depth-carousel__arrow--prev"
             aria-label="Previous slide"
             onClick={() => navigateBy(-1)}>
-            <svg viewBox="0 24" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path
                 d="M15 5l-7 7 7 7"
                 fill="none"
@@ -469,7 +473,7 @@ const DepthCarousel = ({
             className="depth-carousel__arrow depth-carousel__arrow--next"
             aria-label="Next slide"
             onClick={() => navigateBy(1)}>
-            <svg viewBox="0 24" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path
                 d="M9 5l7 7-7 7"
                 fill="none"
@@ -491,7 +495,7 @@ const DepthCarousel = ({
               role="tab"
               aria-selected={active === i}
               aria-label={`Go to slide ${i + 1}`}
-              className={`depth-carousel__dot${active === i ? 'is-active' : ''}`}
+              className={`depth-carousel__dot${active === i ? ' is-active' : ''}`}
               onClick={() => setFocus(i, true)} />
           ))}
         </div>

@@ -61,12 +61,12 @@ export const experienceItems = [
     images: [
       {
         src: '/early-chapters/globe.jpg',
-        alt: 'Globe visual representing a broad perspective on technology and collaboration.',
+        alt: 'Chad taking a selfie in front of the Globe Launchpad Student Grants Pitch Day screen.',
         label: 'A wider view',
       },
       {
         src: '/early-chapters/hackfest.jpg',
-        alt: 'Hackfest event visual.',
+        alt: 'Chad giving a thumbs-up on stage in front of the HackFest 2026: AXIS screen.',
         label: 'Hackfest moments',
       },
     ],
@@ -99,11 +99,13 @@ export const contactLinks = [
 export const earlyChapterCarouselItems = [
   {
     image: '/early-chapters/globe.jpg',
-    alt: 'Globe visual representing a broad perspective on technology and collaboration.',
+    alt: 'Chad taking a selfie in front of the Globe Launchpad Student Grants Pitch Day screen.',
+    caption: 'Globe Launchpad Student Grants Pitch 2026',
   },
   {
     image: '/early-chapters/hackfest.jpg',
-    alt: 'Hackfest event visual.',
+    alt: 'Chad giving a thumbs-up on stage in front of the HackFest 2026: AXIS screen.',
+    caption: 'Hackfest',
   },
 ];
 
@@ -121,7 +123,7 @@ export const earlyChapterTimeline = [
     order: 1,
     description: 'IThink began by bringing together people with complementary skills and perspectives, creating a team ready to turn shared ideas into meaningful projects.',
     image: '/early-chapters/formingithink.jpg',
-    alt: 'IThink team forming together.',
+    alt: 'Eight students on stage at GDG Glitch Hunt, in front of a screen announcing team IThink in 3rd place.',
   },
   {
     eyebrow: '02 · build together',
@@ -130,7 +132,7 @@ export const earlyChapterTimeline = [
     order: 2,
     description: 'IThink brought its mix of strengths to Hackfest, moving from early ideas to a focused build through collaboration, feedback, and fast-paced problem solving.',
     image: '/early-chapters/hackfest.jpg',
-    alt: 'Hackfest event visual.',
+    alt: 'Chad giving a thumbs-up on stage in front of the HackFest 2026: AXIS screen.',
   },
   {
     eyebrow: '03 · competition',
@@ -139,7 +141,7 @@ export const earlyChapterTimeline = [
     order: 3,
     description: 'At Technofusion 2026, IThink returned to competition with Project Alitaptap—another opportunity to shape a shared idea into a focused team project.',
     image: '/early-chapters/techno.jpg',
-    alt: 'Project Alitaptap at Technofusion 2026.',
+    alt: 'Four students in matching blue shirts presenting Project Alitaptap, with the Alitaptap title on the screen behind them.',
   },
   {
     eyebrow: '04 · community',
@@ -148,7 +150,7 @@ export const earlyChapterTimeline = [
     order: 4,
     description: 'Through the GDG Campus Loyola Hackfest coaching program, I connected with Accenture professionals and gained practical perspectives from people working in the industry.',
     image: '/early-chapters/gdg.jpg',
-    alt: 'GDG Campus Loyola Hackfest coaching program.',
+    alt: 'A smiling group selfie around an outdoor table during the GDG Campus Loyola Hackfest coaching program.',
   },
   {
     eyebrow: '05 · recognition',
@@ -157,7 +159,7 @@ export const earlyChapterTimeline = [
     order: 5,
     description: 'At the Globe Launchpad Student Grants Pitch 2026, the team secured second place—a meaningful milestone that affirmed both the pitch and the potential of the idea.',
     image: '/early-chapters/globe.jpg',
-    alt: 'Globe Launchpad Student Grants Pitch 2026.',
+    alt: 'Chad taking a selfie in front of the Globe Launchpad Student Grants Pitch Day screen.',
   },
   {
     eyebrow: '06 · product thinking',
