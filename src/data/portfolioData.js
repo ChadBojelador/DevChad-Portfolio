@@ -31,8 +31,11 @@ export const technologies = skillGroups.flatMap((group) => group.items);
 export const projects = [
   {
     id: 'mesa-ai',
-    title: 'MESA · Menu, Electronic Ordering, Service, and Analytics',
-    summary: 'Restaurant ordering and analytics platform: customers order from a table QR, cashiers scan to confirm payment, the kitchen works from a live display, and owners get KPI dashboards with Gemini-powered insights grounded in server-computed numbers.',
+    // Featured projects rotate in the home-page showcase after GInsights.
+    featured: true,
+    title: 'MESA-AI',
+    summary: 'Menu, Electronic Ordering, Service, and Analytics: a restaurant platform where customers order from a table QR, cashiers scan to confirm payment, the kitchen works from a live display, and owners see the numbers.',
+    solution: 'The backend computes every KPI (gross profit, peak hours, forecasts and menu engineering), and Gemini only explains those verified results, with a deterministic fallback when the model is unavailable.',
     stack: ['React', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Gemini API'],
     role: 'Full Stack & AI Engineer (team of 3)',
     image: '/projects/mesa/mesa-owner-dashboard.png',

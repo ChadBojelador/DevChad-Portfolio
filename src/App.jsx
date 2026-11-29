@@ -796,7 +796,10 @@ function Projects({ onOpenPage, presentation, projects }) {
         onAction={onOpenPage}
       />
       <ProjectShowcase
-        featuredProject={presentation.storyFeature}
+        featuredProjects={[
+          { ...presentation.storyFeature, id: 'ginsights', opensStory: true },
+          ...projects.filter((project) => project.featured),
+        ]}
         projects={projects}
         onOpenFeatured={onOpenPage}
       />
