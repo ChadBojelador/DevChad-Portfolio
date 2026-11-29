@@ -849,7 +849,7 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
           <h1 id="hero-title">Meet Chad!</h1>
           <p className="hero-role">AI Engineer &amp; full-stack developer.</p>
           {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}
-          <p className="hero-description">I build useful, human-centered AI products from idea to launch.</p>
+          <p className="hero-description">Analytics taught me to measure what matters. Engineering lets me ship it.</p>
           <div className="hero-actions">
             <SpecularButton
               className="brand-specular-button--primary"
