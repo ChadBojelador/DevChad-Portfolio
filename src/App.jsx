@@ -1125,8 +1125,6 @@ function GInsightsStoryDialog({ onClose }) {
 }
 
 function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
-  const [isCertificatesOpen, setIsCertificatesOpen] = useState(false);
-
   return (
     <div className="detail-page-content">
       <DetailPageHeader
@@ -1159,52 +1157,10 @@ function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
                 <p className="eyebrow">{item.eyebrow}</p>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>
-                {item.id === 'always-learning' && (
-                  <button className="roadmap-certificates-button" type="button" onClick={() => setIsCertificatesOpen(true)}>
-                    See certificates <span aria-hidden="true">→</span>
-                  </button>
-                )}
               </div>
             </div>
           </article>
         ))}
-      </section>
-      {isCertificatesOpen && <CertificatesDialog onClose={() => setIsCertificatesOpen(false)} />}
-    </div>
-  );
-}
-
-function CertificatesDialog({ onClose }) {
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [onClose]);
-
-  return (
-    <div className="certificates-dialog-backdrop" role="presentation" onMouseDown={onClose}>
-      <section className="certificates-dialog" role="dialog" aria-modal="true" aria-labelledby="certificates-dialog-title" onMouseDown={(event) => event.stopPropagation()}>
-        <div className="certificates-dialog-header">
-          <div>
-            <p className="eyebrow">Always learning</p>
-            <h2 id="certificates-dialog-title">Certificates</h2>
-          </div>
-          <button className="certificates-dialog-close" type="button" onClick={onClose} aria-label="Close certificates">×</button>
-        </div>
-        <div className="certificates-macbook" aria-label="Certificate displayed in a MacBook-style frame">
-          <div className="certificates-macbook-screen">
-            <div className="certificates-macbook-toolbar" aria-hidden="true">
-              <span /><span /><span />
-              <p>Learning credentials</p>
-            </div>
-            <div className="certificates-macbook-display">
-              <img src="/Learning/asean.png" alt="ASEAN learning certificate" />
-            </div>
-          </div>
-          <div className="certificates-macbook-base" aria-hidden="true"><span /></div>
-        </div>
       </section>
     </div>
   );

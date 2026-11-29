@@ -1,5 +1,6 @@
 import React from 'react';
 import '../Styles/ProjectShowcase.css';
+import { isShowcaseProject, projectMonogram } from '../data/projectFilters';
 
 function ProjectLinks({ project, onOpenCaseStudy }) {
   if (!project.github && !project.liveDemo && !project.caseStudy && !onOpenCaseStudy) return null;
@@ -38,16 +39,9 @@ function ProjectMeta({ project }) {
   );
 }
 
-function isPortfolioReady(project) {
-  if (project?.placeholder) return true;
-  if (!project?.title) return false;
-  const content = `${project.title} ${project.summary || ''}`.toLowerCase();
-  return !content.includes('future home for an experiment');
-}
-
 function ProjectShowcase({ featuredProject, projects, onOpenFeatured }) {
   const secondaryProjects = projects
-    .filter(isPortfolioReady)
+    .filter(isShowcaseProject)
     .filter((project) => project.title !== featuredProject.title);
   const featuredSummary = featuredProject.problem || featuredProject.summary || featuredProject.description;
   const featuredSolution = featuredProject.solution || featuredProject.details;
@@ -64,7 +58,6 @@ function ProjectShowcase({ featuredProject, projects, onOpenFeatured }) {
           <span className="project-showcase-feature-label">Featured project</span>
         </div>
         <div className="project-showcase-feature-copy">
-          <p className="project-number">{featuredProject.number || '01'}</p>
           <h3>{featuredProject.title}</h3>
           {featuredSummary && <p className="project-showcase-lead">{featuredSummary}</p>}
           {featuredSolution && featuredSolution !== featuredSummary && (
@@ -93,10 +86,9 @@ function ProjectShowcase({ featuredProject, projects, onOpenFeatured }) {
             {secondaryProjects.map((project) => (
               <article className="project-showcase-card glass-panel magnetic-bento-card" key={project.id || project.title}>
                 <div className="project-showcase-card-media">
-                  {project.image ? <img src={project.image} alt={`${project.title} preview`} loading="lazy" /> : <span>{project.number || '—'}</span>}
+                  {project.image ? <img src={project.image} alt={`${project.title} preview`} loading="lazy" /> : <span aria-hidden="true">{projectMonogram(project)}</span>}
                 </div>
                 <div className="project-showcase-card-copy">
-                  {project.number && <p className="project-number">{project.number}</p>}
                   <h4>{project.title}</h4>
                   {project.summary && <p>{project.summary}</p>}
                   {project.stack?.length > 0 && <ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>}
