@@ -152,7 +152,7 @@ export const earlyChapterTimeline = [
     highlight: { rank: 2, event: 'GCash ImaGnation 2026', result: 'Led GInsights as project leader' },
     order: 6,
     description: 'IThink developed GInsights for ImaGnation 2026, with Chad as project leader. The build strengthened how we approach product thinking, teamwork, and iteration.',
-    image: '/projects/ginsight/ginsight 1.png',
+    image: '/projects/ginsight/ginsight-1.webp',
     alt: 'GInsights project screen for ImaGnation 2026.',
   },
 ];

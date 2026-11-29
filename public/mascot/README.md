@@ -1,5 +1,8 @@
 # Mascot images
 
-Put the main hero mascot image in this folder as `chad-mascot.png`.
+- `chad-mascot-wave.webp` is the hero mascot. `src/App.jsx` loads it through `mascotSrc`, with `chad-mascot.png` (the full-size original) as the fallback.
+- `chatmascot.webp` is the chat assistant avatar (`chatMascotSrc`).
+- `chad-mascot.webp` is an alternate pose (arms crossed) that the site does not currently use.
+- `sounds/` holds the background music and click sound.
 
-The portfolio reads it from `/mascot/chad-mascot.png`. PNG, WebP, or JPG work; if you use another format, update `mascotSrc` in `src/App.jsx`.
+The social preview image is `public/social-card.png` (1200×630).

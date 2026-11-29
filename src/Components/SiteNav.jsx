@@ -33,7 +33,7 @@ function NavLinks({ activeSection, onNavigate, resumeUrl, onAfterNavigate }) {
   );
 }
 
-export function NavControls({ theme, onToggleTheme, isAudioEnabled, onToggleAudio, onOpenAdmin }) {
+export function NavControls({ theme, onToggleTheme, isAudioEnabled, onToggleAudio }) {
   const nextTheme = theme === 'light' ? 'dark' : 'light';
 
   return (
@@ -57,18 +57,6 @@ export function NavControls({ theme, onToggleTheme, isAudioEnabled, onToggleAudi
       >
         <span className="audio-toggle-label">{isAudioEnabled ? 'Sound on' : 'Sound off'}</span>
       </button>
-      {onOpenAdmin && (
-        <button
-          className="icon-button admin-mode-button"
-          type="button"
-          onClick={onOpenAdmin}
-          aria-label="Open admin controls"
-          title="Open admin controls"
-        >
-          <span aria-hidden="true">✎</span>
-          <span className="admin-mode-label">Edit</span>
-        </button>
-      )}
     </div>
   );
 }
