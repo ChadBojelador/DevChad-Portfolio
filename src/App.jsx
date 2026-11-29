@@ -565,24 +565,10 @@ function CustomScrollbar({ onScrollTo }) {
     event.currentTarget.releasePointerCapture?.(event.pointerId);
   }
 
-  function handleKeyDown(event) {
-    const pageAmount = Math.max(120, Math.round(window.innerHeight * 0.82));
-    let nextScroll;
-
-    if (event.key === 'ArrowDown') nextScroll = window.scrollY + 80;
-    if (event.key === 'ArrowUp') nextScroll = window.scrollY - 80;
-    if (event.key === 'PageDown') nextScroll = window.scrollY + pageAmount;
-    if (event.key === 'PageUp') nextScroll = window.scrollY - pageAmount;
-    if (event.key === 'Home') nextScroll = 0;
-    if (event.key === 'End') nextScroll = metrics.maxScroll;
-    if (nextScroll === undefined) return;
-
-    event.preventDefault();
-    onScrollTo(nextScroll);
-  }
-
   return (
-    <aside className={metrics.maxScroll ? 'custom-scrollbar' : 'custom-scrollbar is-inactive'} aria-label="Page navigation" aria-hidden={!metrics.maxScroll}>
+    // Decorative, pointer-only scroll indicator: the page keeps native keyboard
+    // and assistive-technology scrolling, so this stays out of the tab order.
+    <aside className={metrics.maxScroll ? 'custom-scrollbar' : 'custom-scrollbar is-inactive'} aria-hidden="true">
       <div
         ref={trackRef}
         className="custom-scrollbar-track"
@@ -591,19 +577,9 @@ function CustomScrollbar({ onScrollTo }) {
         onPointerUp={finishDragging}
         onPointerCancel={finishDragging}
       >
-        <button
+        <div
           className="custom-scrollbar-thumb"
-          type="button"
-          role="scrollbar"
-          aria-controls="top"
-          aria-label="Page scroll position"
-          aria-orientation="vertical"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(metrics.progress * 100)}
           style={{ height: `${metrics.thumbHeight}px`, transform: `translate(-50%, ${metrics.thumbOffset}px)` }}
-          onKeyDown={handleKeyDown}
-          tabIndex={metrics.maxScroll ? 0 : -1}
         />
       </div>
     </aside>
