@@ -38,7 +38,8 @@ export const projects = [
     solution: 'The backend computes every KPI (gross profit, peak hours, forecasts and menu engineering), and Gemini only explains those verified results, with a deterministic fallback when the model is unavailable.',
     stack: ['React', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Gemini API'],
     role: 'Full Stack & AI Engineer (team of 3)',
-    image: '/projects/mesa/mesa-owner-dashboard.png',
+    image: '/projects/mesa/mesa-owner-dashboard.webp',
+    imageAlt: 'MESA-AI owner dashboard with gross sales, profit and margin KPIs, a sales trend chart and peak hours.',
     github: 'https://github.com/ChadBojelador/mesa-ai',
   },
 ];
