@@ -116,21 +116,6 @@
 .liquid-blob-five { --blob-width: 36vmax; --blob-height: 35vmax; --blob-color: radial-gradient(circle at 50% 50%, var(--welcome-mist) 0%, var(--welcome-orbital) 53%, transparent 76%); top: 34%; left: 37%; animation: liquid-drift-five 13s ease-in-out infinite; }
 .liquid-background-noise { position: absolute; inset: 0; opacity: var(--liquid-noise-opacity); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"); background-size: 180px 180px; mix-blend-mode: soft-light; transform: translateZ(0); }
 
-.utility-dock {
-  position: fixed;
-  z-index: 12;
-  top: 1.2rem;
-  right: 1.2rem;
-  display: flex;
-  gap: 0.3rem;
-  padding: 0.3rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface-strong) 82%, transparent);
-  box-shadow: 0 10px 25px rgba(16, 117, 190, 0.1);
-  backdrop-filter: blur(18px);
-}
-
 .icon-button { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid transparent; border-radius: 0.75rem; color: var(--text); background: transparent; cursor: pointer; font: inherit; transition: background 150ms ease, border-color 150ms ease, transform 150ms ease; }
 .icon-button:hover { border-color: var(--line); background: var(--surface-strong); transform: translateY(-1px); }
 .icon-button:disabled { cursor: not-allowed; opacity: 0.38; transform: none; }
@@ -327,7 +312,7 @@
 .modal-dialog:not([open]) { display: none; }
 .modal-dialog::backdrop { background: transparent; }
 .has-open-modal, .has-open-modal body { overflow: hidden; }
-.has-open-modal .utility-dock, .has-open-modal .chat-assistant, .has-open-modal .custom-scrollbar { visibility: hidden; }
+.has-open-modal .site-nav-bar, .has-open-modal .chat-assistant, .has-open-modal .custom-scrollbar { visibility: hidden; }
 
 .image-lightbox { position: fixed; z-index: 45; inset: 0; display: grid; padding: clamp(1rem, 4vw, 3rem); background: rgba(4, 24, 43, 0.68); place-items: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .image-lightbox-dialog { position: relative; display: grid; max-width: min(100%, 70rem); max-height: 100%; padding: 0.45rem; border: 1px solid color-mix(in srgb, white 46%, var(--line)); border-radius: 1.25rem; background: color-mix(in srgb, var(--surface-strong) 96%, var(--background)); box-shadow: 0 28px 80px rgba(2, 22, 44, 0.46); }
@@ -408,7 +393,6 @@
 
 /* The dark scheme is intentionally surface-led: the colour lives in the ambient
    gradient while content sits on quiet, legible translucent layers. */
-:root[data-theme='dark'] .utility-dock,
 :root[data-theme='dark'] .chat-panel,
 :root[data-theme='dark'] .chat-launcher,
 :root[data-theme='dark'] .glass-panel,
@@ -418,7 +402,6 @@
   box-shadow: var(--shadow);
 }
 
-:root[data-theme='dark'] .utility-dock,
 :root[data-theme='dark'] .chat-panel,
 :root[data-theme='dark'] .chat-launcher,
 :root[data-theme='dark'] .glass-panel,
@@ -737,7 +720,6 @@
 }
 
 @media (max-width: 700px) {
-  .utility-dock { top: 0.8rem; right: 0.8rem; }
   .section { width: min(100% - 1.5rem, 1120px); }
   .detail-page { padding: 3.5rem 0 2.25rem; }
   .detail-page-content { width: min(100% - 1.5rem, 1120px); }

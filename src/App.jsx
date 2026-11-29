@@ -1,16 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import DepthCarousel from './Components/DepthCarousel';
+import { AboutSkills, Contact, Highlights, SiteFooter } from './Components/HomeSections';
 import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
 import ProjectShowcase from './Components/ProjectShowcase';
 import ProductStoriesShowcase from './Components/ProductStoriesShowcase';
+import { SiteNavBar, SiteNavSidebar } from './Components/SiteNav';
 import SpecularButton from './Components/SpecularButton';
+import { navSections } from './data/navigation';
 import {
   contactLinks,
   earlyChapterCarouselItems as defaultEarlyChapterCarouselItems,
   earlyChapterRoadmapSettings as defaultEarlyChapterRoadmapSettings,
   earlyChapterTimeline as defaultEarlyChapterTimeline,
+  profile,
   projects as defaultProjects,
 } from './data/portfolioData';
 import './App.css';
@@ -116,16 +119,21 @@ function getOrderedRoadmapItems(content) {
   return [...content.earlyChapters.timeline].sort((first, second) => (first.order - second.order) * direction);
 }
 
-function getOrderedCarouselItems(content) {
-  return [...content.earlyChapters.carousel]
-    .filter((item) => item.image)
-    .sort((first, second) => first.order - second.order);
-}
-
 function getActivePage() {
   if (window.location.hash === detailPageHashes.productStories) return 'productStories';
   if (window.location.hash === detailPageHashes.earlyChapters) return 'earlyChapters';
   return 'home';
+}
+
+// A visitor following a deep link (e.g. /#product-stories or /#contact) skips
+// the music question and enters silently (audit F13).
+function hasDeepLink() {
+  return window.location.hash.length > 1 && window.location.hash !== '#top';
+}
+
+function getInitialSection() {
+  const sectionId = window.location.hash.slice(1);
+  return navSections.some((section) => section.id === sectionId) ? sectionId : null;
 }
 
 function getInitialTheme() {
@@ -149,7 +157,7 @@ function smoothScrollTo(top, { immediate = false } = {}) {
 function App() {
   const backgroundMusicRef = useRef(null);
   const clickAudioRef = useRef(null);
-  const [hasEntered, setHasEntered] = useState(() => sessionStorage.getItem(WELCOME_SESSION_KEY) === 'true');
+  const [hasEntered, setHasEntered] = useState(() => sessionStorage.getItem(WELCOME_SESSION_KEY) === 'true' || hasDeepLink());
   const [isWelcomeLeaving, setIsWelcomeLeaving] = useState(false);
   const [isAudioEnabled, setIsAudioEnabled] = useState(() => sessionStorage.getItem(AUDIO_ENABLED_SESSION_KEY) === 'true');
   const [theme, setTheme] = useState(getInitialTheme);
@@ -159,12 +167,13 @@ function App() {
   const [activePage, setActivePage] = useState(getActivePage);
   const [portfolioContent] = useState(createDefaultPortfolioContent);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [activeSection, setActiveSection] = useState(null);
+  const [pendingSection, setPendingSection] = useState(getInitialSection);
   const dockLockRef = useRef(null);
   const earlyChapterRoadmapItems = getOrderedRoadmapItems(portfolioContent);
-  const earlyChapterCarouselItems = getOrderedCarouselItems(portfolioContent);
   const presentation = portfolioContent.presentation;
 
-  const scrollToSection = useCallback((sectionId) => {
+  const scrollToSection = useCallback((sectionId, { immediate = false } = {}) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
 
@@ -181,9 +190,33 @@ function App() {
     }
 
     const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset);
+    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset, { immediate });
     if (dockLockRef.current) dockLockRef.current.target = target;
   }, []);
+
+  // Nav links work from the detail pages too: go home first, then scroll.
+  const navigateToSection = useCallback((sectionId) => {
+    if (activePage === 'home') {
+      scrollToSection(sectionId);
+      return;
+    }
+
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+    setIsHomeRestored(true);
+    setActivePage('home');
+    setPendingSection(sectionId);
+  }, [activePage, scrollToSection]);
+
+  const navigateToTop = useCallback(() => {
+    if (activePage !== 'home') {
+      window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+      setIsHomeRestored(true);
+      setActivePage('home');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    smoothScrollTo(0);
+  }, [activePage]);
 
   const openDetailPage = useCallback((page) => {
     const hash = detailPageHashes[page];
@@ -215,6 +248,35 @@ function App() {
       window.removeEventListener('popstate', syncActivePage);
     };
   }, []);
+
+  useEffect(() => {
+    if (!pendingSection || activePage !== 'home') return undefined;
+
+    const animationFrame = window.requestAnimationFrame(() => {
+      // Land directly on the target: a long smooth scroll on arrival reads as lag.
+      scrollToSection(pendingSection, { immediate: true });
+      setPendingSection(null);
+    });
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [pendingSection, activePage, scrollToSection]);
+
+  useEffect(() => {
+    if (activePage !== 'home' || !('IntersectionObserver' in window)) return undefined;
+
+    const sections = navSections.map((section) => document.getElementById(section.id)).filter(Boolean);
+    const visibleSections = new Map();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleSections.set(entry.target.id, entry.boundingClientRect.top);
+        else visibleSections.delete(entry.target.id);
+      });
+      const current = navSections.find((section) => visibleSections.has(section.id));
+      setActiveSection(current?.id ?? null);
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [activePage]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -398,6 +460,16 @@ function App() {
     setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
   }
 
+  const navProps = {
+    activeSection: activePage === 'home' ? activeSection : null,
+    onNavigate: navigateToSection,
+    resumeUrl: profile.resumeUrl,
+    theme,
+    onToggleTheme: toggleTheme,
+    isAudioEnabled,
+    onToggleAudio: toggleAudio,
+  };
+
   return (
     <div className="site-shell">
       <div className="liquid-background" aria-hidden="true">
@@ -415,27 +487,12 @@ function App() {
 
       {!hasEntered && <WelcomeScreen isLeaving={isWelcomeLeaving} onChoose={enterPortfolio} theme={theme} onToggleTheme={toggleTheme} />}
 
-      <aside className="utility-dock" aria-label="Portfolio controls">
-        <button
-          className="icon-button"
-          type="button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-          title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-        >
-          {theme === 'light' ? '◐' : '☼'}
-        </button>
-        <button
-          className="icon-button audio-toggle"
-          type="button"
-          onClick={toggleAudio}
-          aria-label={isAudioEnabled ? 'Mute sounds' : 'Unmute sounds'}
-          title={isAudioEnabled ? 'Mute sounds' : 'Unmute sounds'}
-          data-audio-state={isAudioEnabled ? 'on' : 'off'}
-        >
-          <span className="audio-toggle-label">{isAudioEnabled ? 'Sound on' : 'Sound off'}</span>
-        </button>
-      </aside>
+      <SiteNavBar
+        {...navProps}
+        fullName={profile.fullName}
+        isHidden={activePage === 'home' && isHeroDocked}
+        onNavigateTop={navigateToTop}
+      />
 
       {hasEntered && <CustomScrollbar onScrollTo={smoothScrollTo} />}
 
@@ -443,12 +500,13 @@ function App() {
         <main id="top" className={`portfolio-layout${isHeroDocked ? ' hero-is-docked' : ''}${isHomeRestored ? ' home-is-restored' : ''}`}>
           <Hero
             isDocked={isHeroDocked}
+            navProps={navProps}
             onScrollToSection={scrollToSection}
           />
           <div className="portfolio-content">
-            <About />
+            <AboutSkills />
             <Projects presentation={presentation.projects} projects={portfolioContent.projects} onOpenPage={() => openDetailPage('productStories')} />
-            <Experience carouselItems={earlyChapterCarouselItems} presentation={presentation.earlyChapters.home} onOpenPage={() => openDetailPage('earlyChapters')} />
+            <Highlights timeline={portfolioContent.earlyChapters.timeline} onOpenPage={() => openDetailPage('earlyChapters')} />
             <Contact />
           </div>
         </main>
@@ -475,10 +533,10 @@ function App() {
 
       {lightboxImage && <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />}
 
-      <footer className={activePage === 'home' && isHeroDocked ? 'site-footer site-footer--content-aligned' : 'site-footer'}>
-        <span>Built with intention.</span>
-        <span>© {new Date().getFullYear()} Chad</span>
-      </footer>
+      <SiteFooter
+        className={activePage === 'home' && isHeroDocked ? 'site-footer site-footer--content-aligned' : 'site-footer'}
+        onBackToTop={navigateToTop}
+      />
     </div>
   );
 }
@@ -648,7 +706,7 @@ function WelcomeScreen({ isLeaving, onChoose, theme, onToggleTheme }) {
   );
 }
 
-function Hero({ isDocked, onScrollToSection }) {
+function Hero({ isDocked, navProps, onScrollToSection }) {
   const [hasMascotImage, setHasMascotImage] = useState(true);
 
   return (
@@ -675,7 +733,8 @@ function Hero({ isDocked, onScrollToSection }) {
           <p className="hero-eyebrow">Human-centered AI <span aria-hidden="true">•</span> Built end to end</p>
           <h1 id="hero-title">Meet Chad!</h1>
           <p className="hero-role">AI Engineer &amp; full-stack developer.</p>
-          <p className="hero-description">I build useful, human-centered AI products from idea to launch.</p>
+          {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}
+          <p className="hero-description">Analytics taught me to measure what matters. Engineering lets me ship it.</p>
           <div className="hero-actions">
             <SpecularButton
               className="brand-specular-button--primary"
@@ -711,24 +770,14 @@ function Hero({ isDocked, onScrollToSection }) {
             >
               Contact me
             </SpecularButton>
+            {profile.resumeUrl && (
+              <a className="hero-resume-link" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+                Résumé (PDF) <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
+          {isDocked && <SiteNavSidebar {...navProps} />}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" className="section about-section" aria-labelledby="about-title">
-      <div className="about-quote glass-panel scroll-reveal section-card-reveal">
-        <span className="quote-mark quote-mark-open" aria-hidden="true">“</span>
-        <div>
-          <p className="eyebrow">01 · about</p>
-          <h2 id="about-title">A people-first way of building.</h2>
-          <blockquote>It was a journey in human-centered AI development—one that showed me technology is most meaningful when it is designed around people’s real needs.</blockquote>
-        </div>
-        <span className="quote-mark quote-mark-close" aria-hidden="true">”</span>
       </div>
     </section>
   );
@@ -751,38 +800,6 @@ function Projects({ onOpenPage, presentation, projects }) {
         projects={projects}
         onOpenFeatured={onOpenPage}
       />
-    </section>
-  );
-}
-
-function Experience({ onOpenPage, carouselItems, presentation }) {
-  return (
-    <section id="experience" className="section magnetic-bento" aria-labelledby="experience-title">
-      <SectionIntro
-        eyebrow={presentation.eyebrow}
-        title={presentation.title}
-        description={presentation.description}
-        actionLabel={presentation.actionLabel}
-        onAction={onOpenPage}
-      />
-      <div className="experience-carousel magnetic-bento-card">
-        <div className="experience-depth-carousel">
-          <DepthCarousel
-            items={carouselItems}
-            variant="story"
-            cardWidth={320}
-            cardHeight={468}
-            radius={24}
-            duration={560}
-            visibleCards={3}
-            autoplay
-            autoplayDelay={3800}
-            loop
-            showControls={false}
-            showIndicators={false}
-          />
-        </div>
-      </div>
     </section>
   );
 }
@@ -968,6 +985,7 @@ function EarlyChaptersPage({ onBack, items, presentation, onImageOpen }) {
               <div className="roadmap-stop-copy glass-panel">
                 <p className="eyebrow">{item.eyebrow}</p>
                 <h2>{item.title}</h2>
+                {item.date && <p className="roadmap-stop-date"><time>{item.date}</time></p>}
                 <p>{item.description}</p>
               </div>
             </div>
@@ -986,19 +1004,6 @@ function ImageLightbox({ image, onClose }) {
         <img src={image.src} alt={image.alt || ''} />
       </div>
     </ModalDialog>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="section contact-section" aria-labelledby="contact-title">
-      <div className="contact-card glass-panel scroll-reveal section-card-reveal">
-        <p className="eyebrow">04 · get in touch</p>
-        <h2 id="contact-title">Let&apos;s make something meaningful.</h2>
-        <p>I&apos;m always open to conversations about AI engineering, creative technology, and opportunities to grow.</p>
-        {contactLinks.length > 0 ? <div className="contact-links">{contactLinks.map((link) => <a key={link.label} href={link.href} aria-label={link.label}><span aria-hidden="true">↗</span></a>)}</div> : <p className="contact-placeholder">Contact links will be added here soon.</p>}
-      </div>
-    </section>
   );
 }
 
