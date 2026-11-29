@@ -60,9 +60,11 @@ Implement the portfolio as one scrolling page with anchored navigation:
 ### Portfolio Assistant (chat)
 
 - The chat UI is `src/Components/PortfolioAssistant.jsx`. It posts to `/api/chat` (or `VITE_CHAT_API_URL` when set) and reads a server-sent event stream.
-- `api/main.py` embeds the question with Gemini, retrieves matching records from Supabase pgvector through the `match_portfolio_knowledge` function, and streams a Gemini answer. It also applies guardrails and a per-IP rate limit.
+- `api/main.py` embeds the question with Gemini, retrieves matching records from Supabase pgvector through the `match_portfolio_knowledge` function, and streams a Gemini answer. It also applies guardrails (`api/_guardrails.py`), rate limits (`api/_rate_limit.py`) and caching.
 - All model and database calls stay server-side. Credentials live only in environment variables (see `.env.example`); never expose keys in the Vite client bundle.
 - When portfolio content changes, update `knowledge/*.json` to match and rerun `python scripts/ingest_portfolio.py`.
+- Facts the assistant may state come only from `knowledge/`. Add a fact there only when it is already on the site or Chad has confirmed it. When you add or change a fact, add or update a case in `evals/cases.json`.
+- Run `pytest` after changing `api/` or `scripts/`. See the README for how a question is answered and how to run the evals.
 
 ### Delivery Checks
 
