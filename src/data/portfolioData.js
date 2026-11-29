@@ -28,7 +28,17 @@ export const skillGroups = [
 export const technologies = skillGroups.flatMap((group) => group.items);
 
 // Secondary project cards. GInsights is the featured story (see App.jsx).
-export const projects = [];
+export const projects = [
+  {
+    id: 'mesa-ai',
+    title: 'MESA · Menu, Electronic Ordering, Service, and Analytics',
+    summary: 'Restaurant ordering and analytics platform: customers order from a table QR, cashiers scan to confirm payment, the kitchen works from a live display, and owners get KPI dashboards with Gemini-powered insights grounded in server-computed numbers.',
+    stack: ['React', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Gemini API'],
+    role: 'Full Stack & AI Engineer (team of 3)',
+    image: '/projects/mesa/mesa-owner-dashboard.png',
+    github: 'https://github.com/ChadBojelador/mesa-ai',
+  },
+];
 
 export const experienceItems = [
   {

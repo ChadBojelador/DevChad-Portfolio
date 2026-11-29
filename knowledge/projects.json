@@ -12,5 +12,12 @@
     "slug": "portfolio-site",
     "content": "Chad's portfolio site is a React and Vite web app. Its built-in assistant is a retrieval-augmented generation (RAG) chat: a FastAPI backend embeds the visitor's question with Gemini, finds the closest portfolio facts in a Supabase Postgres table using pgvector, and streams a grounded Gemini answer back to the browser. API keys stay on the server, answers are limited to portfolio facts, and a set of evaluation questions checks answer quality and refusals.",
     "metadata": {"technologies": ["React", "Vite", "Python", "FastAPI", "Gemini", "Supabase", "pgvector", "RAG"], "categories": ["full-stack", "AI engineering", "LLM applications", "RAG"]}
+  },
+  {
+    "type": "project",
+    "title": "MESA (Menu, Electronic Ordering, Service, and Analytics)",
+    "slug": "mesa-ai",
+    "content": "MESA is a restaurant ordering and analytics platform built for the IT 314 course under the Business Analytics track. Customers scan a table QR code to browse the menu and place an order without logging in; the cashier scans the order QR and confirms cash or GCash payment; paid orders appear on a kitchen display with timers and late flags; and customers track status live. Owners get a KPI dashboard with gross sales, gross profit, margin, peak hours, forecasts, a menu engineering matrix (Stars, Workhorses, Puzzles, Dogs), CSV reports, and menu, table and staff management. The backend computes every number and Google Gemini only explains verified results through a daily briefing, alerts, forecasts, recommendations and an ask-a-question advisor, with a deterministic fallback when Gemini is unavailable. Business rules include server-side totals, separate payment and order status, auto-expiring unpaid orders, and idempotency keys against duplicate submissions. Stack: React 19, Vite, Recharts, Node.js with Express 5, Supabase (PostgreSQL, Auth, Storage, Realtime) and the Gemini API called server-side. It was a team project; Chad worked as a Full Stack & AI Engineer alongside Benson Ricohermoso (Full Stack & AI Engineer) and Dan Fajarda (UI/UX & Business Analyst).",
+    "metadata": {"projectSlug": "mesa-ai", "href": "https://github.com/ChadBojelador/mesa-ai", "shortDescription": "QR table ordering, cashier POS, kitchen display and AI-powered restaurant analytics.", "technologies": ["React", "Vite", "Node.js", "Express", "Supabase", "PostgreSQL", "Gemini API", "Recharts"], "categories": ["restaurant tech", "business analytics", "AI insights", "full-stack", "real-time"]}
   }
 ]
