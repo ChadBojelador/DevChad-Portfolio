@@ -8,11 +8,13 @@ const initialMessage = {
   suggestions: [],
 };
 
+// Shown until the visitor sends a first question (audit F33).
 const starterQuestions = [
   'What has Chad built?',
   'What’s his tech stack?',
   'Where does Chad study?',
   'What roles is he looking for?',
+  'How can I contact Chad?',
 ];
 
 const STORAGE_KEY = 'portfolio-assistant:conversation:v1';

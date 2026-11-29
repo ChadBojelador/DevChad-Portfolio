@@ -1,0 +1,81 @@
+/* About + Skills, Highlights, Contact and Footer (audit F3, F5, F7, F9, F34).
+   Selectors are doubled where they must win over the older rules in App.css,
+   which loads after this file. */
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* About + Skills */
+.about-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 1fr); gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(1.5rem, 3.5vw, 3.25rem); overflow: hidden; }
+.about-card::before { position: absolute; width: 13rem; height: 13rem; right: -6rem; bottom: -7rem; border-radius: 50%; background: rgba(66, 164, 229, 0.16); content: ''; filter: blur(10px); pointer-events: none; }
+.about-card-copy, .about-skills { position: relative; z-index: 1; min-width: 0; }
+.about-card h2 { max-width: 15ch; margin: 0; font-size: clamp(2rem, 2.8vw, 3.4rem); letter-spacing: -0.075em; line-height: 0.95; }
+.about-bio { max-width: 60ch; margin: 1rem 0 0; color: var(--text); font-size: clamp(0.98rem, 0.95vw, 1.12rem); line-height: 1.65; }
+.about-pull-quote { max-width: 52rem; padding-left: 1rem; margin: 1.25rem 0 0; border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--muted); font-size: clamp(0.98rem, 0.95vw, 1.12rem); font-style: italic; line-height: 1.6; }
+.about-pull-quote--lead { color: var(--text); font-size: clamp(1.08rem, 1.15vw, 1.35rem); font-style: normal; font-weight: 620; letter-spacing: -0.02em; }
+
+.about-skills { align-self: start; padding: clamp(1rem, 1.8vw, 1.4rem); border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, var(--surface-strong) 62%, transparent); }
+.about-skills .panel-label { margin: 0 0 0.85rem; }
+.skill-groups { display: grid; gap: 0.85rem; margin: 0; }
+.skill-group { display: grid; gap: 0.4rem; }
+.skill-group dt { color: var(--muted); font-size: 0.78rem; font-weight: 750; }
+.skill-group dd { margin: 0; }
+.skill-group ul { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0; margin: 0; list-style: none; }
+.skill-group li { padding: 0.32rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--surface-strong); font-size: 0.84rem; font-weight: 700; }
+
+/* Highlights */
+.highlights-section .section-intro { max-width: 44rem; }
+.highlight-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.1rem); padding: 0; margin: clamp(1.25rem, 2vw, 1.75rem) 0 0; list-style: none; }
+.highlight-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.highlight-card-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--accent-soft); }
+.highlight-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.highlight-card-body { padding: 1rem 1.1rem 1.15rem; }
+.highlight-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; margin: 0 0 0.45rem; color: var(--accent); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.highlight-card-meta time { color: var(--muted); }
+.highlight-card h3 { margin: 0; color: var(--text); font-size: clamp(1.15rem, 1.2vw, 1.4rem); letter-spacing: -0.04em; line-height: 1.15; }
+.highlight-card-body > p:last-child { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+.highlights-more { margin-top: 1.1rem; cursor: pointer; font: inherit; }
+
+/* Contact */
+.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; }
+.contact-email a { color: var(--text); font-size: clamp(1rem, 1.1vw, 1.25rem); font-weight: 780; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 0.2em; }
+.contact-copy-button { min-height: 2.25rem; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--surface-strong); cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 750; }
+.contact-copy-button:hover { border-color: var(--accent); color: var(--accent); }
+
+.contact-links.contact-links--labelled a { display: inline-flex; width: auto; height: auto; min-height: 2.9rem; align-items: center; gap: 0.5rem; padding: 0 1.05rem; border-radius: 999px; font-size: 0.92rem; font-weight: 760; line-height: 1; }
+.contact-links.contact-links--labelled a span { display: inline; }
+.contact-links.contact-links--labelled a span[aria-hidden='true'] { color: var(--accent); }
+.contact-links.contact-links--labelled .contact-button--primary { border-color: transparent; color: #fff; background: linear-gradient(135deg, #1389da, #0568b5); }
+.contact-links.contact-links--labelled .contact-button--primary:hover { color: #fff; background: linear-gradient(135deg, #0f7cc8, #045a9d); }
+.contact-links.contact-links--labelled .contact-button--resume::before { display: none; }
+
+/* Footer */
+.site-footer.site-footer { flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 1.1rem 0 1.5rem; }
+.site-footer-identity { display: grid; gap: 0.15rem; }
+.site-footer-identity strong { color: var(--text); font-size: 0.95rem; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; margin: 0 auto 0 0; list-style: none; }
+.site-footer a { color: var(--text); font-weight: 700; text-decoration: none; }
+.site-footer a:hover { color: var(--accent); text-decoration: underline; }
+.site-footer-top { display: inline-flex; align-items: center; min-height: 2.5rem; gap: 0.35rem; }
+
+/* The hero status line and résumé link only render once Chad supplies them. */
+.hero-status { margin: 0.5rem 0 0; color: var(--muted); font-size: clamp(0.88rem, 0.9vw, 1rem); font-weight: 700; }
+.hero-resume-link { display: inline-flex; align-items: center; min-height: 2.75rem; gap: 0.35rem; padding: 0 0.6rem; color: var(--text); font-size: 0.9rem; font-weight: 760; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Roadmap dates (audit F19) */
+.roadmap-stop-date { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.78rem; font-weight: 750; }
+
+:root[data-theme='dark'] .contact-links.contact-links--labelled .contact-button--primary { background: linear-gradient(135deg, #6574ef, #316fca); }
+:root[data-theme='dark'] .about-card::before { background: var(--glow-purple); }
+:root[data-theme='dark'] .skill-group li { background: var(--surface-raised); }
+
+@media (max-width: 900px) {
+  .about-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .about-card { padding: 1.4rem 1.15rem; }
+  .about-card h2 { font-size: clamp(1.8rem, 7.4vw, 2.3rem); }
+  .site-footer.site-footer { flex-direction: column; align-items: flex-start; }
+  .site-footer-links { margin: 0; }
+  .contact-links.contact-links--labelled a { flex: 1 1 auto; justify-content: center; }
+}
