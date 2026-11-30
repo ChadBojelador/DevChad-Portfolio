@@ -79,3 +79,43 @@
   .site-footer-links { margin: 0; }
   .contact-links.contact-links--labelled a { flex: 1 1 auto; justify-content: center; }
 }
+
+/* Phone layout: horizontal swipers and tighter rhythm so the page scrolls less. */
+@media (max-width: 700px) {
+  .section.section:not(.hero) { padding: 1.75rem 0 1rem; }
+
+  .mobile-swiper.mobile-swiper {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -0.75rem;
+    padding: 0.25rem 0.75rem 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.75rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-swiper::-webkit-scrollbar { display: none; }
+  .mobile-swiper:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; border-radius: 1rem; }
+  .mobile-swiper > * { flex: 0 0 min(84%, 20rem); min-width: 0; scroll-snap-align: start; }
+
+  /* Off-screen cards in a sideways scroller never cross the vertical reveal threshold. */
+  .highlight-cards .highlight-card.scroll-reveal { opacity: 1; filter: none; transform: none; }
+  .highlight-card-body { padding: 0.85rem 0.95rem 1rem; }
+  .highlight-card-body > p:last-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+
+  .about-card-copy blockquote { margin-top: 1rem; }
+  .about-skills { padding: 0.9rem 0 0.9rem 0.9rem; }
+  .skill-groups { gap: 0.7rem; }
+  .skill-row.skill-row {
+    flex-wrap: nowrap;
+    padding-right: 0.9rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .skill-row::-webkit-scrollbar { display: none; }
+  .skill-row li { flex: 0 0 auto; white-space: nowrap; }
+}

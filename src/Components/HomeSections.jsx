@@ -34,7 +34,7 @@ export function AboutSkills() {
               <div className="skill-group" key={group.label}>
                 <dt>{group.label}</dt>
                 <dd>
-                  <ul>
+                  <ul className="skill-row">
                     {group.items.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                 </dd>
@@ -65,7 +65,7 @@ export function Highlights({ timeline, onOpenPage }) {
         <h2 id="highlights-title">Early wins and milestones.</h2>
         <p>Competitions, coaching and recognition from Chad&apos;s early path in AI engineering.</p>
       </div>
-      <ol className="highlight-cards">
+      <ol className="highlight-cards mobile-swiper" tabIndex={0} aria-label="Highlights, scroll sideways for more">
         {highlights.map((item) => (
           <li className="highlight-card glass-panel scroll-reveal" key={item.id}>
             {item.image && (

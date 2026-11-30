@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '../Styles/ProjectShowcase.css';
 import { isShowcaseProject, projectMonogram } from '../data/projectFilters';
 
 const AUTO_ADVANCE_MS = 7000;
+const SWIPE_THRESHOLD_PX = 40;
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
@@ -95,6 +96,24 @@ function ProjectShowcase({ featuredProjects, projects, onOpenFeatured }) {
   const total = featuredProjects.length;
   const canRotate = total > 1;
   const isRunning = canRotate && !isPaused && !isHovered && !hasFocus;
+  const touchStartRef = useRef(null);
+
+  function handleTouchStart(event) {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(event) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || !canRotate) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    // Only a mostly horizontal drag counts, so vertical page scrolling is untouched.
+    if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+    setActiveIndex((current) => (current + (deltaX < 0 ? 1 : -1) + total) % total);
+  }
 
   useEffect(() => {
     if (!isRunning) return undefined;
@@ -120,7 +139,13 @@ function ProjectShowcase({ featuredProjects, projects, onOpenFeatured }) {
           if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
         }}
       >
-        <div className="project-showcase-slides" aria-live={isRunning ? 'off' : 'polite'}>
+        <div
+          className="project-showcase-slides"
+          aria-live={isRunning ? 'off' : 'polite'}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => { touchStartRef.current = null; }}
+        >
           {featuredProjects.map((project, index) => (
             <FeaturedSlide
               key={project.id || project.title}
@@ -173,7 +198,7 @@ function ProjectShowcase({ featuredProjects, projects, onOpenFeatured }) {
             <p>Secondary projects</p>
             <h3 id="secondary-projects-title">More engineering work</h3>
           </header>
-          <div className="project-showcase-secondary-grid">
+          <div className="project-showcase-secondary-grid mobile-swiper" tabIndex={0} aria-label="More engineering work, scroll sideways for more">
             {secondaryProjects.map((project) => (
               <article className="project-showcase-card glass-panel magnetic-bento-card" key={project.id || project.title}>
                 <div className="project-showcase-card-media">

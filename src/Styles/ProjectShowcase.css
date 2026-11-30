@@ -81,3 +81,20 @@
   .project-showcase-slides > .project-showcase-feature.is-active { transition-delay: 0s; }
   .project-showcase-dot-progress { animation: none; transform: none; }
 }
+
+/* Phone: secondary projects become a sideways swiper and the featured slide is trimmed. */
+@media (max-width: 700px) {
+  .project-showcase-slides { touch-action: pan-y; }
+  .project-showcase-feature-media { aspect-ratio: 16 / 9; }
+  .project-showcase-feature-copy { padding: 1rem 0.6rem 1.1rem; }
+  .project-showcase-detail { display: none; }
+  .project-showcase-lead { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 0.95rem; }
+  .project-showcase-meta { grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.9rem; }
+  .project-showcase-meta div { padding: 0.6rem; }
+  .project-showcase-meta dd { font-size: 0.8rem; }
+  .project-showcase-links { margin-top: 1rem; }
+  .project-showcase-secondary-grid .project-showcase-card { grid-template-columns: 1fr; align-content: start; }
+  .project-showcase-secondary-grid .project-showcase-card-media { min-height: 0; aspect-ratio: 16 / 9; }
+  .project-showcase-card-copy { justify-content: flex-start; padding: 0.85rem 0.4rem 0.5rem; }
+  .project-showcase-card-copy > p:not(.project-number) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+}
