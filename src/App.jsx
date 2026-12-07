@@ -18,11 +18,7 @@ import {
 } from './data/portfolioData';
 import './App.css';
 
-const WELCOME_SESSION_KEY = 'chad-portfolio-welcome-seen';
-const AUDIO_ENABLED_SESSION_KEY = 'chad-portfolio-audio-enabled';
 const THEME_STORAGE_KEY = 'chad-portfolio-theme';
-const backgroundMusicSrc = '/mascot/sounds/bg%20music.mp3';
-const clickAudioSrc = '/mascot/sounds/click.mp3';
 const mascotSrc = '/mascot/chad-mascot-wave.webp';
 const mascotFallbackSrc = '/mascot/chad-mascot.png';
 const chatMascotSrc = '/mascot/chatmascot.webp';
@@ -125,12 +121,6 @@ function getActivePage() {
   return 'home';
 }
 
-// A visitor following a deep link (e.g. /#product-stories or /#contact) skips
-// the music question and enters silently (audit F13).
-function hasDeepLink() {
-  return window.location.hash.length > 1 && window.location.hash !== '#top';
-}
-
 function getInitialSection() {
   const sectionId = window.location.hash.slice(1);
   return navSections.some((section) => section.id === sectionId) ? sectionId : null;
@@ -155,11 +145,6 @@ function smoothScrollTo(top, { immediate = false } = {}) {
 }
 
 function App() {
-  const backgroundMusicRef = useRef(null);
-  const clickAudioRef = useRef(null);
-  const [hasEntered, setHasEntered] = useState(() => sessionStorage.getItem(WELCOME_SESSION_KEY) === 'true' || hasDeepLink());
-  const [isWelcomeLeaving, setIsWelcomeLeaving] = useState(false);
-  const [isAudioEnabled, setIsAudioEnabled] = useState(() => sessionStorage.getItem(AUDIO_ENABLED_SESSION_KEY) === 'true');
   const [theme, setTheme] = useState(getInitialTheme);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isHeroDocked, setIsHeroDocked] = useState(false);
@@ -288,7 +273,7 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (!hasEntered || activePage !== 'home') return undefined;
+    if (activePage !== 'home') return undefined;
 
     const revealTargets = document.querySelectorAll('.scroll-reveal');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -308,7 +293,7 @@ function App() {
 
     revealTargets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [hasEntered, activePage]);
+  }, [activePage]);
 
   useEffect(() => {
     if (activePage !== 'home') {
@@ -350,7 +335,7 @@ function App() {
   }, [activePage]);
 
   useEffect(() => {
-    if (!hasEntered || activePage !== 'home') return undefined;
+    if (activePage !== 'home') return undefined;
 
     const bentoTargets = document.querySelectorAll('.magnetic-bento');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -370,91 +355,7 @@ function App() {
 
     bentoTargets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [hasEntered, activePage]);
-
-  const lastClickSoundTimeRef = useRef(0);
-
-  const playClickSound = useCallback(() => {
-    if (!isAudioEnabled) return;
-
-    const now = Date.now();
-    if (now - lastClickSoundTimeRef.current < 110) return;
-    lastClickSoundTimeRef.current = now;
-
-    const clickAudio = clickAudioRef.current;
-    if (!clickAudio) return;
-
-    clickAudio.currentTime = 0;
-    clickAudio.volume = 0.4;
-    clickAudio.play().catch(() => {});
-  }, [isAudioEnabled]);
-
-  const playBackgroundMusic = useCallback((force = false) => {
-    const backgroundMusic = backgroundMusicRef.current;
-    if (!backgroundMusic || (!isAudioEnabled && !force)) return;
-
-    backgroundMusic.volume = 0.32;
-    backgroundMusic.play().catch(() => {});
-  }, [isAudioEnabled]);
-
-  useEffect(() => {
-    const backgroundMusic = backgroundMusicRef.current;
-    if (!backgroundMusic) return undefined;
-
-    if (!hasEntered || !isAudioEnabled) {
-      backgroundMusic.pause();
-      return undefined;
-    }
-
-    playBackgroundMusic();
-    return undefined;
-  }, [hasEntered, isAudioEnabled, playBackgroundMusic]);
-
-  useEffect(() => {
-    const handleGlobalClick = (event) => {
-      const interactiveTarget = event.target instanceof Element ? event.target.closest('button, a, [role="button"]') : null;
-      if (!interactiveTarget) return;
-      if (event.defaultPrevented) return;
-      if (interactiveTarget.closest('[data-suppress-click-sound="true"]')) return;
-      playClickSound();
-    };
-
-    document.addEventListener('click', handleGlobalClick, true);
-    return () => document.removeEventListener('click', handleGlobalClick, true);
-  }, [playClickSound]);
-
-  function enterPortfolio(shouldPlayMusic) {
-    if (isWelcomeLeaving) return;
-
-    sessionStorage.setItem(WELCOME_SESSION_KEY, 'true');
-    sessionStorage.setItem(AUDIO_ENABLED_SESSION_KEY, String(shouldPlayMusic));
-    setIsAudioEnabled(shouldPlayMusic);
-    setIsWelcomeLeaving(true);
-
-    if (shouldPlayMusic) playBackgroundMusic(true);
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => {
-      setHasEntered(true);
-    }, reduceMotion ? 0 : 520);
-  }
-
-  function toggleAudio() {
-    const nextAudioEnabled = !isAudioEnabled;
-    setIsAudioEnabled(nextAudioEnabled);
-    sessionStorage.setItem(AUDIO_ENABLED_SESSION_KEY, String(nextAudioEnabled));
-
-    if (nextAudioEnabled) {
-      playBackgroundMusic(true);
-      return;
-    }
-
-    [backgroundMusicRef.current, clickAudioRef.current].forEach((audio) => {
-      if (!audio) return;
-      audio.pause();
-      audio.currentTime = 0;
-    });
-  }
+  }, [activePage]);
 
   function toggleTheme() {
     setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
@@ -466,8 +367,6 @@ function App() {
     resumeUrl: profile.resumeUrl,
     theme,
     onToggleTheme: toggleTheme,
-    isAudioEnabled,
-    onToggleAudio: toggleAudio,
   };
 
   return (
@@ -482,10 +381,6 @@ function App() {
         </div>
         <div className="liquid-background-noise" />
       </div>
-      <audio ref={backgroundMusicRef} preload="metadata" src={backgroundMusicSrc} loop />
-      <audio ref={clickAudioRef} preload="auto" src={clickAudioSrc} />
-
-      {!hasEntered && <WelcomeScreen isLeaving={isWelcomeLeaving} onChoose={enterPortfolio} theme={theme} onToggleTheme={toggleTheme} />}
 
       <SiteNavBar
         {...navProps}
@@ -494,7 +389,7 @@ function App() {
         onNavigateTop={navigateToTop}
       />
 
-      {hasEntered && <CustomScrollbar onScrollTo={smoothScrollTo} />}
+      <CustomScrollbar onScrollTo={smoothScrollTo} />
 
       {activePage === 'home' ? (
         <main id="top" className={`portfolio-layout${isHeroDocked ? ' hero-is-docked' : ''}${isHomeRestored ? ' home-is-restored' : ''}`}>
@@ -517,19 +412,17 @@ function App() {
         </main>
       )}
 
-      {hasEntered && (
-        <PortfolioAssistant
-          currentPage={activePage === 'home' ? '/' : detailPageHashes[activePage]}
-          currentProject={activePage === 'productStories' ? 'ginsights' : null}
-          isOpen={isChatOpen}
-          onToggle={() => setIsChatOpen((currentState) => !currentState)}
-          mascotSrc={chatMascotSrc}
-          onNavigateProject={(project) => {
-            if (project.href === '#product-stories') openDetailPage('productStories');
-            if (project.href === '#projects') scrollToSection('projects');
-          }}
-        />
-      )}
+      <PortfolioAssistant
+        currentPage={activePage === 'home' ? '/' : detailPageHashes[activePage]}
+        currentProject={activePage === 'productStories' ? 'ginsights' : null}
+        isOpen={isChatOpen}
+        onToggle={() => setIsChatOpen((currentState) => !currentState)}
+        mascotSrc={chatMascotSrc}
+        onNavigateProject={(project) => {
+          if (project.href === '#product-stories') openDetailPage('productStories');
+          if (project.href === '#projects') scrollToSection('projects');
+        }}
+      />
 
       {lightboxImage && <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />}
 
@@ -641,68 +534,6 @@ function CustomScrollbar({ onScrollTo }) {
         />
       </div>
     </aside>
-  );
-}
-
-function WelcomeScreen({ isLeaving, onChoose, theme, onToggleTheme }) {
-  return (
-    <section className={isLeaving ? 'welcome-screen is-leaving' : 'welcome-screen'} aria-labelledby="welcome-title">
-      <div className="aurora aurora-one" />
-      <div className="aurora aurora-two" />
-      <button
-        className="welcome-theme-toggle"
-        type="button"
-        onClick={onToggleTheme}
-        disabled={isLeaving}
-        aria-pressed={theme === 'dark'}
-        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        data-theme={theme}
-      />
-      <div className="welcome-card glass-panel">
-        <span className="eyebrow">welcome to my corner of the internet</span>
-        <div className="orbital-icon" aria-hidden="true"><span>✦</span></div>
-        <h1 id="welcome-title">Are you in the mood for music?</h1>
-        <p>A little atmosphere before we get started.</p>
-        <div className="welcome-actions">
-          <SpecularButton
-            className="brand-specular-button--primary"
-            size="md"
-            radius={16}
-            tint="#1686dd"
-            tintOpacity={0}
-            blur={8}
-            lineColor="#d5f0ff"
-            baseColor="#075ca9"
-            intensity={1.25}
-            shineSize={24}
-            shineFade={25}
-            thickness={1.2}
-            disabled={isLeaving}
-            onClick={() => onChoose(true)}
-          >
-            I&apos;m in the mood <span aria-hidden="true">→</span>
-          </SpecularButton>
-          <SpecularButton
-            className="brand-specular-button--soft"
-            size="md"
-            radius={16}
-            tint="#0c6eba"
-            tintOpacity={0}
-            blur={8}
-            lineColor="#bde9ff"
-            baseColor="#064b8a"
-            intensity={0.95}
-            shineSize={22}
-            shineFade={28}
-            thickness={1.1}
-            disabled={isLeaving}
-            onClick={() => onChoose(false)}
-          >
-            I&apos;m not in the mood
-          </SpecularButton>
-        </div>
-      </div>
-    </section>
   );
 }
 

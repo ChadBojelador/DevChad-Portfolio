@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-The repository root is the application; run every command from it. The Vite/React client lives in `src/`: `App.jsx` holds the page layout, the hash-based detail pages (`#product-stories`, `#early-chapters`) and the section copy in `createDefaultPresentation()`; reusable UI is in `Components/`; project and early-chapter content is in `data/portfolioData.js`; shared styles are in `Styles/`, with most page styles in `App.css`. Images, audio and the GInsights prototype are served from `public/`. The portfolio assistant backend is a FastAPI app in `api/` (`main.py`, with `index.py` and `[...path].py` as Vercel entrypoints) and `api/schema.sql` for Supabase. Chatbot facts live in `knowledge/*.json` and are loaded into Supabase by `scripts/ingest_portfolio.py`.
+The repository root is the application; run every command from it. The Vite/React client lives in `src/`: `App.jsx` holds the page layout, the hash-based detail pages (`#product-stories`, `#early-chapters`) and the section copy in `createDefaultPresentation()`; reusable UI is in `Components/`; project and early-chapter content is in `data/portfolioData.js`; shared styles are in `Styles/`, with most page styles in `App.css`. Images and the GInsights prototype are served from `public/`. The portfolio assistant backend is a FastAPI app in `api/` (`main.py`, with `index.py` and `[...path].py` as Vercel entrypoints) and `api/schema.sql` for Supabase. Chatbot facts live in `knowledge/*.json` and are loaded into Supabase by `scripts/ingest_portfolio.py`.
 
 ## Build, Test, and Development Commands
 
@@ -37,15 +37,8 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 - The visual language is cute, futuristic, and polished: restrained glassmorphism, soft depth, rounded forms, translucent surfaces, and gentle Apple Motion-inspired animation.
 - Keep animation subtle and purposeful: floating, fades, blur transitions, and small hover feedback. Respect `prefers-reduced-motion`.
 - Design mobile-first and verify every section, navigation control, and interaction at narrow viewport widths.
-- Use the future mascot only in the welcome screen initially. It may later be incorporated into the hero; do not invent a mascot asset or character design before one is supplied.
-
-### Welcome Screen
-
-- Show the welcome screen once per browser session, before the portfolio content.
-- Present the exact prompt: "Are you in the mood for music?"
-- Offer two choices: "I'm in the mood" and "I'm not in the mood".
-- Choosing the first option starts the supplied background audio and enters the portfolio. Choosing the second enters silently.
-- Provide a clearly discoverable mute/unmute control after entry. 
+- The supplied mascot appears in the hero and the chat assistant. Do not invent new mascot assets or character designs.
+- Visitors land directly on the portfolio. There is no welcome screen, music or sound effects.
 
 ### Required Sections
 
@@ -70,4 +63,4 @@ Implement the portfolio as one scrolling page with anchored navigation:
 
 - Preserve the existing Vite/React stack and current project conventions.
 - Keep portfolio content in editable data modules where appropriate rather than hard-coding repeated cards.
-- Test keyboard navigation, visible focus states, color contrast, theme switching, welcome-screen session behavior, audio mute control, and responsive layouts before delivery.
+- Test keyboard navigation, visible focus states, color contrast, theme switching, and responsive layouts before delivery.

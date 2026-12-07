@@ -16,7 +16,7 @@ AGENTS.md (imported above) is the main reference for commands, structure, conven
 
 - **No router.** `getActivePage()` in `src/App.jsx` maps `window.location.hash` to `home` / `productStories` / `earlyChapters` through `detailPageHashes`. Navigation uses `history.pushState` plus a `hashchange` listener. Section anchors on the home page scroll with `smoothScrollTo`, which respects reduced motion.
 - **Content sources.** Project and early-chapter content comes from `src/data/portfolioData.js`. Section copy and display options come from `createDefaultPresentation()` in `App.jsx`, combined by `createDefaultPortfolioContent()`. Nothing is edited at runtime.
-- **Browser storage.** Theme goes in `localStorage` (`chad-portfolio-theme`). The welcome-screen and audio choices go in `sessionStorage`, which is how "once per session" is enforced. Wrap storage access in try/catch, as the existing code does.
+- **Browser storage.** Theme goes in `localStorage` (`chad-portfolio-theme`). Wrap storage access in try/catch, as the existing code does.
 - **Two copies of facts.** The UI reads `portfolioData.js`; the chatbot reads `knowledge/*.json` after `scripts/ingest_portfolio.py` loads it into Supabase. They aren't linked, so any change to portfolio facts has to go into both, followed by a re-ingest.
 - **Vercel API entrypoints.** `api/index.py` and `api/[...path].py` only re-export `app` from `api/main.py`. Put routes in `main.py`.
 - **Embedding dimension.** It's fixed at 1536 to match the pgvector column in `api/schema.sql`. Changing `GEMINI_EMBEDDING_DIMENSIONS` requires a schema change and a full re-ingest.

@@ -6,7 +6,7 @@ Built for recruiters and collaborators, this site shares my work as an aspiring 
 
 ## Highlights
 
-- A welcome screen, shown once per browser session, with optional background music and light/dark mode
+- Light and dark themes that remember the visitor's choice
 - Responsive single-page portfolio with About, Projects, Early Chapters, and Contact sections
 - Interactive GInsights project story with a walkthrough and testable prototype
 - Early Chapters roadmap for IThink, hackathons, competitions, and industry connections
@@ -74,7 +74,7 @@ src/
   Styles/      Shared component styles
   data/        Project and early-chapter content
   App.jsx      Layout, interactions, and section copy
-public/        Images, audio, and project prototype assets
+public/        Images and project prototype assets
 api/           FastAPI portfolio assistant (Vercel functions)
 knowledge/     Source facts for the assistant
 scripts/       Knowledge ingestion script

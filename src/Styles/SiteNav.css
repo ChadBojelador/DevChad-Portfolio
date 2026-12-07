@@ -56,7 +56,6 @@ html:root { --nav-bar-height: 3.6rem; --anchor-offset: calc(var(--nav-bar-height
 
 .site-nav-controls { display: flex; align-items: center; gap: 0.2rem; }
 .site-nav-controls .icon-button { width: 2.5rem; height: 2.5rem; }
-.site-nav-controls .audio-toggle { width: 2.5rem; min-width: 2.5rem; }
 
 .site-nav-menu-button {
   display: none;
