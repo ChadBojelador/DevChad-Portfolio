@@ -21,7 +21,7 @@ Use JavaScript/JSX with two-space indentation, semicolons, and single quotes whe
 
 ## Testing Guidelines
 
-There is currently no dedicated automated test suite. At minimum, run `npm run lint` and `npm run build` before submitting changes. Manually verify responsive behavior and affected routes with `npm run dev`. If adding tests, place them beside the feature or in a clearly named test directory and use descriptive names such as `Navigation.test.jsx`.
+The Python code (`api/`, `scripts/`, `evals/`) has offline pytest tests in `tests/`; run `python -m pytest` after changing it. The frontend has no automated tests. At minimum, run `npm run lint` and `npm run build` before submitting changes. Manually verify responsive behavior and affected routes with `npm run dev`. Add Python tests to `tests/`. If adding frontend tests, place them beside the feature and use descriptive names such as `Navigation.test.jsx`.
 
 ## Commit & Pull Request Guidelines
 
