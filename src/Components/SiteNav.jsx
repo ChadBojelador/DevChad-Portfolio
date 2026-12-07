@@ -33,11 +33,11 @@ function NavLinks({ activeSection, onNavigate, resumeUrl, onAfterNavigate }) {
   );
 }
 
-export function NavControls({ theme, onToggleTheme, isAudioEnabled, onToggleAudio }) {
+export function NavControls({ theme, onToggleTheme }) {
   const nextTheme = theme === 'light' ? 'dark' : 'light';
 
   return (
-    <div className="site-nav-controls" role="group" aria-label="Display and sound">
+    <div className="site-nav-controls">
       <button
         className="icon-button"
         type="button"
@@ -46,16 +46,6 @@ export function NavControls({ theme, onToggleTheme, isAudioEnabled, onToggleAudi
         title={`Switch to ${nextTheme} theme`}
       >
         <span aria-hidden="true">{theme === 'light' ? '◐' : '☼'}</span>
-      </button>
-      <button
-        className="icon-button audio-toggle"
-        type="button"
-        onClick={onToggleAudio}
-        aria-label={isAudioEnabled ? 'Mute sounds' : 'Unmute sounds'}
-        title={isAudioEnabled ? 'Mute sounds' : 'Unmute sounds'}
-        data-audio-state={isAudioEnabled ? 'on' : 'off'}
-      >
-        <span className="audio-toggle-label">{isAudioEnabled ? 'Sound on' : 'Sound off'}</span>
       </button>
     </div>
   );
