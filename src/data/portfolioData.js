@@ -13,14 +13,13 @@ export const profile = {
   resumeUrl: '',
 };
 
-// What full-stack and AI employers scan for, limited to tools this repo shows
-// Chad using: the React front end, and the FastAPI + Gemini + Supabase (pgvector)
-// retrieval-augmented portfolio assistant in api/ (audit F3).
+// What full-stack and AI employers scan for, limited to skills Chad has confirmed
+// (audit F3). Keep knowledge/skills.json in step with this list.
 export const skillGroups = [
-  { label: 'AI & LLMs', items: ['LLM apps (Gemini API)', 'RAG & embeddings', 'Vector search (pgvector)', 'Prompt design'] },
-  { label: 'Front end', items: ['React', 'JavaScript', 'HTML & CSS', 'Vite'] },
+  { label: 'AI & LLMs', items: ['Loop engineering', 'AI orchestration', 'RAG & embeddings'] },
+  { label: 'Front end', items: ['ReactJS', 'NextJS'] },
   { label: 'Back end & data', items: ['Python', 'FastAPI', 'REST & streaming APIs', 'PostgreSQL (Supabase)', 'SQL'] },
-  { label: 'Analytics & tools', items: ['Business analytics', 'Git & GitHub', 'Vercel'] },
+  { label: 'Analytics & tools', items: ['Business analytics', 'R', 'Git & GitHub', 'Vercel'] },
 ];
 
 export const technologies = skillGroups.flatMap((group) => group.items);

@@ -3,7 +3,7 @@
     "type": "skill",
     "title": "Technical focus",
     "slug": "technical-focus",
-    "content": "The portfolio lists Python, JavaScript, React, Node.js, machine learning, LLM applications, APIs, and Git and GitHub as Chad's technology focus areas. The portfolio does not make a stronger claim about depth in any one technology without project-specific evidence.",
-    "metadata": {"technologies": ["Python", "JavaScript", "React", "Node.js", "Machine Learning", "LLM Applications", "APIs", "Git & GitHub"], "categories": ["software development", "AI engineering", "tech stack"]}
+    "content": "The portfolio lists these skills and tools for Chad. AI and LLMs: loop engineering, AI orchestration, and RAG and embeddings. Front end: React (ReactJS) and Next.js (NextJS). Back end and data: Python, FastAPI, REST and streaming APIs, PostgreSQL (Supabase), and SQL. Analytics and tools: business analytics, the R language, Git and GitHub, and Vercel. The portfolio does not make a stronger claim about depth in any one technology without project-specific evidence.",
+    "metadata": {"technologies": ["Loop Engineering", "AI Orchestration", "RAG & Embeddings", "React", "Next.js", "Python", "FastAPI", "REST & Streaming APIs", "PostgreSQL", "Supabase", "SQL", "Business Analytics", "R", "Git & GitHub", "Vercel"], "categories": ["software development", "AI engineering", "tech stack"]}
   }
 ]

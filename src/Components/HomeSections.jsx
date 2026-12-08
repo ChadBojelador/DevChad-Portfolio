@@ -29,7 +29,7 @@ export function AboutSkills() {
               <div className="skill-group reveal-item" style={{ '--reveal-index': index + 3 }} key={group.label}>
                 <dt>{group.label}</dt>
                 <dd>
-                  <ul className="skill-row">
+                  <ul>
                     {group.items.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                 </dd>

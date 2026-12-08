@@ -522,6 +522,7 @@
 
   /* The opening composition scales independently; the docked state below is locked. */
   .portfolio-layout:not(.hero-is-docked) .hero-card-shell {
+    --hero-photo-width: clamp(15.5rem, 17vw, 22rem);
     width: min(92vw, clamp(50rem, 50vw, 66rem));
     padding: calc(var(--hero-titlebar-height) + clamp(1.75rem, 2.2vw, 2.75rem)) clamp(1.75rem, 2.2vw, 2.75rem) clamp(1.25rem, 1.5vw, 1.75rem);
     border-radius: clamp(1.35rem, 1.6vw, 1.75rem);
@@ -536,7 +537,7 @@
   }
 
   .portfolio-layout:not(.hero-is-docked) .hero-photo-frame {
-    width: clamp(15.5rem, 17vw, 22rem);
+    width: var(--hero-photo-width);
   }
 
   .portfolio-layout:not(.hero-is-docked) .hero-copy { max-width: 54rem; }
@@ -620,8 +621,8 @@
 }
 
 @media (min-width: 701px) and (max-width: 900px) {
-  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { width: min(92vw, 48rem); padding: calc(var(--hero-titlebar-height) + 1.75rem) 1.75rem 1.25rem; }
-  .portfolio-layout:not(.hero-is-docked) .hero-photo-frame { width: clamp(12.5rem, 28vw, 15.5rem); }
+  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { --hero-photo-width: clamp(12.5rem, 28vw, 15.5rem); width: min(92vw, 48rem); padding: calc(var(--hero-titlebar-height) + 1.75rem) 1.75rem 1.25rem; }
+  .portfolio-layout:not(.hero-is-docked) .hero-photo-frame { width: var(--hero-photo-width); }
   .portfolio-layout:not(.hero-is-docked) .hero-copy { max-width: 42rem; }
   .portfolio-layout:not(.hero-is-docked) .hero h1 { font-size: clamp(4rem, 7.2vw, 4.75rem); }
   .portfolio-layout:not(.hero-is-docked) .hero-role { font-size: clamp(1.4rem, 2.4vw, 1.55rem); }
@@ -634,8 +635,10 @@
 @media (min-width: 701px) {
   .hero h1 { white-space: nowrap; }
 
-  /* Landscape ID: photo beside the details, actions along the foot of the card. */
-  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 1.6vw, 1.9rem) clamp(1.75rem, 2.6vw, 3rem); justify-items: start; text-align: left; }
+  /* Landscape ID: photo beside the details, actions along the foot of the card.
+     The photo column needs a set width: with `auto`, it takes the image's natural size while
+     the photo animates out of the sidebar, which pushes the text off the card. */
+  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { grid-template-columns: var(--hero-photo-width) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 1.6vw, 1.9rem) clamp(1.75rem, 2.6vw, 3rem); justify-items: start; text-align: left; }
   .portfolio-layout:not(.hero-is-docked) .hero-photo-frame { margin-bottom: 0; }
   .portfolio-layout:not(.hero-is-docked) .hero-copy { justify-items: start; }
   .portfolio-layout:not(.hero-is-docked) .hero-description { margin-bottom: 0; }

@@ -106,16 +106,6 @@
   .mobile-swiper > .reveal-item { --reveal-x: 1.75rem; --reveal-y: 0; }
   .highlight-card-body { padding: 0.85rem 0.95rem 1rem; }
 
-  .about-skills { padding: 0.9rem 0 0.9rem 0.9rem; }
+  .about-skills { padding: 0.9rem; }
   .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
-  .skill-row.skill-row {
-    flex-wrap: nowrap;
-    padding-right: 0.9rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
-  }
-  .skill-row::-webkit-scrollbar { display: none; }
-  .skill-row li { flex: 0 0 auto; white-space: nowrap; }
 }
