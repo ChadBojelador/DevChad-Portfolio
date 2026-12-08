@@ -27,23 +27,14 @@ export const skillGroups = [
 
 export const technologies = skillGroups.flatMap((group) => group.items);
 
-// Freelance services on the home page. Draft wording built from the skills above and
-// the projects below; TODO(chad): check each line says what you actually offer.
+// Freelance services on the home page. `cta` adds a button that opens an email to Chad
+// with `ctaSubject` as the subject; `tools` (optional) shows a grey list at the bottom.
 export const services = [
   {
-    title: 'Web apps',
-    description: 'Full-stack web apps, from the database and API to the screens people use.',
-    tools: ['React', 'Next.js', 'FastAPI', 'Supabase'],
-  },
-  {
-    title: 'AI tools',
-    description: 'Assistants and AI features that answer from your own data, with checks on what they can say.',
-    tools: ['RAG & embeddings', 'AI orchestration', 'Gemini API'],
-  },
-  {
-    title: 'Dashboards & analytics',
-    description: 'Dashboards that turn sales and operations data into numbers a team can act on.',
-    tools: ['SQL', 'PostgreSQL', 'R'],
+    title: 'Websites for businesses',
+    description: 'I build websites for coffee shops, restaurants and organizations. I also build MIS (management information systems).',
+    cta: 'Message me for the packages',
+    ctaSubject: 'Website packages',
   },
 ];
 

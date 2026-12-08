@@ -141,13 +141,21 @@ export function Services() {
   return (
     <section id="services" className="mh-section" aria-labelledby="services-title">
       <h2 id="services-title" className="mh-heading">Services</h2>
-      <p className="mh-lede">Freelance work for small businesses, teams and founders.</p>
-      <ul className="mh-services">
+      <p className="mh-lede">Freelance work for businesses and organizations.</p>
+      <ul className={services.length === 1 ? 'mh-services mh-services--single' : 'mh-services'}>
         {services.map((service) => (
           <li className="mh-service" key={service.title}>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
             {service.tools?.length > 0 && <p className="mh-service-tools">{service.tools.join(', ')}</p>}
+            {service.cta && emailLink && (
+              <a
+                className="mh-button mh-button--solid mh-service-cta"
+                href={`${emailLink.href}?subject=${encodeURIComponent(service.ctaSubject || service.title)}`}
+              >
+                {service.cta}
+              </a>
+            )}
           </li>
         ))}
       </ul>
