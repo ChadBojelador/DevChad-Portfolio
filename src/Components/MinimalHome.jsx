@@ -82,12 +82,11 @@ export function Hero({ onScrollToSection }) {
 
   return (
     <section className="mh-hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">{profile.fullName}</h1>
+      <p className="mh-hero-role">{profile.heroLine}</p>
       <div className="mh-hero-photo">
         <Blob shape={heroShapes[shape]} image={heroPhotoSrc} alt="Chad smiling outdoors under a clear blue sky" />
       </div>
-      <h1 id="hero-title">Meet Chad!</h1>
-      <p className="mh-hero-role">AI Engineer</p>
-      {profile.statusLine && <p className="mh-hero-status">{profile.statusLine}. I also do freelance work, building web apps and AI tools.</p>}
       <div className="mh-hero-actions">
         <button className="mh-button mh-button--solid" type="button" onClick={() => onScrollToSection('projects')}>View projects</button>
         <button className="mh-button" type="button" onClick={() => onScrollToSection('contact')}>Contact me</button>

@@ -4,6 +4,8 @@ export const profile = {
   fullName: 'Chad Bojelador',
   // Draft status line (audit F6). chad picks the final wording.
   statusLine: 'Open to full-stack and AI engineering roles',
+  // The one line under the name in the home-page hero.
+  heroLine: 'Freelancer, building web apps and AI tools.',
   // Draft bio from chad's own facts (audit F5).
   bio: [
     'I’m a BSIT Business Analytics student at Batangas State University. I build full-stack web apps and AI tools, starting from the business problem, the data behind it and the decision a user needs to make.',
