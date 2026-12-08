@@ -24,6 +24,8 @@ const THEME_STORAGE_KEY = 'chad-portfolio-theme';
 const HERO_DOCK_SCROLL_Y = 36;
 const heroPhotoSrc = '/profile/chad.webp';
 const heroPhotoFallbackSrc = '/profile/chad.jpg';
+// Set to true to show the portfolio chat assistant again.
+const SHOW_CHAT_ASSISTANT = false;
 const chatMascotSrc = '/mascot/chatmascot.webp';
 const ginsightsScreens = [
   { src: '/projects/ginsight/ginsight-1.webp', alt: 'GInsights landing screen' },
@@ -389,17 +391,19 @@ function App() {
         </main>
       )}
 
-      <PortfolioAssistant
-        currentPage={activePage === 'home' ? '/' : detailPageHashes[activePage]}
-        currentProject={activePage === 'productStories' ? 'ginsights' : null}
-        isOpen={isChatOpen}
-        onToggle={() => setIsChatOpen((currentState) => !currentState)}
-        mascotSrc={chatMascotSrc}
-        onNavigateProject={(project) => {
-          if (project.href === '#product-stories') openDetailPage('productStories');
-          if (project.href === '#projects') scrollToSection('projects');
-        }}
-      />
+      {SHOW_CHAT_ASSISTANT && (
+        <PortfolioAssistant
+          currentPage={activePage === 'home' ? '/' : detailPageHashes[activePage]}
+          currentProject={activePage === 'productStories' ? 'ginsights' : null}
+          isOpen={isChatOpen}
+          onToggle={() => setIsChatOpen((currentState) => !currentState)}
+          mascotSrc={chatMascotSrc}
+          onNavigateProject={(project) => {
+            if (project.href === '#product-stories') openDetailPage('productStories');
+            if (project.href === '#projects') scrollToSection('projects');
+          }}
+        />
+      )}
 
       {lightboxImage && <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />}
 
