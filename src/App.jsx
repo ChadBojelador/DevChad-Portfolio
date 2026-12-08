@@ -1,29 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
-import { AboutSkills, Contact, Highlights, SiteFooter } from './Components/HomeSections';
 import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
-import ProjectShowcase from './Components/ProjectShowcase';
 import ProductStoriesShowcase from './Components/ProductStoriesShowcase';
-import { SiteNavBar, SiteNavSidebar } from './Components/SiteNav';
-import SpecularButton from './Components/SpecularButton';
+import { About, Contact, Hero, Highlights, SiteFooter, SiteHeader, Work } from './Components/MinimalHome';
 import { navSections } from './data/navigation';
 import {
   contactLinks,
-  earlyChapterCarouselItems as defaultEarlyChapterCarouselItems,
-  earlyChapterRoadmapSettings as defaultEarlyChapterRoadmapSettings,
-  earlyChapterTimeline as defaultEarlyChapterTimeline,
-  profile,
-  projects as defaultProjects,
+  earlyChapterRoadmapSettings,
+  earlyChapterTimeline,
+  projects,
 } from './data/portfolioData';
 import { enableSmoothWheel, smoothScrollTo } from './utils/smoothScroll';
 import './App.css';
 
 const THEME_STORAGE_KEY = 'chad-portfolio-theme';
-// Scrolling past this point docks the hero into the sidebar on desktop.
-const HERO_DOCK_SCROLL_Y = 36;
-const heroPhotoSrc = '/profile/chad.webp';
-const heroPhotoFallbackSrc = '/profile/chad.jpg';
 // Set to true to show the portfolio chat assistant again.
 const SHOW_CHAT_ASSISTANT = false;
 const chatMascotSrc = '/mascot/chatmascot.webp';
@@ -39,84 +29,50 @@ const detailPageHashes = {
   earlyChapters: '#early-chapters',
 };
 
-function createDefaultPresentation() {
-  return {
-    projects: {
-      home: {
-        eyebrow: '02 · selected work',
-        title: 'Projects in motion.',
-        actionLabel: 'View product stories',
-        storyImage: '/projects/ginsight/ginsight-1.webp',
-        storyImageAlt: 'Ginsight product preview',
-        storyLabel: 'Product stories',
-        storyTitle: '',
-        storyDescription: 'Each story will bring together the problem, the process, and the human impact behind the work.',
-        learningImage: '/Learning/asean.png',
-        learningImageAlt: 'ASEAN learning certificate',
-        learningLabel: 'Always learning',
-      },
-      storyFeature: {
-        eyebrow: 'Featured story',
-        number: '01',
-        title: 'GInsights in GCash for Business',
-        description: 'Not a dashboard. Not a calculator. A financial decision partner built into GCash for Business. A project for ImaGnation 2026.',
-        summary: 'AI-informed financial guidance concept for small businesses.',
-        solution: 'The prototype turns business cash-flow information into practical guidance through loan-risk context, a safe payment amount, break-even context, a cash calendar, and clear recommendations.',
-        stack: ['Product prototyping', 'JavaScript'],
-        metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
-        role: 'Project Leader',
-        image: '/projects/ginsight/ginsights-prototype.webp',
-        imageAlt: 'GInsights prototype on a phone, checking an ₱85,000 loan and suggesting ₱43,000 as the safe amount.',
-      },
-      detail: {
-        eyebrow: 'Selected work · product stories',
-        title: 'The stories behind the work.',
-        description: 'A dedicated space for the products, experiments, and ideas that are taking shape.',
-      },
-    },
-    earlyChapters: {
-      home: {
-        eyebrow: '03 · learning in public',
-        title: 'The early chapters.',
-        description: 'Explore the moments shaping Chad\'s early path in AI engineering.',
-        actionLabel: 'Explore early chapters',
-      },
-      detail: {
-        eyebrow: 'Learning in public · early chapters',
-        title: 'A roadmap of curiosity.',
-        description: 'The people, experiments, and learning moments that are gradually shaping an AI engineering journey.',
-      },
-    },
-  };
-}
+// GInsights is the featured story. It lives here rather than in portfolioData.js because the
+// Product stories page lays it out differently from the other projects.
+// `shape` picks the shape its picture appears in on the home page (see Components/Blob.jsx).
+const storyFeature = {
+  id: 'ginsights',
+  opensStory: true,
+  shape: 1,
+  eyebrow: 'Featured story',
+  title: 'GInsights in GCash for Business',
+  tagline: 'A financial decision partner built into GCash for Business, made for GCash ImaGnation 2026.',
+  description: 'Not a dashboard. Not a calculator. A financial decision partner built into GCash for Business. A project for ImaGnation 2026.',
+  summary: 'AI-informed financial guidance concept for small businesses.',
+  solution: 'The prototype turns business cash-flow information into practical guidance through loan-risk context, a safe payment amount, break-even context, a cash calendar, and clear recommendations.',
+  stack: ['Product prototyping', 'JavaScript'],
+  metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
+  role: 'Project Leader',
+  image: '/projects/ginsight/ginsights-prototype.webp',
+  imageAlt: 'GInsights prototype on a phone, checking an ₱85,000 loan and suggesting ₱43,000 as the safe amount.',
+};
 
-function createDefaultPortfolioContent() {
-  return {
-    projects: defaultProjects.map((project, index) => ({
-      ...project,
-      id: project.id || `project-${index + 1}`,
-      stack: Array.isArray(project.stack) ? [...project.stack] : [],
-    })),
-    earlyChapters: {
-      direction: defaultEarlyChapterRoadmapSettings.direction,
-      timeline: defaultEarlyChapterTimeline.map((item, index) => ({
-        ...item,
-        id: item.id || `chapter-${index + 1}`,
-        order: Number(item.order) || index + 1,
-      })),
-      carousel: defaultEarlyChapterCarouselItems.map((item, index) => ({
-        ...item,
-        id: item.id || `story-${index + 1}`,
-        order: Number(item.order) || index + 1,
-      })),
-    },
-    presentation: createDefaultPresentation(),
-  };
-}
+const detailCopy = {
+  productStories: {
+    eyebrow: 'Selected work · product stories',
+    title: 'The stories behind the work.',
+    description: 'A dedicated space for the products, experiments, and ideas that are taking shape.',
+  },
+  earlyChapters: {
+    eyebrow: 'Learning in public · early chapters',
+    title: 'A roadmap of curiosity.',
+    description: 'The people, experiments, and learning moments that are gradually shaping an AI engineering journey.',
+  },
+};
 
-function getOrderedRoadmapItems(content) {
-  const direction = content.earlyChapters.direction === 'ascending' ? 1 : -1;
-  return [...content.earlyChapters.timeline].sort((first, second) => (first.order - second.order) * direction);
+// Featured projects shown on the home page: GInsights first, then projects marked `featured`.
+const homeProjects = [
+  storyFeature,
+  ...projects.filter((project) => project.featured).map((project) => ({ shape: 4, ...project })),
+];
+
+function getRoadmapItems() {
+  const direction = earlyChapterRoadmapSettings.direction === 'ascending' ? 1 : -1;
+  return earlyChapterTimeline
+    .map((item, index) => ({ ...item, id: item.id || `chapter-${index + 1}`, order: Number(item.order) || index + 1 }))
+    .sort((first, second) => (first.order - second.order) * direction);
 }
 
 function getActivePage() {
@@ -143,40 +99,21 @@ function getInitialTheme() {
 function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [isHeroDocked, setIsHeroDocked] = useState(false);
-  const [isHomeRestored, setIsHomeRestored] = useState(false);
   const [activePage, setActivePage] = useState(getActivePage);
-  const [portfolioContent] = useState(createDefaultPortfolioContent);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [activeSection, setActiveSection] = useState(null);
   const [pendingSection, setPendingSection] = useState(getInitialSection);
-  const dockLockRef = useRef(null);
-  const earlyChapterRoadmapItems = getOrderedRoadmapItems(portfolioContent);
-  const presentation = portfolioContent.presentation;
 
   const scrollToSection = useCallback((sectionId, { immediate = false } = {}) => {
     const section = document.getElementById(sectionId);
     if (!section) return;
-
-    // On desktop the hero docks into a sidebar once the page scrolls, which moves the
-    // content up. Dock it first and keep it docked during the scroll, so the target is
-    // measured against the layout we will land in.
-    const desktopViewport = window.matchMedia('(min-width: 901px)').matches;
-    if (desktopViewport) {
-      dockLockRef.current = { target: null, timeout: window.setTimeout(() => {
-        dockLockRef.current = null;
-        setIsHeroDocked(window.matchMedia('(min-width: 901px)').matches && window.scrollY > HERO_DOCK_SCROLL_Y);
-      }, 1500) };
-      flushSync(() => setIsHeroDocked(true));
-    }
-
     const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    const sectionTop = window.scrollY + section.getBoundingClientRect().top - offset;
-    // About sits right at the top once the hero is docked. Stay past the dock point, or the
-    // hero undocks again and pushes the section back off screen.
-    const minimumTop = desktopViewport ? HERO_DOCK_SCROLL_Y + 4 : 0;
-    const target = smoothScrollTo(Math.max(minimumTop, sectionTop), { immediate });
-    if (dockLockRef.current) dockLockRef.current.target = target;
+    smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset, { immediate });
+  }, []);
+
+  const goHome = useCallback(() => {
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+    setActivePage('home');
   }, []);
 
   // Nav links work from the detail pages too: go home first, then scroll.
@@ -185,43 +122,31 @@ function App() {
       scrollToSection(sectionId);
       return;
     }
-
-    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
-    setIsHomeRestored(true);
-    setActivePage('home');
+    goHome();
     setPendingSection(sectionId);
-  }, [activePage, scrollToSection]);
+  }, [activePage, goHome, scrollToSection]);
 
   const navigateToTop = useCallback(() => {
     if (activePage !== 'home') {
-      window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
-      setIsHomeRestored(true);
-      setActivePage('home');
+      goHome();
       smoothScrollTo(0, { immediate: true });
       return;
     }
     smoothScrollTo(0);
-  }, [activePage]);
+  }, [activePage, goHome]);
 
   const openDetailPage = useCallback((page) => {
     const hash = detailPageHashes[page];
     if (!hash) return;
-
     window.history.pushState(null, '', hash);
-    setIsHeroDocked(false);
-    setIsHomeRestored(false);
     setActivePage(page);
     smoothScrollTo(0, { immediate: true });
   }, []);
 
   const returnHome = useCallback(() => {
-    const useDesktopSplitLayout = window.matchMedia('(min-width: 901px)').matches;
-    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
-    smoothScrollTo(useDesktopSplitLayout ? 48 : 0, { immediate: true });
-    setIsHeroDocked(useDesktopSplitLayout);
-    setIsHomeRestored(true);
-    setActivePage('home');
-  }, []);
+    goHome();
+    smoothScrollTo(0, { immediate: true });
+  }, [goHome]);
 
   useEffect(() => enableSmoothWheel(), []);
 
@@ -229,7 +154,6 @@ function App() {
     const syncActivePage = () => setActivePage(getActivePage());
     window.addEventListener('hashchange', syncActivePage);
     window.addEventListener('popstate', syncActivePage);
-
     return () => {
       window.removeEventListener('hashchange', syncActivePage);
       window.removeEventListener('popstate', syncActivePage);
@@ -238,7 +162,6 @@ function App() {
 
   useEffect(() => {
     if (!pendingSection || activePage !== 'home') return undefined;
-
     const animationFrame = window.requestAnimationFrame(() => {
       // Land directly on the target: a long smooth scroll on arrival reads as lag.
       scrollToSection(pendingSection, { immediate: true });
@@ -274,120 +197,28 @@ function App() {
     }
   }, [theme]);
 
-  useEffect(() => {
-    if (activePage !== 'home') return undefined;
-
-    const revealTargets = document.querySelectorAll('.scroll-reveal, .reveal-group');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      revealTargets.forEach((target) => target.classList.add('is-revealed'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-
-    revealTargets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, [activePage]);
-
-  useEffect(() => {
-    if (activePage !== 'home') {
-      return undefined;
-    }
-
-    const desktopViewport = window.matchMedia('(min-width: 901px)');
-    let animationFrame;
-
-    const updateHeroPosition = () => {
-      const dockLock = dockLockRef.current;
-      if (dockLock && (dockLock.target === null || Math.abs(window.scrollY - dockLock.target) > 2)) {
-        animationFrame = undefined;
-        return;
-      }
-      if (dockLock) {
-        window.clearTimeout(dockLock.timeout);
-        dockLockRef.current = null;
-      }
-      const shouldDock = desktopViewport.matches && window.scrollY > HERO_DOCK_SCROLL_Y;
-      setIsHeroDocked((currentState) => currentState === shouldDock ? currentState : shouldDock);
-      animationFrame = undefined;
-    };
-    const scheduleHeroPosition = () => {
-      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateHeroPosition);
-    };
-
-    updateHeroPosition();
-    window.addEventListener('scroll', scheduleHeroPosition, { passive: true });
-    window.addEventListener('resize', scheduleHeroPosition);
-    desktopViewport.addEventListener('change', scheduleHeroPosition);
-
-    return () => {
-      window.removeEventListener('scroll', scheduleHeroPosition);
-      window.removeEventListener('resize', scheduleHeroPosition);
-      desktopViewport.removeEventListener('change', scheduleHeroPosition);
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    };
-  }, [activePage]);
-
-  function toggleTheme() {
-    setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
-  }
-
-  const navProps = {
-    activeSection: activePage === 'home' ? activeSection : null,
-    onNavigate: navigateToSection,
-    resumeUrl: profile.resumeUrl,
-    theme,
-    onToggleTheme: toggleTheme,
-  };
-
   return (
     <div className="site-shell">
-      <div className="liquid-background" aria-hidden="true">
-        <div className="liquid-background-stage">
-          <span className="liquid-blob liquid-blob-one" />
-          <span className="liquid-blob liquid-blob-two" />
-          <span className="liquid-blob liquid-blob-three" />
-          <span className="liquid-blob liquid-blob-four" />
-          <span className="liquid-blob liquid-blob-five" />
-        </div>
-        <div className="liquid-background-noise" />
-      </div>
-
-      <SiteNavBar
-        {...navProps}
-        fullName={profile.fullName}
-        isHidden={activePage === 'home' && isHeroDocked}
+      <SiteHeader
+        activeSection={activePage === 'home' ? activeSection : null}
+        onNavigate={navigateToSection}
         onNavigateTop={navigateToTop}
+        theme={theme}
+        onToggleTheme={() => setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light')}
       />
 
-      <CustomScrollbar onScrollTo={smoothScrollTo} />
-
       {activePage === 'home' ? (
-        <main id="top" className={`portfolio-layout${isHeroDocked ? ' hero-is-docked' : ''}${isHomeRestored ? ' home-is-restored' : ''}`}>
-          <Hero
-            isDocked={isHeroDocked}
-            navProps={navProps}
-            onScrollToSection={scrollToSection}
-          />
-          <div className="portfolio-content">
-            <AboutSkills />
-            <Projects presentation={presentation.projects} projects={portfolioContent.projects} onOpenPage={() => openDetailPage('productStories')} />
-            <Highlights timeline={portfolioContent.earlyChapters.timeline} onOpenPage={() => openDetailPage('earlyChapters')} />
-            <Contact />
-          </div>
+        <main id="top">
+          <Hero onScrollToSection={scrollToSection} />
+          <About />
+          <Work featured={homeProjects} onOpenStories={() => openDetailPage('productStories')} />
+          <Highlights timeline={earlyChapterTimeline} onOpenPage={() => openDetailPage('earlyChapters')} />
+          <Contact />
         </main>
       ) : (
         <main id="top" className={`detail-page detail-page--${activePage}`}>
-          {activePage === 'productStories' && <ProductStoriesPage presentation={presentation.projects} projects={portfolioContent.projects} onBack={returnHome} />}
-          {activePage === 'earlyChapters' && <EarlyChaptersPage items={earlyChapterRoadmapItems} presentation={presentation.earlyChapters.detail} onBack={returnHome} onImageOpen={setLightboxImage} />}
+          {activePage === 'productStories' && <ProductStoriesPage presentation={detailCopy.productStories} projects={projects} onBack={returnHome} />}
+          {activePage === 'earlyChapters' && <EarlyChaptersPage items={getRoadmapItems()} presentation={detailCopy.earlyChapters} onBack={returnHome} onImageOpen={setLightboxImage} />}
         </main>
       )}
 
@@ -400,223 +231,15 @@ function App() {
           mascotSrc={chatMascotSrc}
           onNavigateProject={(project) => {
             if (project.href === '#product-stories') openDetailPage('productStories');
-            if (project.href === '#projects') scrollToSection('projects');
+            if (project.href === '#projects') navigateToSection('projects');
           }}
         />
       )}
 
       {lightboxImage && <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />}
 
-      <SiteFooter
-        className={activePage === 'home' && isHeroDocked ? 'site-footer site-footer--content-aligned' : 'site-footer'}
-        onBackToTop={navigateToTop}
-      />
+      <SiteFooter onBackToTop={navigateToTop} />
     </div>
-  );
-}
-
-function CustomScrollbar({ onScrollTo }) {
-  const trackRef = useRef(null);
-  const dragStateRef = useRef(null);
-  const [metrics, setMetrics] = useState({
-    maxScroll: 0,
-    progress: 0,
-    thumbHeight: 28,
-    thumbOffset: 0,
-  });
-
-  useEffect(() => {
-    let animationFrame;
-
-    const updateMetrics = () => {
-      const documentHeight = document.documentElement.scrollHeight;
-      const maxScroll = Math.max(0, documentHeight - window.innerHeight);
-      const trackHeight = trackRef.current?.getBoundingClientRect().height ?? 0;
-      const viewportRatio = documentHeight > 0 ? Math.min(1, window.innerHeight / documentHeight) : 1;
-      const thumbHeight = trackHeight ? Math.min(trackHeight, Math.max(28, trackHeight * viewportRatio)) : 28;
-      const availableTrack = Math.max(0, trackHeight - thumbHeight);
-      const progress = maxScroll ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-
-      setMetrics({
-        maxScroll,
-        progress,
-        thumbHeight,
-        thumbOffset: progress * availableTrack,
-      });
-      animationFrame = undefined;
-    };
-
-    const scheduleUpdate = () => {
-      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateMetrics);
-    };
-
-    const resizeObserver = new ResizeObserver(scheduleUpdate);
-    if (document.body) resizeObserver.observe(document.body);
-
-    updateMetrics();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    };
-  }, []);
-
-  const scrollToTrackPosition = useCallback((clientY) => {
-    const track = trackRef.current;
-    if (!track || !metrics.maxScroll) return;
-
-    const bounds = track.getBoundingClientRect();
-    const availableTrack = Math.max(1, bounds.height - metrics.thumbHeight);
-    const offset = Math.min(
-      availableTrack,
-      Math.max(0, clientY - bounds.top - metrics.thumbHeight / 2),
-    );
-
-    onScrollTo((offset / availableTrack) * metrics.maxScroll, { immediate: true });
-  }, [metrics.maxScroll, metrics.thumbHeight, onScrollTo]);
-
-  function handlePointerDown(event) {
-    event.preventDefault();
-    dragStateRef.current = event.pointerId;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    scrollToTrackPosition(event.clientY);
-  }
-
-  function handlePointerMove(event) {
-    if (dragStateRef.current !== event.pointerId) return;
-    scrollToTrackPosition(event.clientY);
-  }
-
-  function finishDragging(event) {
-    if (dragStateRef.current !== event.pointerId) return;
-    dragStateRef.current = null;
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-  }
-
-  return (
-    // Decorative, pointer-only scroll indicator: the page keeps native keyboard
-    // and assistive-technology scrolling, so this stays out of the tab order.
-    <aside className={metrics.maxScroll ? 'custom-scrollbar' : 'custom-scrollbar is-inactive'} aria-hidden="true">
-      <div
-        ref={trackRef}
-        className="custom-scrollbar-track"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={finishDragging}
-        onPointerCancel={finishDragging}
-      >
-        <div
-          className="custom-scrollbar-thumb"
-          style={{ height: `${metrics.thumbHeight}px`, transform: `translate(-50%, ${metrics.thumbOffset}px)` }}
-        />
-      </div>
-    </aside>
-  );
-}
-
-function Hero({ isDocked, navProps, onScrollToSection }) {
-  const [hasHeroPhoto, setHasHeroPhoto] = useState(true);
-
-  return (
-    <section
-      className={isDocked ? 'hero hero-centered section is-docked' : 'hero hero-centered section'}
-      aria-labelledby="hero-title"
-    >
-      <div className="hero-card-shell">
-        <div className="hero-glass-card" aria-hidden="true" />
-        <div className="hero-titlebar">
-          <span className="hero-window-dots" aria-hidden="true"><i /><i /><i /></span>
-        </div>
-        <div className={hasHeroPhoto ? 'hero-photo-frame has-hero-photo' : 'hero-photo-frame'}>
-          {hasHeroPhoto ? (
-            <picture>
-              <source srcSet={heroPhotoSrc} type="image/webp" />
-              <img src={heroPhotoFallbackSrc} alt="Chad smiling outdoors under a clear blue sky" width="800" height="800" onError={() => setHasHeroPhoto(false)} />
-            </picture>
-          ) : (
-            <div className="hero-photo-placeholder" aria-hidden="true">
-              <span>✦</span>
-            </div>
-          )}
-        </div>
-        <div className="hero-copy">
-          <h1 id="hero-title">Meet Chad!</h1>
-          <p className="hero-role">AI Engineer</p>
-          {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}
-          <p className="hero-description">I also do freelance work, building web apps and AI tools.</p>
-          {isDocked && <SiteNavSidebar {...navProps} />}
-        </div>
-        <div className="hero-actions">
-          <SpecularButton
-            className="brand-specular-button--primary"
-            size="md"
-            radius={16}
-            tint="#1686dd"
-            tintOpacity={0}
-            blur={8}
-            lineColor="#d5f0ff"
-            baseColor="#075ca9"
-            intensity={1.3}
-            shineSize={24}
-            shineFade={25}
-            thickness={1.2}
-            onClick={() => onScrollToSection('projects')}
-          >
-            View projects <span aria-hidden="true">↓</span>
-          </SpecularButton>
-          <SpecularButton
-            className="brand-specular-button--soft"
-            size="md"
-            radius={16}
-            tint="#0c6eba"
-            tintOpacity={0}
-            blur={10}
-            lineColor="#bde9ff"
-            baseColor="#064b8a"
-            intensity={1.05}
-            shineSize={22}
-            shineFade={28}
-            thickness={1.1}
-            onClick={() => onScrollToSection('contact')}
-          >
-            Contact me
-          </SpecularButton>
-          {profile.resumeUrl && (
-            <a className="hero-resume-link" href={profile.resumeUrl} target="_blank" rel="noreferrer">
-              Résumé (PDF) <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Projects({ onOpenPage, presentation, projects }) {
-  const { home } = presentation;
-
-  return (
-    <section id="projects" className="section magnetic-bento" aria-labelledby="projects-title">
-      <SectionIntro
-        eyebrow={home.eyebrow}
-        title={home.title}
-        description={home.description}
-        actionLabel={home.actionLabel}
-        onAction={onOpenPage}
-      />
-      <ProjectShowcase
-        featuredProjects={[
-          { ...presentation.storyFeature, id: 'ginsights', opensStory: true },
-          ...projects.filter((project) => project.featured),
-        ]}
-        projects={projects}
-        onOpenFeatured={onOpenPage}
-      />
-    </section>
   );
 }
 
@@ -688,13 +311,13 @@ function ProductStoriesPage({ onBack, presentation, projects }) {
   return (
     <div className="detail-page-content product-stories-page">
       <DetailPageHeader
-        eyebrow={presentation.detail.eyebrow}
-        title={presentation.detail.title}
-        description={presentation.detail.description}
+        eyebrow={presentation.eyebrow}
+        title={presentation.title}
+        description={presentation.description}
         onBack={onBack}
       />
       <ProductStoriesShowcase
-        featuredProject={presentation.storyFeature}
+        featuredProject={storyFeature}
         screens={ginsightsScreens}
         projects={projects}
         onOpenFeatured={() => setIsStoryOpen(true)}
@@ -820,21 +443,6 @@ function ImageLightbox({ image, onClose }) {
         <img src={image.src} alt={image.alt || ''} />
       </div>
     </ModalDialog>
-  );
-}
-
-function SectionIntro({ eyebrow, title, description, actionLabel, onAction }) {
-  return (
-    <div className="section-intro scroll-reveal">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {description && <p>{description}</p>}
-      {actionLabel && onAction && (
-        <button className="section-page-link" type="button" onClick={onAction}>
-          {actionLabel} <span aria-hidden="true">→</span>
-        </button>
-      )}
-    </div>
   );
 }
 
