@@ -13,11 +13,9 @@
 .project-showcase-feature-copy .project-number, .project-showcase-card-copy .project-number { margin-bottom: 0.65rem; }
 .project-showcase-feature-copy h3 { max-width: 13ch; margin: 0; color: var(--text); font-size: clamp(2rem, 3vw, 3.4rem); letter-spacing: -0.07em; line-height: 0.96; }
 .project-showcase-lead { max-width: 47ch; margin: 1rem 0 0; color: var(--text); font-size: clamp(1rem, 1.05vw, 1.18rem); font-weight: 680; letter-spacing: -0.02em; line-height: 1.55; }
-.project-showcase-detail { max-width: 48ch; margin-top: 1.15rem; }
-.project-showcase-detail h4, .project-showcase-meta dt { margin: 0; color: var(--accent); font-size: clamp(0.75rem, 0.58vw, 0.76rem); font-weight: 850; letter-spacing: 0.1em; text-transform: uppercase; }
-.project-showcase-detail p { margin: 0.42rem 0 0; color: var(--muted); font-size: clamp(0.87rem, 0.78vw, 1rem); line-height: 1.62; }
-.project-showcase-feature-copy > .tag-list { margin-top: 1.25rem; }
+.project-showcase-meta dt { margin: 0; color: var(--accent); font-size: clamp(0.75rem, 0.58vw, 0.76rem); font-weight: 850; letter-spacing: 0.1em; text-transform: uppercase; }
 .project-showcase .tag-list { display: flex; flex-wrap: wrap; gap: 0.42rem; padding: 0; margin: 0; list-style: none; }
+.project-showcase-feature-copy > .tag-list { margin-top: 1.25rem; }
 .project-showcase .tag-list li { padding: 0.4rem 0.62rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--surface-strong) 72%, transparent); font-size: clamp(0.75rem, 0.58vw, 0.78rem); font-weight: 750; }
 .project-showcase-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin: 1.2rem 0 0; }
 .project-showcase-meta div { padding: 0.8rem; border: 1px solid var(--line); border-radius: 0.85rem; background: color-mix(in srgb, var(--surface-strong) 62%, transparent); }
@@ -87,7 +85,6 @@
   .project-showcase-slides { touch-action: pan-y; }
   .project-showcase-feature-media { aspect-ratio: 16 / 9; }
   .project-showcase-feature-copy { padding: 1rem 0.6rem 1.1rem; }
-  .project-showcase-detail { display: none; }
   .project-showcase-lead { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 0.95rem; }
   .project-showcase-meta { grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.9rem; }
   .project-showcase-meta div { padding: 0.6rem; }

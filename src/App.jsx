@@ -19,6 +19,8 @@ import {
 import './App.css';
 
 const THEME_STORAGE_KEY = 'chad-portfolio-theme';
+// Scrolling past this point docks the hero into the sidebar on desktop.
+const HERO_DOCK_SCROLL_Y = 36;
 const mascotSrc = '/mascot/chad-mascot-wave.webp';
 const mascotFallbackSrc = '/mascot/chad-mascot.png';
 const chatMascotSrc = '/mascot/chatmascot.webp';
@@ -40,7 +42,6 @@ function createDefaultPresentation() {
       home: {
         eyebrow: '02 · selected work',
         title: 'Projects in motion.',
-        description: 'Selected software and AI projects, from product thinking to implementation.',
         actionLabel: 'View product stories',
         storyImage: '/projects/ginsight/ginsight-1.webp',
         storyImageAlt: 'Ginsight product preview',
@@ -61,8 +62,8 @@ function createDefaultPresentation() {
         stack: ['Product prototyping', 'JavaScript'],
         metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
         role: 'Project Leader',
-        image: '/projects/ginsight/ginsight-1.webp',
-        imageAlt: 'Ginsight product preview',
+        image: '/projects/ginsight/ginsights-prototype.webp',
+        imageAlt: 'GInsights prototype on a phone, checking an ₱85,000 loan and suggesting ₱43,000 as the safe amount.',
       },
       detail: {
         eyebrow: 'Selected work · product stories',
@@ -169,13 +170,17 @@ function App() {
     if (desktopViewport) {
       dockLockRef.current = { target: null, timeout: window.setTimeout(() => {
         dockLockRef.current = null;
-        setIsHeroDocked(window.matchMedia('(min-width: 901px)').matches && window.scrollY > 36);
+        setIsHeroDocked(window.matchMedia('(min-width: 901px)').matches && window.scrollY > HERO_DOCK_SCROLL_Y);
       }, 1500) };
       flushSync(() => setIsHeroDocked(true));
     }
 
     const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset, { immediate });
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top - offset;
+    // About sits right at the top once the hero is docked. Stay past the dock point, or the
+    // hero undocks again and pushes the section back off screen.
+    const minimumTop = desktopViewport ? HERO_DOCK_SCROLL_Y + 4 : 0;
+    const target = smoothScrollTo(Math.max(minimumTop, sectionTop), { immediate });
     if (dockLockRef.current) dockLockRef.current.target = target;
   }, []);
 
@@ -313,7 +318,7 @@ function App() {
         window.clearTimeout(dockLock.timeout);
         dockLockRef.current = null;
       }
-      const shouldDock = desktopViewport.matches && window.scrollY > 36;
+      const shouldDock = desktopViewport.matches && window.scrollY > HERO_DOCK_SCROLL_Y;
       setIsHeroDocked((currentState) => currentState === shouldDock ? currentState : shouldDock);
       animationFrame = undefined;
     };
@@ -547,6 +552,10 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
     >
       <div className="hero-card-shell">
         <div className="hero-glass-card" aria-hidden="true" />
+        <div className="hero-titlebar">
+          <span className="hero-window-dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="hero-titlebar-name">{profile.fullName}</span>
+        </div>
         <div className={hasMascotImage ? 'mascot-frame has-mascot-image' : 'mascot-frame'}>
           {hasMascotImage ? (
             <picture>
@@ -561,53 +570,52 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
           )}
         </div>
         <div className="hero-copy">
-          <p className="hero-eyebrow">Human-centered AI <span aria-hidden="true">•</span> Built end to end</p>
           <h1 id="hero-title">Meet Chad!</h1>
           <p className="hero-role">AI Engineer &amp; full-stack developer.</p>
           {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}
           <p className="hero-description">Analytics taught me to measure what matters. Engineering lets me ship it.</p>
-          <div className="hero-actions">
-            <SpecularButton
-              className="brand-specular-button--primary"
-              size="md"
-              radius={16}
-              tint="#1686dd"
-              tintOpacity={0}
-              blur={8}
-              lineColor="#d5f0ff"
-              baseColor="#075ca9"
-              intensity={1.3}
-              shineSize={24}
-              shineFade={25}
-              thickness={1.2}
-              onClick={() => onScrollToSection('projects')}
-            >
-              View projects <span aria-hidden="true">↓</span>
-            </SpecularButton>
-            <SpecularButton
-              className="brand-specular-button--soft"
-              size="md"
-              radius={16}
-              tint="#0c6eba"
-              tintOpacity={0}
-              blur={10}
-              lineColor="#bde9ff"
-              baseColor="#064b8a"
-              intensity={1.05}
-              shineSize={22}
-              shineFade={28}
-              thickness={1.1}
-              onClick={() => onScrollToSection('contact')}
-            >
-              Contact me
-            </SpecularButton>
-            {profile.resumeUrl && (
-              <a className="hero-resume-link" href={profile.resumeUrl} target="_blank" rel="noreferrer">
-                Résumé (PDF) <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
           {isDocked && <SiteNavSidebar {...navProps} />}
+        </div>
+        <div className="hero-actions">
+          <SpecularButton
+            className="brand-specular-button--primary"
+            size="md"
+            radius={16}
+            tint="#1686dd"
+            tintOpacity={0}
+            blur={8}
+            lineColor="#d5f0ff"
+            baseColor="#075ca9"
+            intensity={1.3}
+            shineSize={24}
+            shineFade={25}
+            thickness={1.2}
+            onClick={() => onScrollToSection('projects')}
+          >
+            View projects <span aria-hidden="true">↓</span>
+          </SpecularButton>
+          <SpecularButton
+            className="brand-specular-button--soft"
+            size="md"
+            radius={16}
+            tint="#0c6eba"
+            tintOpacity={0}
+            blur={10}
+            lineColor="#bde9ff"
+            baseColor="#064b8a"
+            intensity={1.05}
+            shineSize={22}
+            shineFade={28}
+            thickness={1.1}
+            onClick={() => onScrollToSection('contact')}
+          >
+            Contact me
+          </SpecularButton>
+          {profile.resumeUrl && (
+            <a className="hero-resume-link" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+              Résumé (PDF) <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

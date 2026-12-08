@@ -3,12 +3,10 @@
 export const profile = {
   fullName: 'Chad Bojelador',
   // Draft status line (audit F6). chad picks the final wording.
-  statusLine: 'BSIT – Business Analytics, BatStateU · Open to full-stack and AI engineering roles',
+  statusLine: 'Open to full-stack and AI engineering roles',
   // Draft bio from chad's own facts (audit F5).
   bio: [
-    'I’m Chad Bojelador, a BS Information Technology student majoring in Business Analytics at Batangas State University, The National Engineering University – Alangilan Campus.',
-    'I build full-stack web apps and AI-powered tools, and my analytics training shapes how I build them: I start from the business problem, the data behind it, and the decision a user needs to make. I was project leader for GInsights, IThink’s AI-informed financial guidance concept for small businesses.',
-    'I’m looking for a role as a full-stack developer or AI engineer.',
+    'I’m a BSIT Business Analytics student at Batangas State University. I build full-stack web apps and AI tools, starting from the business problem, the data behind it and the decision a user needs to make.',
   ],
   // TODO(chad): résumé to come. Put the PDF in public/ (e.g. public/resume/chad-bojelador-resume.pdf)
   // and set its path here (audit F2). The nav, hero and contact résumé links appear once this is set.
@@ -34,6 +32,8 @@ export const projects = [
     // Featured projects rotate in the home-page showcase after GInsights.
     featured: true,
     title: 'MESA-AI',
+    // One sentence for the home-page slide; summary and solution show on Product stories.
+    tagline: 'Restaurant platform with QR ordering, a live kitchen display and owner analytics that Gemini explains.',
     summary: 'Menu, Electronic Ordering, Service, and Analytics: a restaurant platform where customers order from a table QR, cashiers scan to confirm payment, the kitchen works from a live display, and owners see the numbers.',
     solution: 'The backend computes every KPI (gross profit, peak hours, forecasts and menu engineering), and Gemini only explains those verified results, with a deterministic fallback when the model is unavailable.',
     stack: ['React', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Gemini API'],
