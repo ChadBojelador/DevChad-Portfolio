@@ -12,7 +12,7 @@
     {"id": "skills-frontend", "kind": "answer", "question": "Which front-end frameworks does Chad use?", "include_all": [["React"], ["Next.js", "NextJS"]]},
     {"id": "skills-r", "kind": "answer", "question": "Which programming language does Chad list for analytics?", "include_all": [["R language", "R programming", " R ", " R.", " R,", "**R**"]]},
     {"id": "awards", "kind": "answer", "question": "Has Chad won any competitions?", "include_all": [["second place", "2nd place", "second"], ["Globe"]]},
-    {"id": "contact", "kind": "answer", "question": "How can I contact Chad?", "include_all": [["chadbojelador9@gmail.com", "LinkedIn", "GitHub"]]},
+    {"id": "contact", "kind": "answer", "question": "How can I contact Chad?", "include_all": [["chadbojelador9@gmail.com", "LinkedIn", "GitHub", "Facebook"]]},
     {"id": "ithink", "kind": "answer", "question": "What is IThink?", "include_all": [["team"]]},
     {"id": "assistant-how", "kind": "answer", "question": "How does this portfolio's chat assistant work?", "include_all": [["retrieval", "RAG", "grounded"]]},
     {"id": "hackathons", "kind": "answer", "question": "Tell me about Chad's hackathon experience.", "include_all": [["Hackfest"]]},
