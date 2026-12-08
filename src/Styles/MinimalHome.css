@@ -5,6 +5,12 @@
 .blob path, .blob clipPath path { transition: d 0.7s cubic-bezier(0.7, 0, 0.2, 1); }
 .blob-fill { fill: var(--text); }
 .blob-backdrop { fill: var(--surface); }
+.blob { isolation: isolate; }
+/* The hero photo has a white background. Multiplying it over a grey fill turns the white
+   grey and leaves the face almost unchanged, so the shape shows on the white page. */
+.blob-backdrop--photo { fill: #e6e6e6; }
+.blob-photo { mix-blend-mode: multiply; }
+:root[data-theme='dark'] .blob-photo { mix-blend-mode: normal; }
 
 /* ---------- Header ---------- */
 .mh-top {

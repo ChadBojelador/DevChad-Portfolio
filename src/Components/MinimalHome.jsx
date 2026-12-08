@@ -5,8 +5,8 @@ import { contactLinks, profile, skillGroups } from '../data/portfolioData';
 import '../Styles/MinimalHome.css';
 
 const heroPhotoSrc = '/profile/chad.webp';
-// The hero only uses the rounder shapes, so the photo never crops Chad's face.
-const heroShapes = [0, 4, 2];
+// The hero only uses the round and box shapes: the others crop Chad's hair or chin.
+const heroShapes = [0, 4];
 const emailLink = contactLinks.find((link) => link.href.startsWith('mailto:'));
 const emailAddress = emailLink?.href.replace(/^mailto:/, '') ?? '';
 const otherLinks = contactLinks.filter((link) => link !== emailLink);
@@ -83,7 +83,7 @@ export function Hero({ onScrollToSection }) {
   return (
     <section className="mh-hero" aria-labelledby="hero-title">
       <div className="mh-hero-photo">
-        <Blob shape={heroShapes[shape]} image={heroPhotoSrc} alt="Chad smiling outdoors under a clear blue sky" />
+        <Blob shape={heroShapes[shape]} image={heroPhotoSrc} alt="Portrait of Chad in a white T-shirt" blend />
       </div>
       <h1 id="hero-title">{profile.fullName}</h1>
       <p className="mh-hero-role">{profile.heroLine}</p>
