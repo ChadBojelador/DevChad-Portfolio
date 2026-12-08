@@ -526,7 +526,6 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
         <div className="hero-glass-card" aria-hidden="true" />
         <div className="hero-titlebar">
           <span className="hero-window-dots" aria-hidden="true"><i /><i /><i /></span>
-          <span className="hero-titlebar-name">{profile.fullName}</span>
         </div>
         <div className={hasHeroPhoto ? 'hero-photo-frame has-hero-photo' : 'hero-photo-frame'}>
           {hasHeroPhoto ? (
