@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Blob from './Blob';
 import { navSections } from '../data/navigation';
-import { contactLinks, profile, skillGroups } from '../data/portfolioData';
+import { contactLinks, profile, services, skillGroups } from '../data/portfolioData';
 import '../Styles/MinimalHome.css';
 
 const heroPhotoSrc = '/profile/chad.webp';
@@ -17,6 +17,23 @@ function isExternal(href) {
 
 function externalProps(href) {
   return isExternal(href) ? { target: '_blank', rel: 'noreferrer' } : {};
+}
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6Z" />
+    </svg>
+  );
 }
 
 function usePrefersReducedMotion() {
@@ -61,8 +78,14 @@ export function SiteHeader({ activeSection, onNavigate, onNavigateTop, theme, on
             {section.label}
           </a>
         ))}
-        <button className="mh-theme" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
-          {theme === 'dark' ? 'Light' : 'Dark'}
+        <button
+          className="mh-theme"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+        >
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
       </nav>
     </header>
@@ -86,7 +109,8 @@ export function Hero({ onScrollToSection }) {
         <Blob shape={heroShapes[shape]} image={heroPhotoSrc} alt="Portrait of Chad in a white T-shirt" blend />
       </div>
       <h1 id="hero-title">{profile.fullName}</h1>
-      <p className="mh-hero-role">{profile.heroLine}</p>
+      <p className="mh-hero-role">{profile.role}</p>
+      {profile.heroLine && <p className="mh-hero-status">{profile.heroLine}</p>}
       <div className="mh-hero-actions">
         <button className="mh-button mh-button--solid" type="button" onClick={() => onScrollToSection('projects')}>View projects</button>
         <button className="mh-button" type="button" onClick={() => onScrollToSection('contact')}>Contact me</button>
@@ -96,7 +120,7 @@ export function Hero({ onScrollToSection }) {
   );
 }
 
-/** The bio as one large sentence, followed by the skills grid. */
+/** The bio as one large sentence. */
 export function About() {
   const [bio] = profile.bio;
   const marked = 'the decision a user needs to make';
@@ -108,8 +132,34 @@ export function About() {
       <p className="mh-intro">
         {after === null ? bio : <>{before}<mark>{marked}</mark>{after}</>}
       </p>
+    </section>
+  );
+}
 
-      <h3 className="mh-heading">What I use</h3>
+/** What Chad offers as a freelancer, from `services` in portfolioData.js. */
+export function Services() {
+  return (
+    <section id="services" className="mh-section" aria-labelledby="services-title">
+      <h2 id="services-title" className="mh-heading">Services</h2>
+      <p className="mh-lede">Freelance work for small businesses, teams and founders.</p>
+      <ul className="mh-services">
+        {services.map((service) => (
+          <li className="mh-service" key={service.title}>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            {service.tools?.length > 0 && <p className="mh-service-tools">{service.tools.join(', ')}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The skills grid. */
+export function Skills() {
+  return (
+    <section id="skills" className="mh-section" aria-labelledby="skills-title">
+      <h2 id="skills-title" className="mh-heading">What I use</h2>
       <dl className="mh-skills">
         {skillGroups.map((group) => (
           <div className="mh-skill-group" key={group.label}>
@@ -175,12 +225,11 @@ export function Work({ featured, onOpenStories }) {
 
 function getHighlights(timeline) {
   return timeline
-    .filter((item) => item.highlight)
-    .sort((first, second) => first.highlight.rank - second.highlight.rank)
-    .slice(0, 4);
+    .filter((item) => item.highlight?.showOnHome)
+    .sort((first, second) => first.highlight.rank - second.highlight.rank);
 }
 
-/** Up to four milestones from the early-chapters timeline. */
+/** Milestones marked `showOnHome` in the early-chapters timeline; the rest are on Full journey. */
 export function Highlights({ timeline, onOpenPage }) {
   const highlights = getHighlights(timeline);
 

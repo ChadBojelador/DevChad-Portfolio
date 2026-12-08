@@ -4,11 +4,12 @@ export const profile = {
   fullName: 'Chad Bojelador',
   // Draft status line (audit F6). chad picks the final wording.
   statusLine: 'Open to full-stack and AI engineering roles',
-  // The one line under the name in the home-page hero.
-  heroLine: 'Freelancer, building web apps and AI tools.',
+  // The home-page hero: `role` under the name, then `heroLine` in grey.
+  role: 'AI Engineer',
+  heroLine: 'I also do freelance work, building web apps and AI tools.',
   // Draft bio from chad's own facts (audit F5).
   bio: [
-    'I’m a BSIT Business Analytics student at Batangas State University. I build full-stack web apps and AI tools, starting from the business problem, the data behind it and the decision a user needs to make.',
+    'I build full-stack web apps and AI tools, starting from the business problem, the data behind it and the decision a user needs to make.',
   ],
   // TODO(chad): résumé to come. Put the PDF in public/ (e.g. public/resume/chad-bojelador-resume.pdf)
   // and set its path here (audit F2). The nav, hero and contact résumé links appear once this is set.
@@ -25,6 +26,26 @@ export const skillGroups = [
 ];
 
 export const technologies = skillGroups.flatMap((group) => group.items);
+
+// Freelance services on the home page. Draft wording built from the skills above and
+// the projects below; TODO(chad): check each line says what you actually offer.
+export const services = [
+  {
+    title: 'Web apps',
+    description: 'Full-stack web apps, from the database and API to the screens people use.',
+    tools: ['React', 'Next.js', 'FastAPI', 'Supabase'],
+  },
+  {
+    title: 'AI tools',
+    description: 'Assistants and AI features that answer from your own data, with checks on what they can say.',
+    tools: ['RAG & embeddings', 'AI orchestration', 'Gemini API'],
+  },
+  {
+    title: 'Dashboards & analytics',
+    description: 'Dashboards that turn sales and operations data into numbers a team can act on.',
+    tools: ['SQL', 'PostgreSQL', 'R'],
+  },
+];
 
 // Secondary project cards. GInsights is the featured story (see App.jsx).
 export const projects = [
@@ -133,7 +154,7 @@ export const earlyChapterTimeline = [
     title: 'Project Alitaptap at Technofusion 2026',
     id: 'project-alitaptap',
     date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
-    highlight: { rank: 3, event: 'Technofusion 2026', result: 'Competed with Project Alitaptap' },
+    highlight: { rank: 3, event: 'Technofusion 2026', result: 'Competed with Project Alitaptap', showOnHome: true },
     order: 3,
     description: 'At Technofusion 2026, IThink returned to competition with Project Alitaptap—another opportunity to shape a shared idea into a focused team project.',
     image: '/early-chapters/techno.jpg',
@@ -155,7 +176,7 @@ export const earlyChapterTimeline = [
     title: 'Globe Launchpad Student Grants Pitch 2026',
     id: 'globe-launchpad',
     date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
-    highlight: { rank: 1, event: 'Globe Launchpad Student Grants Pitch 2026', result: '2nd place' },
+    highlight: { rank: 1, event: 'Globe Launchpad Student Grants Pitch 2026', result: '2nd place', showOnHome: true },
     order: 5,
     description: 'At the Globe Launchpad Student Grants Pitch 2026, the team secured second place—a meaningful milestone that affirmed both the pitch and the potential of the idea.',
     image: '/early-chapters/globe.jpg',
