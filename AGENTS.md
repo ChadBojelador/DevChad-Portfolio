@@ -33,7 +33,7 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 
 ### Experience Direction
 
-- Offer light and dark themes and persist the user's choice. On load, use the saved choice first, then the system's light/dark setting (`prefers-color-scheme`), and fall back to dark.
+- Offer light and dark themes and persist the user's choice. On load, use the saved choice; otherwise start in light mode, whatever the system's light/dark setting.
 - The visual language is minimal: white paper and black ink (inverted in the dark theme), one typeface (Schibsted Grotesk), generous whitespace, a plain text header, and one periwinkle highlighter (`--mark`). The one memorable element is a soft shape that morphs (`Components/Blob.jsx`): it frames Chad's photo in the hero and shows each project's picture in Selected work. Keep everything else quiet; no glass, gradients or shadows.
 - Keep animation to the shape morph and the single hero load sequence; no per-section scroll reveals. Respect `prefers-reduced-motion`.
 - Design mobile-first and verify every section, navigation control, and interaction at narrow viewport widths.
