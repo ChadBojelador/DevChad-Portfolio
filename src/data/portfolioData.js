@@ -98,6 +98,7 @@ export const contactLinks = [
   { label: 'GitHub', href: 'https://github.com/ChadBojelador' },
   { label: 'Email', href: 'mailto:chadbojelador9@gmail.com' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/chad-bojelador/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/chad.bojelador/' },
 ];
 
 export const earlyChapterCarouselItems = [
@@ -124,6 +125,7 @@ export const earlyChapterTimeline = [
     eyebrow: '01 · team formation',
     title: 'The start of IThink',
     id: 'ithink-start',
+    highlight: { rank: 5, event: 'GDG Glitch Hunt', result: 'The start of IThink', showOnHome: true },
     date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
     order: 1,
     description: 'IThink began by bringing together people with complementary skills and perspectives, creating a team ready to turn shared ideas into meaningful projects.',
@@ -145,7 +147,7 @@ export const earlyChapterTimeline = [
     title: 'Project Alitaptap at Technofusion 2026',
     id: 'project-alitaptap',
     date: '', // TODO(chad): month and year, e.g. 'Mar 2026' (audit F19)
-    highlight: { rank: 3, event: 'Technofusion 2026', result: 'Competed with Project Alitaptap', showOnHome: true },
+    highlight: { rank: 3, event: 'Technofusion 2026', result: 'Competed with Project Alitaptap' },
     order: 3,
     description: 'At Technofusion 2026, IThink returned to competition with Project Alitaptap—another opportunity to shape a shared idea into a focused team project.',
     image: '/early-chapters/techno.jpg',

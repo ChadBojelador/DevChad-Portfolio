@@ -91,9 +91,10 @@ function getInitialTheme() {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
   } catch {
-    // Storage can be unavailable (private mode); fall back to the system preference.
+    // Storage can be unavailable (private mode); fall back to light.
   }
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // New visitors start in light mode, whatever their system setting.
+  return 'light';
 }
 
 function App() {
