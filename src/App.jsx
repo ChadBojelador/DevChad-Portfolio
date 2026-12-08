@@ -552,6 +552,10 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
     >
       <div className="hero-card-shell">
         <div className="hero-glass-card" aria-hidden="true" />
+        <div className="hero-titlebar">
+          <span className="hero-window-dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="hero-titlebar-name">{profile.fullName}</span>
+        </div>
         <div className={hasMascotImage ? 'mascot-frame has-mascot-image' : 'mascot-frame'}>
           {hasMascotImage ? (
             <picture>
@@ -570,48 +574,48 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
           <p className="hero-role">AI Engineer &amp; full-stack developer.</p>
           {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}
           <p className="hero-description">Analytics taught me to measure what matters. Engineering lets me ship it.</p>
-          <div className="hero-actions">
-            <SpecularButton
-              className="brand-specular-button--primary"
-              size="md"
-              radius={16}
-              tint="#1686dd"
-              tintOpacity={0}
-              blur={8}
-              lineColor="#d5f0ff"
-              baseColor="#075ca9"
-              intensity={1.3}
-              shineSize={24}
-              shineFade={25}
-              thickness={1.2}
-              onClick={() => onScrollToSection('projects')}
-            >
-              View projects <span aria-hidden="true">↓</span>
-            </SpecularButton>
-            <SpecularButton
-              className="brand-specular-button--soft"
-              size="md"
-              radius={16}
-              tint="#0c6eba"
-              tintOpacity={0}
-              blur={10}
-              lineColor="#bde9ff"
-              baseColor="#064b8a"
-              intensity={1.05}
-              shineSize={22}
-              shineFade={28}
-              thickness={1.1}
-              onClick={() => onScrollToSection('contact')}
-            >
-              Contact me
-            </SpecularButton>
-            {profile.resumeUrl && (
-              <a className="hero-resume-link" href={profile.resumeUrl} target="_blank" rel="noreferrer">
-                Résumé (PDF) <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
           {isDocked && <SiteNavSidebar {...navProps} />}
+        </div>
+        <div className="hero-actions">
+          <SpecularButton
+            className="brand-specular-button--primary"
+            size="md"
+            radius={16}
+            tint="#1686dd"
+            tintOpacity={0}
+            blur={8}
+            lineColor="#d5f0ff"
+            baseColor="#075ca9"
+            intensity={1.3}
+            shineSize={24}
+            shineFade={25}
+            thickness={1.2}
+            onClick={() => onScrollToSection('projects')}
+          >
+            View projects <span aria-hidden="true">↓</span>
+          </SpecularButton>
+          <SpecularButton
+            className="brand-specular-button--soft"
+            size="md"
+            radius={16}
+            tint="#0c6eba"
+            tintOpacity={0}
+            blur={10}
+            lineColor="#bde9ff"
+            baseColor="#064b8a"
+            intensity={1.05}
+            shineSize={22}
+            shineFade={28}
+            thickness={1.1}
+            onClick={() => onScrollToSection('contact')}
+          >
+            Contact me
+          </SpecularButton>
+          {profile.resumeUrl && (
+            <a className="hero-resume-link" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+              Résumé (PDF) <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -138,11 +138,15 @@
 
 .section { width: min(var(--content-max), calc(100% - clamp(2rem, 4vw, 3.5rem))); margin: 0 auto; padding: clamp(2.4rem, 5vw, 4.5rem) 0 clamp(1.6rem, 3.5vw, 3rem); scroll-margin-top: var(--anchor-offset); }
 .hero { position: relative; display: grid; width: 100%; max-width: none; min-height: 100vh; min-height: 100dvh; padding: clamp(4.75rem, 8vh, 6rem) clamp(1rem, 3vw, 2rem) clamp(2rem, 6vh, 4rem); overflow: visible; isolation: isolate; place-items: center; text-align: center; transition: width 1000ms cubic-bezier(0.16, 1, 0.3, 1), margin 1000ms cubic-bezier(0.16, 1, 0.3, 1), padding 1000ms cubic-bezier(0.16, 1, 0.3, 1), text-align 480ms cubic-bezier(0.16, 1, 0.3, 1); }
-.hero-card-shell { position: relative; display: grid; width: min(90vw, 45rem); min-height: 0; padding: clamp(1.5rem, 3.6vw, 2.75rem) clamp(1.25rem, 4.5vw, 3.25rem) clamp(1.7rem, 4vw, 3rem); border-radius: clamp(1.35rem, 2.5vw, 1.8rem); justify-items: center; transition: width 1000ms cubic-bezier(0.16, 1, 0.3, 1), min-height 1000ms cubic-bezier(0.16, 1, 0.3, 1), padding 1000ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 1000ms cubic-bezier(0.16, 1, 0.3, 1); }
+.hero-card-shell { --hero-titlebar-height: 2.75rem; position: relative; display: grid; width: min(90vw, 45rem); min-height: 0; padding: calc(var(--hero-titlebar-height) + 1.5rem) clamp(1.25rem, 4.5vw, 3.25rem) clamp(1.7rem, 4vw, 3rem); border-radius: clamp(1.35rem, 2.5vw, 1.8rem); justify-items: center; transition: width 1000ms cubic-bezier(0.16, 1, 0.3, 1), min-height 1000ms cubic-bezier(0.16, 1, 0.3, 1), padding 1000ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 1000ms cubic-bezier(0.16, 1, 0.3, 1); }
 .hero-glass-card { position: absolute; z-index: 0; inset: 0; border: 1px solid rgba(255, 255, 255, 0.78); border-radius: inherit; background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(226, 245, 255, 0.5)); box-shadow: 0 24px 60px rgba(16, 117, 190, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92); backdrop-filter: blur(20px) saturate(112%); -webkit-backdrop-filter: blur(20px) saturate(112%); transition: inset 1000ms cubic-bezier(0.16, 1, 0.3, 1), width 1000ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 1000ms cubic-bezier(0.16, 1, 0.3, 1); }
-.hero-glass-card::before, .hero-glass-card::after { position: absolute; border-radius: inherit; content: ''; }
-.hero-glass-card::before { inset: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.38); }
-.hero-glass-card::after { width: 26%; aspect-ratio: 1; right: -3%; bottom: -8%; border-radius: 50%; background: rgba(89, 182, 237, 0.17); filter: blur(24px); }
+/* ID card dressed as a macOS window: the dots are decoration, not controls. */
+.hero-titlebar { position: absolute; z-index: 1; inset: 0 0 auto; display: grid; height: var(--hero-titlebar-height); box-sizing: border-box; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 1.1rem; border-bottom: 1px solid var(--line); border-radius: inherit; border-bottom-right-radius: 0; border-bottom-left-radius: 0; background: color-mix(in srgb, var(--surface-strong) 45%, transparent); }
+.hero-window-dots { display: flex; gap: 0.5rem; }
+.hero-window-dots i { width: 0.78rem; height: 0.78rem; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14); }
+.hero-window-dots i:nth-child(2) { background: #ffab2e; }
+.hero-window-dots i:nth-child(3) { background: #28c840; }
+.hero-titlebar-name { color: var(--muted); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
 .magnetic-bento-card { --bento-enter-x: 0px; --bento-enter-y: 2rem; --bento-enter-rotate: 0deg; opacity: 0; transform: translate3d(var(--bento-enter-x), var(--bento-enter-y), 0) rotate(var(--bento-enter-rotate)) scale(0.975); transform-origin: center; will-change: transform, opacity; transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 620ms cubic-bezier(0.16, 1, 0.3, 1); }
 .magnetic-bento-card:nth-of-type(2n) { --bento-enter-x: -1rem; --bento-enter-y: 2.5rem; --bento-enter-rotate: -1.5deg; }
 .magnetic-bento-card:nth-of-type(3n) { --bento-enter-x: 1rem; --bento-enter-y: 2.5rem; --bento-enter-rotate: 1.5deg; }
@@ -170,9 +174,10 @@
 #experience.magnetic-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.9rem, 1.15vw, 1.35rem); }
 #experience.magnetic-bento .section-intro { grid-column: 1 / -1; }
 .experience-categories { grid-column: 1 / -1; grid-template-columns: 1.1fr 0.9fr; }
-.mascot-frame { position: relative; z-index: 1; display: grid; width: clamp(11rem, 22vw, 17rem); min-height: 0; aspect-ratio: 1; margin-bottom: clamp(0.1rem, 0.7vw, 0.4rem); place-items: center; animation: mascot-float 5.5s ease-in-out infinite alternate; transition: width 1000ms cubic-bezier(0.16, 1, 0.3, 1), min-height 1000ms cubic-bezier(0.16, 1, 0.3, 1), margin 1000ms cubic-bezier(0.16, 1, 0.3, 1); }
-.mascot-frame.has-mascot-image { margin-bottom: clamp(-0.45rem, -0.7vw, -0.15rem); pointer-events: none; }
-.mascot-frame img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(18, 117, 190, 0.13)); }
+.mascot-frame { position: relative; z-index: 1; display: grid; width: clamp(11rem, 22vw, 17rem); min-height: 0; aspect-ratio: 1; margin-bottom: 1.1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 1.15rem; background: linear-gradient(160deg, color-mix(in srgb, var(--accent-soft) 70%, transparent), color-mix(in srgb, var(--accent) 34%, transparent)); box-shadow: inset 0 1px 0 var(--glass-highlight); place-items: center; transition: width 1000ms cubic-bezier(0.16, 1, 0.3, 1), min-height 1000ms cubic-bezier(0.16, 1, 0.3, 1), margin 1000ms cubic-bezier(0.16, 1, 0.3, 1); }
+.mascot-frame.has-mascot-image { pointer-events: none; }
+/* The offset keeps the mascot's flat lower edge below the photo frame while it floats. */
+.mascot-frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transform: translateY(6%); animation: mascot-float 5.5s ease-in-out infinite alternate; filter: drop-shadow(0 14px 14px rgba(18, 117, 190, 0.13)); }
 .mascot-frame picture { display: contents; }
 .mascot-placeholder { display: grid; width: 100%; min-height: inherit; padding: 0.75rem; color: var(--muted); place-content: center; text-align: center; }
 .mascot-placeholder span { color: var(--accent); font-size: 1.8rem; }
@@ -182,7 +187,7 @@
 .hero h1 { max-width: none; color: var(--accent); font-size: clamp(3.15rem, 9vw, 4.2rem); text-shadow: 0 4px 14px rgba(16, 122, 201, 0.1); transition: font-size 900ms cubic-bezier(0.16, 1, 0.3, 1), text-shadow 480ms ease; }
 .hero-role { max-width: 30ch; margin: clamp(0.7rem, 1.4vw, 1rem) 0 0; color: #165f93; font-size: clamp(1.2rem, 4.3vw, 1.45rem); font-weight: 820; letter-spacing: -0.04em; line-height: 1.18; transition: margin 900ms cubic-bezier(0.16, 1, 0.3, 1), font-size 900ms cubic-bezier(0.16, 1, 0.3, 1); }
 .hero-description { width: 100%; max-width: 52ch; margin: clamp(0.65rem, 1.2vw, 0.85rem) 0 clamp(1.35rem, 2.5vw, 1.9rem); color: #3e6d91; font-size: clamp(0.92rem, 2.2vw, 1.08rem); line-height: 1.55; transition: max-width 900ms cubic-bezier(0.16, 1, 0.3, 1), margin 900ms cubic-bezier(0.16, 1, 0.3, 1), font-size 900ms cubic-bezier(0.16, 1, 0.3, 1); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; }
+.hero-actions { position: relative; z-index: 1; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; }
 .hero-actions { gap: clamp(0.55rem, 1vw, 0.8rem); }
 .hero-actions .specular-button { min-width: 10.5rem; height: clamp(3rem, 7vw, 3.25rem); min-height: clamp(3rem, 7vw, 3.25rem); padding-inline: clamp(1.15rem, 3vw, 1.5rem); box-sizing: border-box; font-size: clamp(0.84rem, 2.2vw, 0.94rem); }
 .hero-actions .brand-specular-button--primary { min-width: clamp(11.5rem, 30vw, 13rem); font-weight: 850; }
@@ -410,8 +415,6 @@
   box-shadow: 0 32px 76px rgba(3, 7, 28, 0.5), 0 0 52px rgba(38, 49, 173, 0.12), inset 0 1px 0 var(--glass-highlight);
 }
 
-:root[data-theme='dark'] .hero-glass-card::before { border-color: var(--glass-inner-line); }
-:root[data-theme='dark'] .hero-glass-card::after { background: var(--glow-purple); }
 :root[data-theme='dark'] .hero-role { color: #eef3ff; }
 :root[data-theme='dark'] .hero-description { color: #bdc9df; }
 
@@ -513,7 +516,7 @@
 
 
 :root[data-theme='dark'] :focus-visible { outline-color: var(--focus-ring); }
-@keyframes mascot-float { to { transform: translateY(-0.7rem) rotate(1.5deg); } }
+@keyframes mascot-float { to { transform: translateY(3%) rotate(1deg); } }
 @keyframes liquid-drift-one { 0%, 100% { transform: translate3d(-8%, -3%, 0) rotate(-12deg) scale3d(1.03, 0.9, 1); } 32% { transform: translate3d(16%, 10%, 0) rotate(9deg) scale3d(0.84, 1.16, 1); } 67% { transform: translate3d(4%, 22%, 0) rotate(-5deg) scale3d(1.13, 0.82, 1); } }
 @keyframes liquid-drift-two { 0%, 100% { transform: translate3d(8%, -6%, 0) rotate(11deg) scale3d(0.9, 1.1, 1); } 38% { transform: translate3d(-17%, 14%, 0) rotate(-12deg) scale3d(1.16, 0.84, 1); } 69% { transform: translate3d(-4%, 24%, 0) rotate(4deg) scale3d(0.86, 1.15, 1); } }
 @keyframes liquid-drift-three { 0%, 100% { transform: translate3d(-12%, 8%, 0) rotate(4deg) scale3d(1.12, 0.86, 1); } 31% { transform: translate3d(18%, -14%, 0) rotate(-9deg) scale3d(0.84, 1.17, 1); } 66% { transform: translate3d(28%, 5%, 0) rotate(12deg) scale3d(1.05, 0.92, 1); } }
@@ -528,9 +531,9 @@
 
   /* The opening composition scales independently; the docked state below is locked. */
   .portfolio-layout:not(.hero-is-docked) .hero-card-shell {
-    width: min(92vw, clamp(56rem, 70vw, 84rem));
-    padding: clamp(2.35rem, 3.2vw, 3.75rem) clamp(3.25rem, 5.5vw, 7rem) clamp(2.75rem, 3.8vw, 4.4rem);
-    border-radius: clamp(1.7rem, 2.2vw, 2.35rem);
+    width: min(92vw, clamp(50rem, 50vw, 66rem));
+    padding: calc(var(--hero-titlebar-height) + clamp(1.75rem, 2.2vw, 2.75rem)) clamp(1.75rem, 2.2vw, 2.75rem) clamp(1.25rem, 1.5vw, 1.75rem);
+    border-radius: clamp(1.35rem, 1.6vw, 1.75rem);
   }
 
   .portfolio-layout:not(.hero-is-docked) .hero-glass-card {
@@ -541,40 +544,14 @@
     -webkit-backdrop-filter: blur(28px) saturate(120%);
   }
 
-  .portfolio-layout:not(.hero-is-docked) .hero-glass-card::before {
-    inset: 1rem;
-    border-color: color-mix(in srgb, var(--glass-inner-line) 28%, transparent);
-  }
-
-  .portfolio-layout:not(.hero-is-docked) .hero-glass-card::after {
-    width: 30%;
-    right: 4%;
-    bottom: -12%;
-    background: color-mix(in srgb, var(--teal-accent) 28%, transparent);
-    filter: blur(38px);
-  }
-
   .portfolio-layout:not(.hero-is-docked) .mascot-frame {
-    width: clamp(15.5rem, 19vw, 23rem);
-    margin-bottom: clamp(-0.7rem, -0.8vw, -0.35rem);
-  }
-
-  .portfolio-layout:not(.hero-is-docked) .mascot-frame::before {
-    position: absolute;
-    z-index: -1;
-    width: 82%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--teal-accent) 24%, var(--accent-soft)) 0%, color-mix(in srgb, var(--primary-blue) 18%, transparent) 48%, transparent 72%);
-    content: '';
-    filter: blur(28px);
-    opacity: 0.72;
+    width: clamp(15.5rem, 17vw, 22rem);
   }
 
   .portfolio-layout:not(.hero-is-docked) .hero-copy { max-width: 54rem; }
   .portfolio-layout:not(.hero-is-docked) .hero h1 { font-size: clamp(4.2rem, 4.8vw, 5.8rem); text-shadow: 0 8px 28px rgba(16, 122, 201, 0.14); }
   .portfolio-layout:not(.hero-is-docked) .hero-role { margin-top: clamp(0.85rem, 1vw, 1.1rem); font-size: clamp(1.45rem, 1.7vw, 2.05rem); }
-  .portfolio-layout:not(.hero-is-docked) .hero-description { max-width: 52ch; margin: clamp(0.7rem, 0.85vw, 0.95rem) 0 clamp(1.55rem, 1.8vw, 2.1rem); font-size: clamp(1rem, 1vw, 1.16rem); line-height: 1.58; }
+  .portfolio-layout:not(.hero-is-docked) .hero-description { max-width: 38ch; font-size: clamp(1rem, 1vw, 1.16rem); line-height: 1.58; }
   .portfolio-layout:not(.hero-is-docked) .hero-actions { gap: clamp(0.7rem, 0.8vw, 1rem); }
   .portfolio-layout:not(.hero-is-docked) .hero-actions .specular-button { height: clamp(3.2rem, 3vw, 3.55rem); min-height: clamp(3.2rem, 3vw, 3.55rem); padding-inline: clamp(1.4rem, 1.8vw, 2rem); font-size: clamp(0.9rem, 0.82vw, 1rem); }
   .portfolio-layout:not(.hero-is-docked) .hero-actions .brand-specular-button--primary { min-width: clamp(12.5rem, 12vw, 14.25rem); }
@@ -606,9 +583,8 @@
     text-align: left;
   }
 
-  .portfolio-layout.hero-is-docked .hero-card-shell { width: 100%; min-height: calc(100svh - 1.5rem); padding: clamp(2.5rem, 4vw, 4rem) clamp(1.3rem, 1.75vw, 2rem); align-content: center; justify-items: start; }
-  .portfolio-layout.hero-is-docked .hero-glass-card { border-radius: 1rem; }
-  .portfolio-layout.hero-is-docked .mascot-frame { flex: 0 0 auto; width: min(11.6rem, 50%); min-height: 0; margin: 0 0 0.5rem; }
+  .portfolio-layout.hero-is-docked .hero-card-shell { width: 100%; min-height: calc(100svh - 1.5rem); padding: calc(var(--hero-titlebar-height) + 1rem) clamp(1.3rem, 1.75vw, 2rem) 1rem; align-content: center; justify-items: start; }
+  .portfolio-layout.hero-is-docked .mascot-frame { flex: 0 0 auto; width: min(11.6rem, 50%); min-height: 0; margin: 0 0 1rem; }
   .portfolio-layout.hero-is-docked .hero-copy { width: 100%; max-width: 20rem; justify-items: start; }
   .portfolio-layout.hero-is-docked .hero h1 { font-size: clamp(2.75rem, 3vw, 3.5rem); }
   .portfolio-layout.hero-is-docked .hero-role { margin-top: 0.72rem; font-size: clamp(1.08rem, 1vw, 1.3rem); text-align: left; }
@@ -653,12 +629,12 @@
 }
 
 @media (min-width: 701px) and (max-width: 900px) {
-  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { width: min(92vw, 50rem); padding: clamp(2rem, 4vw, 2.75rem) clamp(2rem, 6vw, 3.5rem) clamp(2.25rem, 5vw, 3rem); }
-  .portfolio-layout:not(.hero-is-docked) .mascot-frame { width: clamp(13.5rem, 24vw, 15.5rem); }
+  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { width: min(92vw, 48rem); padding: calc(var(--hero-titlebar-height) + 1.75rem) 1.75rem 1.25rem; }
+  .portfolio-layout:not(.hero-is-docked) .mascot-frame { width: clamp(12.5rem, 28vw, 15.5rem); }
   .portfolio-layout:not(.hero-is-docked) .hero-copy { max-width: 42rem; }
   .portfolio-layout:not(.hero-is-docked) .hero h1 { font-size: clamp(4rem, 7.2vw, 4.75rem); }
   .portfolio-layout:not(.hero-is-docked) .hero-role { font-size: clamp(1.4rem, 2.4vw, 1.55rem); }
-  .portfolio-layout:not(.hero-is-docked) .hero-description { max-width: 50ch; font-size: clamp(0.98rem, 1.7vw, 1.08rem); }
+  .portfolio-layout:not(.hero-is-docked) .hero-description { max-width: 38ch; font-size: clamp(0.98rem, 1.7vw, 1.08rem); }
   .portfolio-layout:not(.hero-is-docked) .hero-actions .specular-button { height: 3.1rem; min-height: 3.1rem; font-size: 0.88rem; }
   .portfolio-layout:not(.hero-is-docked) .hero-actions .brand-specular-button--primary { min-width: 12rem; }
   .portfolio-layout:not(.hero-is-docked) .hero-actions .brand-specular-button--soft { min-width: 10.75rem; }
@@ -666,6 +642,13 @@
 
 @media (min-width: 701px) {
   .hero h1 { white-space: nowrap; }
+
+  /* Landscape ID: photo beside the details, actions along the foot of the card. */
+  .portfolio-layout:not(.hero-is-docked) .hero-card-shell { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 1.6vw, 1.9rem) clamp(1.75rem, 2.6vw, 3rem); justify-items: start; text-align: left; }
+  .portfolio-layout:not(.hero-is-docked) .mascot-frame { margin-bottom: 0; }
+  .portfolio-layout:not(.hero-is-docked) .hero-copy { justify-items: start; }
+  .portfolio-layout:not(.hero-is-docked) .hero-description { margin-bottom: 0; }
+  .portfolio-layout:not(.hero-is-docked) .hero-actions { grid-column: 1 / -1; width: 100%; justify-content: flex-end; padding-top: clamp(1.1rem, 1.4vw, 1.6rem); border-top: 1px solid var(--line); }
 }
 
 @media (max-width: 700px) {
@@ -694,7 +677,7 @@
   .custom-scrollbar { right: max(0.1rem, env(safe-area-inset-right)); width: 1.5rem; height: clamp(7rem, 20svh, 10rem); }
   .custom-scrollbar-track { padding-inline: 0.42rem; }
   .hero { width: 100%; min-height: 100vh; min-height: 100dvh; padding: 4.75rem 1rem 2rem; }
-  .hero-card-shell { width: 100%; padding: clamp(1.25rem, 5vw, 2rem) clamp(1rem, 5vw, 2rem) clamp(1.5rem, 6vw, 2.25rem); border-radius: 1.35rem; }
+  .hero-card-shell { width: 100%; padding: calc(var(--hero-titlebar-height) + 1.25rem) clamp(1rem, 5vw, 2rem) clamp(1.25rem, 5vw, 2rem); border-radius: 1.35rem; }
   .hero-copy { width: min(100%, 32rem); }
   .hero-role { max-width: 30ch; margin-top: 0.7rem; font-size: clamp(1.12rem, 4.8vw, 1.45rem); line-height: 1.22; text-align: center; }
   .hero-description { max-width: 48ch; margin: 0.62rem auto 1.4rem; font-size: clamp(0.9rem, 3.2vw, 1rem); line-height: 1.55; }
@@ -712,7 +695,6 @@
   #projects.magnetic-bento .projects-bento-status img { display: block; width: 100%; height: auto; max-height: 13rem; aspect-ratio: 16 / 9; object-fit: cover; }
   .experience-categories { grid-template-columns: 1fr; }
   .mascot-frame { width: clamp(10rem, 44vw, 13.5rem); min-height: 0; }
-  .mascot-frame.has-mascot-image { margin-bottom: -0.25rem; }
   .experience-depth-carousel { height: clamp(13.5rem, 72vw, 18rem); }
   .chat-panel { width: min(22rem, calc(100vw - 1.5rem)); }
   .chat-assistant { right: max(1rem, calc(env(safe-area-inset-right) + 1rem)); bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem)); }
