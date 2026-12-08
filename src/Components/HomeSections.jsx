@@ -14,18 +14,13 @@ function isExternal(href) {
 
 /** About + Skills, merged (audit F3 and F5). */
 export function AboutSkills() {
-  const hasBio = profile.bio.length > 0;
-
   return (
     <section id="about" className="section about-section" aria-labelledby="about-title">
       <div className="about-card glass-panel scroll-reveal section-card-reveal">
         <div className="about-card-copy">
           <p className="eyebrow">01 · about</p>
           <h2 id="about-title">A people-first way of building.</h2>
-          {hasBio && profile.bio.map((paragraph) => <p className="about-bio" key={paragraph}>{paragraph}</p>)}
-          <blockquote className={hasBio ? 'about-pull-quote' : 'about-pull-quote about-pull-quote--lead'}>
-            It was a journey in human-centered AI development—one that showed me technology is most meaningful when it is designed around people’s real needs.
-          </blockquote>
+          {profile.bio.map((paragraph) => <p className="about-bio" key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="about-skills" aria-labelledby="skills-title">
           <h3 id="skills-title" className="panel-label">Skills &amp; tools</h3>
@@ -63,7 +58,6 @@ export function Highlights({ timeline, onOpenPage }) {
       <div className="section-intro scroll-reveal">
         <p className="eyebrow">03 · highlights</p>
         <h2 id="highlights-title">Early wins and milestones.</h2>
-        <p>Competitions, coaching and recognition from Chad&apos;s early path in AI engineering.</p>
       </div>
       <ol className="highlight-cards mobile-swiper" tabIndex={0} aria-label="Highlights, scroll sideways for more">
         {highlights.map((item) => (
@@ -79,7 +73,6 @@ export function Highlights({ timeline, onOpenPage }) {
                 {item.date && <time>{item.date}</time>}
               </p>
               <h3>{item.highlight.result}</h3>
-              <p>{item.description}</p>
             </div>
           </li>
         ))}

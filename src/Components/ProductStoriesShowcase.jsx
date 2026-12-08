@@ -88,6 +88,7 @@ function ProductStoriesShowcase({ featuredProject, screens, projects, onOpenFeat
                 <div className="product-story-card-copy">
                   <h3>{project.title}</h3>
                   {project.summary && <p>{project.summary}</p>}
+                  {project.solution && <p>{project.solution}</p>}
                   {project.stack?.length > 0 && (
                     <ul className="product-stories-tags">
                       {project.stack.map((item) => <li key={item}>{item}</li>)}

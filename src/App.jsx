@@ -42,7 +42,6 @@ function createDefaultPresentation() {
       home: {
         eyebrow: '02 · selected work',
         title: 'Projects in motion.',
-        description: 'Selected software and AI projects, from product thinking to implementation.',
         actionLabel: 'View product stories',
         storyImage: '/projects/ginsight/ginsight-1.webp',
         storyImageAlt: 'Ginsight product preview',
@@ -63,8 +62,8 @@ function createDefaultPresentation() {
         stack: ['Product prototyping', 'JavaScript'],
         metadata: ['GCash ImaGnation 2026', 'FinTech', 'AI-informed guidance'],
         role: 'Project Leader',
-        image: '/projects/ginsight/ginsight-1.webp',
-        imageAlt: 'Ginsight product preview',
+        image: '/projects/ginsight/ginsights-prototype.webp',
+        imageAlt: 'GInsights prototype on a phone, checking an ₱85,000 loan and suggesting ₱43,000 as the safe amount.',
       },
       detail: {
         eyebrow: 'Selected work · product stories',
@@ -567,7 +566,6 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
           )}
         </div>
         <div className="hero-copy">
-          <p className="hero-eyebrow">Human-centered AI <span aria-hidden="true">•</span> Built end to end</p>
           <h1 id="hero-title">Meet Chad!</h1>
           <p className="hero-role">AI Engineer &amp; full-stack developer.</p>
           {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}

@@ -47,8 +47,7 @@ function ProjectMeta({ project }) {
 }
 
 function FeaturedSlide({ project, isActive, position, total, onOpenFeatured }) {
-  const summary = project.problem || project.summary || project.description;
-  const solution = project.solution || project.details;
+  const summary = project.tagline || project.summary || project.description;
 
   return (
     <article
@@ -69,12 +68,6 @@ function FeaturedSlide({ project, isActive, position, total, onOpenFeatured }) {
       <div className="project-showcase-feature-copy">
         <h3>{project.title}</h3>
         {summary && <p className="project-showcase-lead">{summary}</p>}
-        {solution && solution !== summary && (
-          <div className="project-showcase-detail">
-            <h4>Solution</h4>
-            <p>{solution}</p>
-          </div>
-        )}
         {project.stack?.length > 0 && (
           <ul className="tag-list" aria-label={`${project.title} technology stack`}>
             {project.stack.map((item) => <li key={item}>{item}</li>)}

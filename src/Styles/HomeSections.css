@@ -5,18 +5,16 @@
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* About + Skills */
-.about-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 1fr); gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(1.5rem, 3.5vw, 3.25rem); overflow: hidden; }
+.about-card { position: relative; display: grid; gap: clamp(1.25rem, 2vw, 2rem); padding: clamp(1.5rem, 3.5vw, 3.25rem); overflow: hidden; }
 .about-card::before { position: absolute; width: 13rem; height: 13rem; right: -6rem; bottom: -7rem; border-radius: 50%; background: rgba(66, 164, 229, 0.16); content: ''; filter: blur(10px); pointer-events: none; }
 .about-card-copy, .about-skills { position: relative; z-index: 1; min-width: 0; }
-.about-card h2 { max-width: 15ch; margin: 0; font-size: clamp(2rem, 2.8vw, 3.4rem); letter-spacing: -0.075em; line-height: 0.95; }
+.about-card h2 { margin: 0; font-size: clamp(2rem, 2.8vw, 3.4rem); letter-spacing: -0.075em; line-height: 0.95; }
 .about-bio { max-width: 60ch; margin: 1rem 0 0; color: var(--text); font-size: clamp(0.98rem, 0.95vw, 1.12rem); line-height: 1.65; }
-.about-pull-quote { max-width: 52rem; padding-left: 1rem; margin: 1.25rem 0 0; border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--muted); font-size: clamp(0.98rem, 0.95vw, 1.12rem); font-style: italic; line-height: 1.6; }
-.about-pull-quote--lead { color: var(--text); font-size: clamp(1.08rem, 1.15vw, 1.35rem); font-style: normal; font-weight: 620; letter-spacing: -0.02em; }
 
-.about-skills { align-self: start; padding: clamp(1rem, 1.8vw, 1.4rem); border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, var(--surface-strong) 62%, transparent); }
+.about-skills { padding: clamp(1rem, 1.8vw, 1.4rem); border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, var(--surface-strong) 62%, transparent); }
 .about-skills .panel-label { margin: 0 0 0.85rem; }
-.skill-groups { display: grid; gap: 0.85rem; margin: 0; }
-.skill-group { display: grid; gap: 0.4rem; }
+.skill-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem clamp(1rem, 1.8vw, 1.75rem); margin: 0; }
+.skill-group { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
 .skill-group dt { color: var(--muted); font-size: 0.78rem; font-weight: 750; }
 .skill-group dd { margin: 0; }
 .skill-group ul { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0; margin: 0; list-style: none; }
@@ -24,7 +22,7 @@
 
 /* Highlights */
 .highlights-section .section-intro { max-width: 44rem; }
-.highlight-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.1rem); padding: 0; margin: clamp(1.25rem, 2vw, 1.75rem) 0 0; list-style: none; }
+.highlight-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.1rem); padding: 0; margin: clamp(1.25rem, 2vw, 1.75rem) 0 0; list-style: none; }
 .highlight-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
 .highlight-card-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--accent-soft); }
 .highlight-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -32,7 +30,6 @@
 .highlight-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; margin: 0 0 0.45rem; color: var(--accent); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .highlight-card-meta time { color: var(--muted); }
 .highlight-card h3 { margin: 0; color: var(--text); font-size: clamp(1.15rem, 1.2vw, 1.4rem); letter-spacing: -0.04em; line-height: 1.15; }
-.highlight-card-body > p:last-child { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
 .highlights-more { margin-top: 1.1rem; cursor: pointer; font: inherit; }
 
 /* Contact */
@@ -68,8 +65,12 @@
 :root[data-theme='dark'] .about-card::before { background: var(--glow-purple); }
 :root[data-theme='dark'] .skill-group li { background: var(--surface-raised); }
 
-@media (max-width: 900px) {
-  .about-card { grid-template-columns: 1fr; }
+@media (max-width: 1500px) {
+  .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1200px) {
+  .highlight-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
@@ -103,11 +104,9 @@
   /* Off-screen cards in a sideways scroller never cross the vertical reveal threshold. */
   .highlight-cards .highlight-card.scroll-reveal { opacity: 1; filter: none; transform: none; }
   .highlight-card-body { padding: 0.85rem 0.95rem 1rem; }
-  .highlight-card-body > p:last-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 
-  .about-card-copy blockquote { margin-top: 1rem; }
   .about-skills { padding: 0.9rem 0 0.9rem 0.9rem; }
-  .skill-groups { gap: 0.7rem; }
+  .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
   .skill-row.skill-row {
     flex-wrap: nowrap;
     padding-right: 0.9rem;
