@@ -148,10 +148,11 @@ export function Services() {
             <h3>{service.title}</h3>
             <p>{service.description}</p>
             {service.tools?.length > 0 && <p className="mh-service-tools">{service.tools.join(', ')}</p>}
-            {service.cta && emailLink && (
+            {service.cta && (service.ctaHref || emailLink) && (
               <a
                 className="mh-button mh-button--solid mh-service-cta"
-                href={`${emailLink.href}?subject=${encodeURIComponent(service.ctaSubject || service.title)}`}
+                href={service.ctaHref || `${emailLink.href}?subject=${encodeURIComponent(service.ctaSubject || service.title)}`}
+                {...externalProps(service.ctaHref || '')}
               >
                 {service.cta}
               </a>

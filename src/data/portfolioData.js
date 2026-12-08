@@ -27,14 +27,15 @@ export const skillGroups = [
 
 export const technologies = skillGroups.flatMap((group) => group.items);
 
-// Freelance services on the home page. `cta` adds a button that opens an email to Chad
-// with `ctaSubject` as the subject; `tools` (optional) shows a grey list at the bottom.
+// Freelance services on the home page. `cta` adds a button: it opens `ctaHref` when set,
+// otherwise an email to Chad with `ctaSubject` as the subject. `tools` (optional) shows a
+// grey list at the bottom.
 export const services = [
   {
     title: 'Websites for businesses',
     description: 'I build websites for coffee shops, restaurants and organizations. I also build MIS (management information systems).',
     cta: 'Message me for the packages',
-    ctaSubject: 'Website packages',
+    ctaHref: 'https://www.facebook.com/chad.bojelador/',
   },
 ];
 
