@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
 import ProductStoriesShowcase from './Components/ProductStoriesShowcase';
-import { About, Contact, Hero, Highlights, SiteFooter, SiteHeader, Work } from './Components/MinimalHome';
+import { About, Contact, Hero, Highlights, Services, SiteFooter, SiteHeader, Skills, Work } from './Components/MinimalHome';
 import { navSections } from './data/navigation';
 import {
   contactLinks,
@@ -211,8 +211,10 @@ function App() {
         <main id="top">
           <Hero onScrollToSection={scrollToSection} />
           <About />
+          <Services />
           <Work featured={homeProjects} onOpenStories={() => openDetailPage('productStories')} />
           <Highlights timeline={earlyChapterTimeline} onOpenPage={() => openDetailPage('earlyChapters')} />
+          <Skills />
           <Contact />
         </main>
       ) : (
