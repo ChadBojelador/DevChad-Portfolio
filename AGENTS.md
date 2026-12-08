@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-The repository root is the application; run every command from it. The Vite/React client lives in `src/`: `App.jsx` holds the page layout, the hash-based detail pages (`#product-stories`, `#early-chapters`) and the section copy in `createDefaultPresentation()`; reusable UI is in `Components/`; project and early-chapter content is in `data/portfolioData.js`; shared styles are in `Styles/`, with most page styles in `App.css`. Images and the GInsights prototype are served from `public/`. The portfolio assistant backend is a FastAPI app in `api/` (`main.py`, with `index.py` and `[...path].py` as Vercel entrypoints) and `api/schema.sql` for Supabase. Chatbot facts live in `knowledge/*.json` and are loaded into Supabase by `scripts/ingest_portfolio.py`.
+The repository root is the application; run every command from it. The Vite/React client lives in `src/`: `App.jsx` holds the page shell, the hash-based detail pages (`#product-stories`, `#early-chapters`), the GInsights `storyFeature` and the detail-page copy; the home-page sections are in `Components/MinimalHome.jsx`; reusable UI is in `Components/`; project and early-chapter content is in `data/portfolioData.js`; shared styles are in `Styles/`, with most page styles in `App.css`. Images and the GInsights prototype are served from `public/`. The portfolio assistant backend is a FastAPI app in `api/` (`main.py`, with `index.py` and `[...path].py` as Vercel entrypoints) and `api/schema.sql` for Supabase. Chatbot facts live in `knowledge/*.json` and are loaded into Supabase by `scripts/ingest_portfolio.py`.
 
 ## Build, Test, and Development Commands
 
@@ -34,8 +34,8 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 ### Experience Direction
 
 - Offer light and dark themes and persist the user's choice. On load, use the saved choice first, then the system's light/dark setting (`prefers-color-scheme`), and fall back to dark.
-- The visual language is cute, futuristic, and polished: restrained glassmorphism, soft depth, rounded forms, translucent surfaces, and gentle Apple Motion-inspired animation.
-- Keep animation subtle and purposeful: floating, fades, blur transitions, and small hover feedback. Respect `prefers-reduced-motion`.
+- The visual language is minimal: white paper and black ink (inverted in the dark theme), one typeface (Schibsted Grotesk), generous whitespace, a plain text header, and one periwinkle highlighter (`--mark`). The one memorable element is a soft shape that morphs (`Components/Blob.jsx`): it frames Chad's photo in the hero and shows each project's picture in Selected work. Keep everything else quiet; no glass, gradients or shadows.
+- Keep animation to the shape morph and the single hero load sequence; no per-section scroll reveals. Respect `prefers-reduced-motion`.
 - Design mobile-first and verify every section, navigation control, and interaction at narrow viewport widths.
 - The hero shows Chad's photo (`public/profile/`); the supplied mascot appears in the chat assistant. Do not invent new mascot assets or character designs.
 - Visitors land directly on the portfolio. There is no welcome screen, music or sound effects.
