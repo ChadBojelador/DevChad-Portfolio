@@ -19,6 +19,8 @@ import {
 import './App.css';
 
 const THEME_STORAGE_KEY = 'chad-portfolio-theme';
+// Scrolling past this point docks the hero into the sidebar on desktop.
+const HERO_DOCK_SCROLL_Y = 36;
 const mascotSrc = '/mascot/chad-mascot-wave.webp';
 const mascotFallbackSrc = '/mascot/chad-mascot.png';
 const chatMascotSrc = '/mascot/chatmascot.webp';
@@ -169,13 +171,17 @@ function App() {
     if (desktopViewport) {
       dockLockRef.current = { target: null, timeout: window.setTimeout(() => {
         dockLockRef.current = null;
-        setIsHeroDocked(window.matchMedia('(min-width: 901px)').matches && window.scrollY > 36);
+        setIsHeroDocked(window.matchMedia('(min-width: 901px)').matches && window.scrollY > HERO_DOCK_SCROLL_Y);
       }, 1500) };
       flushSync(() => setIsHeroDocked(true));
     }
 
     const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    const target = smoothScrollTo(window.scrollY + section.getBoundingClientRect().top - offset, { immediate });
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top - offset;
+    // About sits right at the top once the hero is docked. Stay past the dock point, or the
+    // hero undocks again and pushes the section back off screen.
+    const minimumTop = desktopViewport ? HERO_DOCK_SCROLL_Y + 4 : 0;
+    const target = smoothScrollTo(Math.max(minimumTop, sectionTop), { immediate });
     if (dockLockRef.current) dockLockRef.current.target = target;
   }, []);
 
@@ -313,7 +319,7 @@ function App() {
         window.clearTimeout(dockLock.timeout);
         dockLockRef.current = null;
       }
-      const shouldDock = desktopViewport.matches && window.scrollY > 36;
+      const shouldDock = desktopViewport.matches && window.scrollY > HERO_DOCK_SCROLL_Y;
       setIsHeroDocked((currentState) => currentState === shouldDock ? currentState : shouldDock);
       animationFrame = undefined;
     };
