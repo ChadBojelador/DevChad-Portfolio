@@ -44,7 +44,7 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 
 Implement the portfolio as one scrolling page with anchored navigation:
 
-1. Hero - Chad's full name as the headline, with the one line from `profile.heroLine` under it ("Freelancer, building web apps and AI tools."), then the photo and the recruiter-facing calls to action.
+1. Hero - Chad's photo, then his full name as the headline with the one line from `profile.heroLine` under it ("Freelancer, building web apps and AI tools."), then the recruiter-facing calls to action.
 2. About - short professional bio plus an easy-to-scan tools/technology list.
 3. Projects - data-driven cards that support a title, summary, stack, image, GitHub link, live demo, and optional case-study link. Leave clear placeholder states until project information is supplied.
 4. Experience - early-career timeline or cards for hackathons and certifications. Do not fabricate employers, achievements, dates, or credentials.
