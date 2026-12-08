@@ -51,7 +51,7 @@ function FeaturedSlide({ project, isActive, position, total, onOpenFeatured }) {
 
   return (
     <article
-      className={`project-showcase-feature glass-panel magnetic-bento-card${isActive ? ' is-active' : ''}`}
+      className={`project-showcase-feature glass-panel${isActive ? ' is-active' : ''}`}
       aria-roledescription="slide"
       aria-label={`${position} of ${total}: ${project.title}`}
       aria-hidden={!isActive}
@@ -122,7 +122,7 @@ function ProjectShowcase({ featuredProjects, projects, onOpenFeatured }) {
   return (
     <div className="project-showcase">
       <section
-        className="project-showcase-carousel"
+        className="project-showcase-carousel scroll-reveal section-card-reveal"
         aria-roledescription="carousel"
         aria-label="Featured projects"
         onMouseEnter={() => setIsHovered(true)}
@@ -187,13 +187,13 @@ function ProjectShowcase({ featuredProjects, projects, onOpenFeatured }) {
 
       {secondaryProjects.length > 0 && (
         <section className="project-showcase-secondary" aria-labelledby="secondary-projects-title">
-          <header className="project-showcase-secondary-heading">
+          <header className="project-showcase-secondary-heading scroll-reveal">
             <p>Secondary projects</p>
             <h3 id="secondary-projects-title">More engineering work</h3>
           </header>
-          <div className="project-showcase-secondary-grid mobile-swiper" tabIndex={0} aria-label="More engineering work, scroll sideways for more">
-            {secondaryProjects.map((project) => (
-              <article className="project-showcase-card glass-panel magnetic-bento-card" key={project.id || project.title}>
+          <div className="project-showcase-secondary-grid mobile-swiper reveal-group" tabIndex={0} aria-label="More engineering work, scroll sideways for more">
+            {secondaryProjects.map((project, index) => (
+              <article className="project-showcase-card glass-panel reveal-item" style={{ '--reveal-index': index }} key={project.id || project.title}>
                 <div className="project-showcase-card-media">
                   {project.image ? <img src={project.image} alt={`${project.title} preview`} loading="lazy" /> : <span aria-hidden="true">{projectMonogram(project)}</span>}
                 </div>

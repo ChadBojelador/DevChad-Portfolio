@@ -102,8 +102,8 @@
   .mobile-swiper:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; border-radius: 1rem; }
   .mobile-swiper > * { flex: 0 0 min(84%, 20rem); min-width: 0; scroll-snap-align: start; }
 
-  /* Off-screen cards in a sideways scroller never cross the vertical reveal threshold. */
-  .highlight-cards .highlight-card.scroll-reveal { opacity: 1; filter: none; transform: none; }
+  /* Cards slide in sideways here: a vertical offset would make the swiper scroll vertically. */
+  .mobile-swiper > .reveal-item { --reveal-x: 1.75rem; --reveal-y: 0; }
   .highlight-card-body { padding: 0.85rem 0.95rem 1rem; }
 
   .about-skills { padding: 0.9rem 0 0.9rem 0.9rem; }

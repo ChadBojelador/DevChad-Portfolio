@@ -37,7 +37,7 @@ Build a personal, single-page portfolio for Chad, positioned for AI Engineer rol
 - The visual language is cute, futuristic, and polished: restrained glassmorphism, soft depth, rounded forms, translucent surfaces, and gentle Apple Motion-inspired animation.
 - Keep animation subtle and purposeful: floating, fades, blur transitions, and small hover feedback. Respect `prefers-reduced-motion`.
 - Design mobile-first and verify every section, navigation control, and interaction at narrow viewport widths.
-- The supplied mascot appears in the hero and the chat assistant. Do not invent new mascot assets or character designs.
+- The hero shows Chad's photo (`public/profile/`); the supplied mascot appears in the chat assistant. Do not invent new mascot assets or character designs.
 - Visitors land directly on the portfolio. There is no welcome screen, music or sound effects.
 
 ### Required Sections

@@ -16,13 +16,14 @@ import {
   profile,
   projects as defaultProjects,
 } from './data/portfolioData';
+import { enableSmoothWheel, smoothScrollTo } from './utils/smoothScroll';
 import './App.css';
 
 const THEME_STORAGE_KEY = 'chad-portfolio-theme';
 // Scrolling past this point docks the hero into the sidebar on desktop.
 const HERO_DOCK_SCROLL_Y = 36;
-const mascotSrc = '/mascot/chad-mascot-wave.webp';
-const mascotFallbackSrc = '/mascot/chad-mascot.png';
+const heroPhotoSrc = '/profile/chad.webp';
+const heroPhotoFallbackSrc = '/profile/chad.jpg';
 const chatMascotSrc = '/mascot/chatmascot.webp';
 const ginsightsScreens = [
   { src: '/projects/ginsight/ginsight-1.webp', alt: 'GInsights landing screen' },
@@ -137,14 +138,6 @@ function getInitialTheme() {
   return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
-function smoothScrollTo(top, { immediate = false } = {}) {
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const nextScroll = Math.min(maxScroll, Math.max(0, top));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: nextScroll, behavior: immediate || reduceMotion ? 'auto' : 'smooth' });
-  return nextScroll;
-}
-
 function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -202,7 +195,7 @@ function App() {
       window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
       setIsHomeRestored(true);
       setActivePage('home');
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      smoothScrollTo(0, { immediate: true });
       return;
     }
     smoothScrollTo(0);
@@ -216,17 +209,19 @@ function App() {
     setIsHeroDocked(false);
     setIsHomeRestored(false);
     setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    smoothScrollTo(0, { immediate: true });
   }, []);
 
   const returnHome = useCallback(() => {
     const useDesktopSplitLayout = window.matchMedia('(min-width: 901px)').matches;
     window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
-    window.scrollTo({ top: useDesktopSplitLayout ? 48 : 0, behavior: 'auto' });
+    smoothScrollTo(useDesktopSplitLayout ? 48 : 0, { immediate: true });
     setIsHeroDocked(useDesktopSplitLayout);
     setIsHomeRestored(true);
     setActivePage('home');
   }, []);
+
+  useEffect(() => enableSmoothWheel(), []);
 
   useEffect(() => {
     const syncActivePage = () => setActivePage(getActivePage());
@@ -280,7 +275,7 @@ function App() {
   useEffect(() => {
     if (activePage !== 'home') return undefined;
 
-    const revealTargets = document.querySelectorAll('.scroll-reveal');
+    const revealTargets = document.querySelectorAll('.scroll-reveal, .reveal-group');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -294,7 +289,7 @@ function App() {
         entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.16 });
+    }, { rootMargin: '0px 0px -10% 0px' });
 
     revealTargets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
@@ -337,29 +332,6 @@ function App() {
       desktopViewport.removeEventListener('change', scheduleHeroPosition);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
-  }, [activePage]);
-
-  useEffect(() => {
-    if (activePage !== 'home') return undefined;
-
-    const bentoTargets = document.querySelectorAll('.magnetic-bento');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      bentoTargets.forEach((target) => target.classList.add('is-settled'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-settled');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.18 });
-
-    bentoTargets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
   }, [activePage]);
 
   function toggleTheme() {
@@ -543,7 +515,7 @@ function CustomScrollbar({ onScrollTo }) {
 }
 
 function Hero({ isDocked, navProps, onScrollToSection }) {
-  const [hasMascotImage, setHasMascotImage] = useState(true);
+  const [hasHeroPhoto, setHasHeroPhoto] = useState(true);
 
   return (
     <section
@@ -556,24 +528,23 @@ function Hero({ isDocked, navProps, onScrollToSection }) {
           <span className="hero-window-dots" aria-hidden="true"><i /><i /><i /></span>
           <span className="hero-titlebar-name">{profile.fullName}</span>
         </div>
-        <div className={hasMascotImage ? 'mascot-frame has-mascot-image' : 'mascot-frame'}>
-          {hasMascotImage ? (
+        <div className={hasHeroPhoto ? 'hero-photo-frame has-hero-photo' : 'hero-photo-frame'}>
+          {hasHeroPhoto ? (
             <picture>
-              <source srcSet={mascotSrc} type="image/webp" />
-              <img src={mascotFallbackSrc} alt="Chad's blue-cap mascot waving hello" onError={() => setHasMascotImage(false)} />
+              <source srcSet={heroPhotoSrc} type="image/webp" />
+              <img src={heroPhotoFallbackSrc} alt="Chad smiling outdoors under a clear blue sky" width="800" height="800" onError={() => setHasHeroPhoto(false)} />
             </picture>
           ) : (
-            <div className="mascot-placeholder" aria-label="Mascot image placeholder">
+            <div className="hero-photo-placeholder" aria-hidden="true">
               <span>✦</span>
-              <p>Drop your mascot into<br />public/mascot</p>
             </div>
           )}
         </div>
         <div className="hero-copy">
           <h1 id="hero-title">Meet Chad!</h1>
-          <p className="hero-role">AI Engineer &amp; full-stack developer.</p>
+          <p className="hero-role">AI Engineer</p>
           {profile.statusLine && <p className="hero-status">{profile.statusLine}</p>}
-          <p className="hero-description">Analytics taught me to measure what matters. Engineering lets me ship it.</p>
+          <p className="hero-description">I also do freelance work, building web apps and AI tools.</p>
           {isDocked && <SiteNavSidebar {...navProps} />}
         </div>
         <div className="hero-actions">
@@ -660,7 +631,7 @@ export function ExperienceCategory({ item }) {
   }
 
   return (
-    <article className="experience-category glass-panel magnetic-bento-card">
+    <article className="experience-category glass-panel">
       <div className="experience-category-heading">
         <div>
           <p className="panel-label">{item.type}</p>
