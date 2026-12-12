@@ -37,6 +37,12 @@ export const services = [
     cta: 'Message me for the packages',
     ctaHref: 'https://www.facebook.com/chad.bojelador/',
   },
+  {
+    title: 'Graphic design',
+    description: 'I make shirts, posters, pubmats and other graphics.',
+    cta: 'Message me for a design',
+    ctaHref: 'https://www.facebook.com/chad.bojelador/',
+  },
 ];
 
 // Secondary project cards. GInsights is the featured story (see App.jsx).

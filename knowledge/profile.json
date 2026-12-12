@@ -21,6 +21,13 @@
     "metadata": {"categories": ["hiring", "freelance", "career goals", "full-stack", "AI engineer"]}
   },
   {
+    "type": "services",
+    "title": "Freelance services Chad offers",
+    "slug": "services",
+    "content": "Chad offers two freelance services. Websites for businesses: he builds websites for coffee shops, restaurants and organizations, and also builds MIS (management information systems). Graphic design: he makes shirts, posters, pubmats and other graphics. For packages or a design, visitors can message him on Facebook (facebook.com/chad.bojelador). The portfolio does not list prices.",
+    "metadata": {"categories": ["services", "freelance", "websites", "graphic design", "shirts", "posters", "pubmats"]}
+  },
+  {
     "type": "contact",
     "title": "How to contact Chad",
     "slug": "contact",
