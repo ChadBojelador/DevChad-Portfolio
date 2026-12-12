@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import DesignsPage from './Components/DesignsPage';
+import DetailPageHeader from './Components/DetailPageHeader';
 import ModalDialog from './Components/ModalDialog';
 import PortfolioAssistant from './Components/PortfolioAssistant';
 import ProductStoriesShowcase from './Components/ProductStoriesShowcase';
@@ -27,6 +29,7 @@ const ginsightsScreens = [
 const detailPageHashes = {
   productStories: '#product-stories',
   earlyChapters: '#early-chapters',
+  designs: '#designs',
 };
 
 // GInsights is the featured story. It lives here rather than in portfolioData.js because the
@@ -60,6 +63,11 @@ const detailCopy = {
     title: 'A roadmap of curiosity.',
     description: 'The people, experiments, and learning moments that are gradually shaping an AI engineering journey.',
   },
+  designs: {
+    eyebrow: 'Graphic design · selected pieces',
+    title: 'Designs made to be worn, posted and printed.',
+    description: 'Shirts, posters, pubmats and other graphics, each one shaped around the people and the message behind it.',
+  },
 };
 
 // Featured projects shown on the home page: GInsights first, then projects marked `featured`.
@@ -76,9 +84,7 @@ function getRoadmapItems() {
 }
 
 function getActivePage() {
-  if (window.location.hash === detailPageHashes.productStories) return 'productStories';
-  if (window.location.hash === detailPageHashes.earlyChapters) return 'earlyChapters';
-  return 'home';
+  return Object.keys(detailPageHashes).find((page) => detailPageHashes[page] === window.location.hash) ?? 'home';
 }
 
 function getInitialSection() {
@@ -212,7 +218,9 @@ function App() {
         <main id="top">
           <Hero onScrollToSection={scrollToSection} />
           <About />
-          <Services />
+          <Services
+            onOpenPage={(hash) => openDetailPage(Object.keys(detailPageHashes).find((page) => detailPageHashes[page] === hash))}
+          />
           <Work featured={homeProjects} onOpenStories={() => openDetailPage('productStories')} />
           <Highlights timeline={earlyChapterTimeline} onOpenPage={() => openDetailPage('earlyChapters')} />
           <Skills />
@@ -222,6 +230,7 @@ function App() {
         <main id="top" className={`detail-page detail-page--${activePage}`}>
           {activePage === 'productStories' && <ProductStoriesPage presentation={detailCopy.productStories} projects={projects} onBack={returnHome} />}
           {activePage === 'earlyChapters' && <EarlyChaptersPage items={getRoadmapItems()} presentation={detailCopy.earlyChapters} onBack={returnHome} onImageOpen={setLightboxImage} />}
+          {activePage === 'designs' && <DesignsPage presentation={detailCopy.designs} onBack={returnHome} onImageOpen={setLightboxImage} />}
         </main>
       )}
 
@@ -291,19 +300,6 @@ export function ExperienceCategory({ item }) {
         <p className="experience-gallery-hint">Swipe to explore <span aria-hidden="true">→</span></p>
       </div>
     </article>
-  );
-}
-
-function DetailPageHeader({ eyebrow, title, description, onBack }) {
-  return (
-    <header className="detail-page-header glass-panel">
-      <button className="detail-back-button" type="button" onClick={onBack}>
-        <span aria-hidden="true">←</span> Back to home
-      </button>
-      <p className="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </header>
   );
 }
 

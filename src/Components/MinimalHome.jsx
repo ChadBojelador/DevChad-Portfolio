@@ -137,7 +137,7 @@ export function About() {
 }
 
 /** What Chad offers as a freelancer, from `services` in portfolioData.js. */
-export function Services() {
+export function Services({ onOpenPage }) {
   return (
     <section id="services" className="mh-section" aria-labelledby="services-title">
       <h2 id="services-title" className="mh-heading">Services</h2>
@@ -153,6 +153,10 @@ export function Services() {
                 className="mh-button mh-button--solid mh-service-cta"
                 href={service.ctaHref || `${emailLink.href}?subject=${encodeURIComponent(service.ctaSubject || service.title)}`}
                 {...externalProps(service.ctaHref || '')}
+                onClick={service.ctaHref?.startsWith('#') && onOpenPage ? (event) => {
+                  event.preventDefault();
+                  onOpenPage(service.ctaHref);
+                } : undefined}
               >
                 {service.cta}
               </a>

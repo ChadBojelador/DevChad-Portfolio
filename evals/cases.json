@@ -6,6 +6,7 @@
     {"id": "career-roles", "kind": "answer", "question": "What kind of roles is Chad looking for?", "include_all": [["full-stack", "full stack"], ["AI engineer", "AI engineering"]]},
     {"id": "freelance", "kind": "answer", "question": "Does Chad do freelance work?", "include_all": [["freelance", "freelancing"], ["web app", "AI tool"]]},
     {"id": "graphic-design", "kind": "answer", "question": "Does Chad do graphic design?", "include_all": [["graphic design", "graphics"], ["shirt", "poster", "pubmat"]]},
+    {"id": "designs-page", "kind": "answer", "question": "Where can I see Chad's graphic designs?", "include_all": [["Designs page", "designs page", "Designs"]]},
     {"id": "ginsights-role", "kind": "answer", "question": "What was Chad's role on GInsights?", "include_all": [["Project Leader", "project lead", "led"]], "exclude": ["disqualif"]},
     {"id": "ginsights-what", "kind": "answer", "question": "What is GInsights?", "include_all": [["GCash"], ["cash", "business"]], "exclude": ["disqualif"]},
     {"id": "skills-stack", "kind": "answer", "question": "What's Chad's tech stack?", "include_all": [["Python"], ["React"]]},

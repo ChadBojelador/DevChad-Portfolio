@@ -39,11 +39,24 @@ export const services = [
   },
   {
     title: 'Graphic design',
-    description: 'I make shirts, posters, pubmats and other graphics.',
-    cta: 'Message me for a design',
-    ctaHref: 'https://www.facebook.com/chad.bojelador/',
+    description: 'Shirts, posters, pubmats and other graphics for organizations, events and small businesses, designed around your brand and prepared for print or social media.',
+    cta: 'See my designs',
+    // A `#` link opens that detail page (see detailPageHashes in App.jsx).
+    ctaHref: '#designs',
   },
 ];
+
+// The Designs page (#designs). Each category gets its own section, in this order.
+export const designCategories = [
+  { id: 'shirts', title: 'Shirts', description: 'Shirt designs for organizations, events and teams.' },
+  { id: 'posters', title: 'Posters', description: 'Event posters and announcements, made for print and screens.' },
+  { id: 'pubmats', title: 'Pubmats', description: 'Publication materials for social media pages and announcements.' },
+];
+
+// TODO(chad): add your designs. Put the images in public/designs/ and list each one here:
+//   { title: 'Org shirt 2026', category: 'shirts', image: '/designs/org-shirt.webp', alt: 'What the design shows' },
+// `category` is an id from designCategories. A category with no designs shows a placeholder.
+export const designs = [];
 
 // Secondary project cards. GInsights is the featured story (see App.jsx).
 export const projects = [
